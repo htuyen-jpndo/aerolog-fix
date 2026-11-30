@@ -5,10 +5,32 @@
 
 export const JPAY_GATEWAY_URL = "https://credit.j-payment.co.jp/gateway/gateway.aspx";
 export const JPAY_RE_AUTH_URL = "https://credit.j-payment.co.jp/gateway/re_auth.aspx";
+/** Production defaults — used when the matching env var is empty. */
+export const JPAY_LINK_URL = "https://credit.j-payment.co.jp/link/creditcard";
 export const JPAY_AUTO_CHARGE_STOP_URL = "https://credit.j-payment.co.jp/gateway/acsgate.aspx";
 /** 自動課金カード変更（リンク方式） — J-Payment hosted page */
 export const JPAY_LINK_AUTO_CHARGE_UPDATE_URL =
   "https://credit.j-payment.co.jp/link/creditcard/auto-charge/update";
+
+function envUrlOrDefault(name, fallback) {
+  const v = String(process.env[name] || "").trim();
+  return v || fallback;
+}
+
+/** Checkout link form action. Override with JPAYMENT_LINK_URL for a local mock. */
+export function getJPaymentLinkUrl() {
+  return envUrlOrDefault("JPAYMENT_LINK_URL", JPAY_LINK_URL);
+}
+
+/** acsgate.aspx (cmd=1 stop auto-charge). Override with JPAYMENT_ACSGATE_URL. */
+export function getJPaymentAcsGateUrl() {
+  return envUrlOrDefault("JPAYMENT_ACSGATE_URL", JPAY_AUTO_CHARGE_STOP_URL);
+}
+
+/** Card-update hosted page. Override with JPAYMENT_CHANGE_CARD_URL. */
+export function getJPaymentChangeCardUrl() {
+  return envUrlOrDefault("JPAYMENT_CHANGE_CARD_URL", JPAY_LINK_AUTO_CHARGE_UPDATE_URL);
+}
 
 /** jb values for gateway.aspx */
 export const JPAY_GATEWAY_JOB = {
@@ -215,7 +237,7 @@ export async function stopJPaymentAutoCharge({ aid, acid }) {
   let response;
   let text = "";
   try {
-    response = await fetch(JPAY_AUTO_CHARGE_STOP_URL, {
+    response = await fetch(getJPaymentAcsGateUrl(), {
       method: "POST",
       headers: { "Content-Type": "application/x-www-form-urlencoded" },
       body: body.toString(),

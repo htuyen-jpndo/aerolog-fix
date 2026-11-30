@@ -12,8 +12,12 @@ import {
   buildFirstPaidPeriodAnchoredToAc4,
   formatAc4ForJpaymentLink,
   formatAc4SlashFromTrialAc4StylePeriodEnd,
+  getTomorrowJstStartForAc4,
+  parseAndNormalizeAc4,
   parseValidateAc4ForInit,
 } from "../utils/paymentAc4.js";
+import { getTrialDays } from "../utils/subscriptionRenewalPeriod.js";
+import { getJPaymentAcsGateUrl, getJPaymentLinkUrl } from "../utils/jpaymentGateway.js";
 
 function toIntOrNull(v) {
   const n = Number(v);
@@ -41,8 +45,6 @@ function buildSubscriptionId(userId) {
   return `SUB_${userId}_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
 }
 
-const JPAY_LINK_URL = "https://credit.j-payment.co.jp/link/creditcard";
-const JPAY_AUTO_CHARGE_STOP_URL = "https://credit.j-payment.co.jp/gateway/acsgate.aspx";
 const TRANSIENT_ORDER_KEEP_MINUTES = 30;
 const STOP_RETRY_DELAYS_MS = [1000, 3000, 5000];
 const UPGRADE_RENEWAL_GRACE_WINDOW_MS = 5 * 60 * 1000;
@@ -170,7 +172,7 @@ async function stopLegacyAutoCharge({ aid, legacyForStop, source = "unknown", ex
       await new Promise((resolve) => setTimeout(resolve, STOP_RETRY_DELAYS_MS[i]));
     }
     try {
-      const resp = await fetch(JPAY_AUTO_CHARGE_STOP_URL, {
+      const resp = await fetch(getJPaymentAcsGateUrl(), {
         method: "POST",
         headers: {
           "Content-Type": "application/x-www-form-urlencoded",
@@ -253,7 +255,10 @@ function applyGatewayResultToOrder(order, q, options = {}) {
   let paidPeriod = null;
   if (status === "paid") {
     const ac4Raw = String(order.ac4 || "").trim();
-    if (ac4Raw) {
+    // Default trial (7 days) still anchors to ac4 midnight when ac4 is set.
+    // PAYMENT_TRIAL_DAYS!=7 (e.g. local 1-day test) keeps paidAt + N days.
+    const useAc4Anchor = ac4Raw && !(order.planType === "trial" && getTrialDays() !== 7);
+    if (useAc4Anchor) {
       const anchored = buildFirstPaidPeriodAnchoredToAc4(paidAt, ac4Raw);
       if (anchored && anchored.end.getTime() > anchored.start.getTime()) {
         paidPeriod = anchored;
@@ -402,7 +407,7 @@ function buildPeriodFromPaidAt(planType, paidAt) {
   const end = planType === "yearly"
     ? addYearsInJst(start, 1)
     : planType === "trial"
-      ? addDaysInJst(start, 7)
+      ? addDaysInJst(start, getTrialDays())
       : addMonthsInJst(start, 1);
   return { start, end };
 }
@@ -980,14 +985,29 @@ export async function initPaymentOrder(req, res) {
       { where: { userId, status: "pending" } }
     );
 
+    const trialDays = getTrialDays();
+    const autoAc4ForOneDayTrial = planType === "trial" && !hasAc4 && trialDays === 1;
+    if (autoAc4ForOneDayTrial) {
+      const tomorrow = getTomorrowJstStartForAc4(now);
+      const jst = new Date(tomorrow.getTime() + 9 * 60 * 60 * 1000);
+      const tomorrowKey = `${jst.getUTCFullYear()}-${String(jst.getUTCMonth() + 1).padStart(2, "0")}-${String(jst.getUTCDate()).padStart(2, "0")}`;
+      const ac4Parsed = parseAndNormalizeAc4(tomorrowKey);
+      if (ac4Parsed.ok) {
+        ac4Value = ac4Parsed.value;
+        ac4JstDayStart = ac4Parsed.jstDayStart;
+      }
+    }
+
     const periodStartAt = now;
     let periodEndAt =
       planType === "monthly"
         ? addMonthsInJst(now, 1)
         : planType === "yearly"
           ? addYearsInJst(now, 1)
-          : addDaysInJst(now, 7);
-    if (ac4JstDayStart) {
+          : addDaysInJst(now, trialDays);
+    // Explicit ac4 from the client still anchors period end to that JST midnight.
+    // Auto ac4 for 1-day trial is only sent to the gateway; period stays +1 day JST.
+    if (ac4JstDayStart && !autoAc4ForOneDayTrial) {
       periodEndAt = ac4JstDayStart;
     }
     const cod = buildOrderCod({ userId, accountType, planType });
@@ -1182,7 +1202,7 @@ export async function checkoutByUid(req, res) {
       (order.planType === "trial" ? formatAc4SlashFromTrialAc4StylePeriodEnd(order.periodEndAt) : null);
     console.log("[JPAY CHECKOUT] submit", {
       aid,
-      endpoint: JPAY_LINK_URL,
+      endpoint: getJPaymentLinkUrl(),
       cod: order.cod,
       mode: "NO_PRODUCT_REGISTRATION",
       expectedAmount: order.expectedAmount,
@@ -1193,7 +1213,7 @@ export async function checkoutByUid(req, res) {
     const html = `<!doctype html>
 <html><head><meta charset="utf-8"><title>Redirecting...</title></head>
 <body>
-  <form id="jpayCheckoutForm" action="${JPAY_LINK_URL}" method="POST" style="display:none;">
+  <form id="jpayCheckoutForm" action="${getJPaymentLinkUrl()}" method="POST" style="display:none;">
     <input type="hidden" name="aid" value="${escapeHtml(aid)}" />
     <input type="hidden" name="am" value="${escapeHtml(order.expectedAmount || 0)}" />
     <input type="hidden" name="uid" value="${escapeHtml(order.uidToken || "")}" />
@@ -1239,10 +1259,12 @@ export async function getPaymentResultByToken(req, res) {
       accountType: order.accountType,
       amount: order.expectedAmount,
       autoRenew: order.autoRenew == null ? true : Boolean(order.autoRenew),
-      // Always return persisted subscription period to avoid timezone recalculation drift.
+      // Always return persisted instants as ISO +09:00 (JST). Raw DATETIME/Date would
+      // JSON-serialize credit paidAt as UTC "...Z" and shift the result page by 9 hours.
+      // Display-only: does not rewrite stored payment_orders rows.
       periodStartAt: toTimestampWithTimeZone(order.periodStartAt),
       periodEndAt: toTimestampWithTimeZone(order.periodEndAt),
-      paidAt: order.paidAt,
+      paidAt: toTimestampWithTimeZone(order.paidAt),
       ac4: order.ac4 ?? null,
       gid: order.gid,
       rst: order.rst,
