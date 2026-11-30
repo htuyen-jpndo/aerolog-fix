@@ -3,6 +3,17 @@
  * Used for BANK_TRANSFER / FREE server-side auto-renew (no J-Payment).
  */
 
+
+/**
+ * Trial length in days. PAYMENT_TRIAL_DAYS defaults to 7 (production).
+ * Set PAYMENT_TRIAL_DAYS=1 for a local 1-day test cycle. No schema change.
+ */
+export function getTrialDays() {
+  const n = Number(process.env.PAYMENT_TRIAL_DAYS);
+  if (Number.isFinite(n) && n >= 1) return Math.trunc(n);
+  return 7;
+}
+
 function dateFromJstParts(year, month, day, hour, minute, second) {
   const utcMs = Date.UTC(year, month - 1, day, hour - 9, minute, second);
   return new Date(utcMs);
@@ -96,7 +107,7 @@ export function buildNextPeriodFromPeriodEnd(planType, periodEndAt) {
     planType === "yearly"
       ? addYearsInJst(start, 1)
       : planType === "trial"
-        ? addDaysInJst(start, 7)
+        ? addDaysInJst(start, getTrialDays())
         : addMonthsInJst(start, 1);
   return { start, end };
 }

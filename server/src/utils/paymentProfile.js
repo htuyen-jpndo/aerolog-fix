@@ -20,7 +20,15 @@ export const PAYMENT_STATUS_JA = {
 
 function formatDateTimeJa(value) {
   if (value == null) return null;
-  const d = value instanceof Date ? value : new Date(value);
+  let d;
+  if (value instanceof Date) {
+    d = value;
+  } else {
+    const raw = String(value).trim();
+    // Naive DATETIME is stored as Asia/Tokyo wall clock — parse as +09:00, not server local TZ.
+    const mysql = raw.match(/^(\d{4}-\d{2}-\d{2})[ T](\d{2}:\d{2}:\d{2})(?:\.\d+)?$/);
+    d = new Date(mysql ? mysql[1] + "T" + mysql[2] + "+09:00" : raw);
+  }
   if (Number.isNaN(d.getTime())) return null;
   return d.toLocaleString("ja-JP", {
     timeZone: "Asia/Tokyo",
