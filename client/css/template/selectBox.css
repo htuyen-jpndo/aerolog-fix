@@ -1,0 +1,447 @@
+/* =================================================
+   BASE
+================================================= */
+.form-field {
+  position: relative;
+  font-family: "Inter", "Noto Sans JP", sans-serif;
+}
+
+.form-field.open {
+  z-index: 200;
+}
+
+/* =================================================
+   CUSTOM SELECT
+================================================= */
+.custom-select {
+  position: relative;
+  width: 100%;
+}
+
+/* =================================================
+   SELECTED
+================================================= */
+.custom-select .selected {
+  height: 56px;
+  padding: 0 56px 0 20px;
+  display: flex;
+  align-items: center;
+
+  background: #ffffff;
+  border: 1.5px solid #c7d7f5;
+  border-radius: 16px;
+
+  font-size: 17px;
+  font-weight: 500;
+  color: #243b5a;
+
+  cursor: pointer;
+  position: relative;
+  transition: border 0.2s ease, box-shadow 0.2s ease;
+}
+
+.custom-select .selected:hover {
+  border-color: #8fb3ff;
+}
+
+/* =================================================
+   ARROW (ABSOLUTE – KHÔNG FIXED)
+================================================= */
+.custom-select .selected::after {
+  content: "";
+  position: absolute;
+  right: 22px;
+  top: 50%;
+  width: 10px;
+  height: 10px;
+  border-right: 2px solid #64748b;
+  border-bottom: 2px solid #64748b;
+  transform: translateY(-60%) rotate(45deg);
+  transition: 0.25s ease;
+}
+
+.form-field.open .selected::after {
+  transform: translateY(-40%) rotate(-135deg);
+  border-color: #4d8df6;
+}
+
+/* =================================================
+   DROPDOWN (PORTAL SAFE)
+================================================= */
+.dropdown {
+  position: fixed;
+  background: #ffffff;
+  border: 1.5px solid #c7d7f5;
+  border-radius: 16px;
+  max-height: 280px;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  display: none;
+  z-index: 2147483647;
+}
+
+.dropdown.show {
+  display: flex;
+  flex-direction: column;
+}
+
+/* =================================================
+   OPTION
+================================================= */
+.option {
+  padding: 16px 20px;
+  font-size: 16px;
+  color: #243b5a;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+}
+
+.option:hover {
+  background: #f2f6ff;
+}
+
+.option-text {
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* =================================================
+   DRONE GROUPED DROPDOWN (NAME -> SYMBOL)
+================================================= */
+.drone-chevron {
+  color: #64748b;
+  font-size: 18px;
+  margin-left: 12px;
+  flex: none;
+}
+
+.drone-subheader {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border-bottom: 1px solid #dbe5ff;
+  background: #f6f9ff;
+}
+
+.drone-back {
+  border: 1px solid #c7d7f5;
+  background: #ffffff;
+  color: #243b5a;
+  border-radius: 10px;
+  padding: 8px 10px;
+  font-size: 13px;
+  cursor: pointer;
+  flex: none;
+}
+
+.drone-back:hover {
+  border-color: #8fb3ff;
+}
+
+.drone-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: #243b5a;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* =================================================
+   DELETE BUTTON
+================================================= */
+.delete-btn {
+  display: none;
+  border: none;
+  background: transparent;
+  font-size: 14px;
+  color: #9aa3b2;
+  cursor: pointer;
+}
+
+.option:hover .delete-btn {
+  display: block;
+}
+
+.delete-btn:hover {
+  color: #ef4444;
+}
+
+/* =================================================
+   ADD INLINE
+================================================= */
+.add-inline {
+  display: flex;
+  gap: 12px;
+  padding: 14px 16px;
+  background: #f6f9ff;
+  border-top: 1px solid #dbe5ff;
+  border-radius: 0 0 16px 16px;
+}
+
+.add-inline input {
+  flex: 1;
+  height: 44px;
+  padding: 0 14px;
+  border-radius: 12px;
+  border: 1px solid #c7d7f5;
+  font-size: 15px;
+}
+
+/* Prevent `style.css` (.form-field.no-arrow input) from overriding add-inline inputs inside the dropdown */
+.form-field.no-arrow .dropdown .add-inline.drone-add-inline input {
+  height: 44px;
+  padding: 0 14px;
+  border-radius: 12px;
+  font-size: 15px;
+}
+
+.add-inline input:focus {
+  outline: none;
+  border-color: #4d8df6;
+}
+
+.add-inline button {
+  height: 44px;
+  padding: 0 18px;
+  border-radius: 12px;
+  border: none;
+  background: #4d8df6;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: background 0.2s, transform 0.15s;
+}
+
+.add-inline button:hover {
+  background: #3b7ae4;
+}
+
+/* Add-inline link style (navigate to registration) */
+.add-inline.add-inline-link {
+  padding: 12px 16px;
+}
+
+.add-inline .add-btn-link {
+  width: 100%;
+  justify-content: center;
+  background: transparent;
+  color: #4d8df6;
+  border: 2px dashed #b8d4fc;
+  font-weight: 500;
+}
+
+.add-inline .add-btn-link:hover {
+  background: #f0f7ff;
+  border-color: #4d8df6;
+  color: #2563eb;
+  transform: none;
+}
+
+.add-inline .add-btn-link i {
+  font-size: 18px;
+}
+
+/* Inline add button (with input) */
+.add-inline .add-btn-inline {
+  min-width: 100px;
+}
+
+/* =================================================
+   CONFIRM DELETE MODAL
+================================================= */
+.confirm-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 9999999;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background: rgba(15, 23, 42, 0.45);
+  backdrop-filter: blur(4px);
+}
+
+.confirm-modal.show {
+  display: flex;
+}
+
+.confirm-box {
+  width: 480px;
+  max-width: calc(100% - 32px);
+  background: #ffffff;
+  border-radius: 22px;
+  padding: 28px 26px;
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.28);
+}
+
+.confirm-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.confirm-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #ef4444;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.confirm-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: #111827;
+}
+
+.confirm-text {
+  font-size: 14px;
+  line-height: 1.6;
+  color: #4b5563;
+  margin-bottom: 22px;
+}
+
+.confirm-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+/* Chỉ áp dụng cho nút trong modal xóa, không ảnh hưởng .btn-danger ở bảng */
+.confirm-actions .btn-cancel,
+.confirm-actions .btn-danger {
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-size: 14px;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.confirm-actions .btn-cancel {
+  border: 1px solid #e5e7eb;
+  background: #ffffff;
+}
+
+.confirm-actions .btn-danger {
+  border: none;
+  background: #ef4444;
+  color: #ffffff;
+}
+
+/* =================================================
+   MOBILE
+================================================= */
+@media (max-width: 600px) {
+  html, body {
+    position: fixed;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    overflow-y: auto;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+
+  body {
+    touch-action: pan-y pinch-zoom;
+  }
+
+  #dropdown-portal {
+    position: absolute !important;
+  }
+
+  .custom-select .selected {
+    height: 60px;
+    font-size: 18px;
+  }
+
+  .dropdown {
+    max-height: 50vh;
+    max-height: 50dvh;
+    position: absolute !important;
+  }
+
+  .confirm-modal {
+    align-items: flex-start;
+  }
+
+  .confirm-box {
+    width: calc(100% - 24px);
+    margin-top: 12vh;
+    padding: 28px 22px;
+  }
+
+  .confirm-title {
+    font-size: 22px;
+  }
+
+  .confirm-text {
+    font-size: 16px;
+  }
+
+  .confirm-actions {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .confirm-actions .btn-cancel,
+  .confirm-actions .btn-danger {
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 16px;
+    font-size: 14px;
+    border-radius: 10px;
+  }
+
+  .add-inline.drone-add-inline {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .add-inline.drone-add-inline input,
+  .add-inline.drone-add-inline button {
+    width: 100%;
+  }
+
+  .add-inline.drone-add-inline input {
+    height: 52px;
+    min-height: 52px;
+    padding: 0 16px;
+    border-radius: 12px;
+    font-size: 16px;
+    line-height: 1.2;
+  }
+
+  /* Stronger override for iOS/mobile where other global input rules may win */
+  .form-field.no-arrow .dropdown .add-inline.drone-add-inline input {
+    height: 52px !important;
+    min-height: 52px !important;
+    padding: 0 16px !important;
+    font-size: 16px !important;
+    line-height: 1.2 !important;
+  }
+
+  .add-inline.drone-add-inline button {
+    height: 52px;
+    padding: 0 18px;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 600;
+  }
+}

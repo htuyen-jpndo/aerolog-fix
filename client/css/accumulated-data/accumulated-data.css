@@ -1,0 +1,360 @@
+/* ============================================================
+   ACCUMULATED DATA - Premium Dashboard
+   Refined, polished, enterprise-grade
+============================================================ */
+
+body.pages-accumulated-data .main,
+body[data-page="accumulated-data"] .main {
+  padding: 0 !important;
+}
+
+body.pages-accumulated-data,
+body[data-page="accumulated-data"] {
+  overflow: auto !important;
+  background: #f1f5f9 !important;
+}
+
+body.pages-accumulated-data main,
+body[data-page="accumulated-data"] main {
+  overflow: auto !important;
+}
+
+body.pages-accumulated-data .main .container-main,
+body[data-page="accumulated-data"] .main .container-main {
+  max-width: none !important;
+  width: 100% !important;
+  margin: 0 !important;
+  padding: 24px 32px 32px !important;
+}
+
+body.pages-accumulated-data .container-main,
+body[data-page="accumulated-data"] .container-main {
+  max-width: none !important;
+  width: 100% !important;
+  margin: 0 !important;
+}
+
+/* Page header - refined panel */
+body.pages-accumulated-data .data-page-header,
+body[data-page="accumulated-data"] .data-page-header {
+  margin-bottom: 24px;
+  padding: 20px 24px;
+}
+
+body.pages-accumulated-data .data-page-header-row,
+body[data-page="accumulated-data"] .data-page-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+body.pages-accumulated-data .data-page-title,
+body[data-page="accumulated-data"] .data-page-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 20px;
+  font-weight: 600;
+  color: #0f172a;
+  letter-spacing: -0.03em;
+}
+
+body.pages-accumulated-data .data-page-title i,
+body[data-page="accumulated-data"] .data-page-title i {
+  font-size: 22px;
+  color: #475569;
+}
+
+body.pages-accumulated-data .data-badge,
+body[data-page="accumulated-data"] .data-badge {
+  padding: 5px 12px;
+  border-radius: 8px;
+  font-size: 11px;
+  font-weight: 500;
+  background: #f8fafc;
+  color: #64748b;
+  margin-left: 10px;
+  letter-spacing: 0.03em;
+  border: 1px solid #e2e8f0;
+}
+
+body.pages-accumulated-data .data-page-note,
+body[data-page="accumulated-data"] .data-page-note {
+  font-size: 13px;
+  color: #64748b;
+  margin-top: 10px;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+body.pages-accumulated-data .data-page-actions .btn,
+body[data-page="accumulated-data"] .data-page-actions .btn {
+  padding: 10px 20px;
+  font-size: 13px;
+  min-height: 40px;
+  border-radius: 8px;
+  font-weight: 500;
+  background: #0f172a !important;
+  color: #fff !important;
+  border: none !important;
+  transition: all 0.2s ease;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+body.pages-accumulated-data .data-page-actions .btn:hover,
+body[data-page="accumulated-data"] .data-page-actions .btn:hover {
+  background: #1e293b !important;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+}
+
+/* Loading */
+.charts-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  padding: 120px 20px;
+  color: #64748b;
+}
+
+.charts-loading .spin {
+  font-size: 36px;
+  color: #94a3b8;
+  animation: acc-spin 0.9s linear infinite;
+}
+
+@keyframes acc-spin {
+  to { transform: rotate(360deg); }
+}
+
+.charts-loading p {
+  font-size: 14px;
+  font-weight: 500;
+  color: #94a3b8;
+}
+
+/* Charts grid */
+.charts-container {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+  margin-top: 0;
+}
+
+.chart-card {
+  background: #fff;
+  border-radius: 10px;
+  padding: 16px;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+  transition: box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.chart-card:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  border-color: rgba(0, 0, 0, 0.08);
+}
+
+.chart-card-header {
+  margin-bottom: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.chart-card-header h3 {
+  font-size: 14px;
+  font-weight: 600;
+  color: #1e293b;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  letter-spacing: -0.02em;
+}
+
+.chart-card-header h3 i {
+  font-size: 18px;
+  color: #64748b;
+}
+
+.chart-card-header h3::before {
+  content: "";
+  width: 3px;
+  height: 18px;
+  background: linear-gradient(180deg, #64748b 0%, #94a3b8 100%);
+  border-radius: 3px;
+}
+
+.chart-wrapper {
+  position: relative;
+  width: 100%;
+  height: 240px;
+  min-height: 200px;
+}
+
+.chart-wrapper-pie {
+  height: 240px;
+  min-height: 200px;
+}
+
+.chart-wrapper > div,
+.chart-wrapper-pie > div {
+  width: 100% !important;
+  height: 100% !important;
+  min-height: inherit;
+}
+
+/* Empty state */
+.charts-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  padding: 100px 32px;
+  color: #64748b;
+  text-align: center;
+  background: #fff;
+  border-radius: 12px;
+  border: 1px dashed #e2e8f0;
+}
+
+.charts-empty i {
+  font-size: 56px;
+  color: #cbd5e1;
+}
+
+.charts-empty p {
+  font-size: 14px;
+  font-weight: 500;
+  color: #64748b;
+}
+
+/* Tablet */
+@media (max-width: 1024px) {
+  body.pages-accumulated-data .main .container-main,
+  body[data-page="accumulated-data"] .main .container-main {
+    padding: 20px 24px 28px !important;
+  }
+
+  .charts-container {
+    gap: 16px;
+  }
+
+  .chart-wrapper {
+    height: 220px;
+    min-height: 180px;
+  }
+
+  .chart-wrapper-pie {
+    height: 220px;
+    min-height: 180px;
+  }
+}
+
+/* Mobile landscape / small tablet */
+@media (max-width: 900px) {
+  .charts-container {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .chart-wrapper {
+    height: 240px;
+    min-height: 200px;
+  }
+
+  .chart-wrapper-pie {
+    height: 240px;
+    min-height: 200px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 767px) {
+  body.pages-accumulated-data .main .container-main,
+  body[data-page="accumulated-data"] .main .container-main {
+    padding: 16px 16px 24px !important;
+  }
+
+  body.pages-accumulated-data .data-page-header,
+  body[data-page="accumulated-data"] .data-page-header {
+    margin-bottom: 20px;
+    padding: 16px 18px;
+  }
+
+  body.pages-accumulated-data .data-page-header-row,
+  body[data-page="accumulated-data"] .data-page-header-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  body.pages-accumulated-data .data-page-title,
+  body[data-page="accumulated-data"] .data-page-title {
+    font-size: 17px !important;
+    justify-content: center;
+  }
+
+  body.pages-accumulated-data .data-page-note,
+  body[data-page="accumulated-data"] .data-page-note {
+    font-size: 12px !important;
+    text-align: center;
+  }
+
+  body.pages-accumulated-data .data-page-actions,
+  body[data-page="accumulated-data"] .data-page-actions {
+    display: flex;
+    justify-content: center;
+  }
+
+  .chart-card {
+    padding: 14px 16px;
+  }
+
+  .chart-card-header {
+    margin-bottom: 10px;
+    padding-bottom: 8px;
+  }
+
+  .chart-card-header h3 {
+    font-size: 13px;
+  }
+
+  .chart-wrapper {
+    height: 220px;
+    min-height: 180px;
+  }
+
+  .chart-wrapper-pie {
+    height: 220px;
+    min-height: 180px;
+  }
+}
+
+/* Small mobile */
+@media (max-width: 480px) {
+  body.pages-accumulated-data .main .container-main,
+  body[data-page="accumulated-data"] .main .container-main {
+    padding: 12px 12px 20px !important;
+  }
+
+  .charts-container {
+    gap: 14px;
+  }
+
+  .chart-card {
+    padding: 12px 14px;
+  }
+
+  .chart-wrapper {
+    height: 200px;
+    min-height: 170px;
+  }
+
+  .chart-wrapper-pie {
+    height: 200px;
+    min-height: 170px;
+  }
+}

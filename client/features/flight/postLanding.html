@@ -1,0 +1,74 @@
+<div style="margin-top:25px;">
+<section class="post-landing-box">
+  <div class="post-card-linear">
+
+    <!-- Toggle row -->
+    <div class="linear-row">
+      <span class="linear-label">異常なし</span>
+
+      <label class="linear-switch">
+        <input type="checkbox" id="noIssues">
+        <span class="linear-slider"></span>
+      </label>
+    </div>
+
+    <!-- Comment and Issue Fields Container -->
+    <div id="postLandingFieldsContainer">
+      <label for="landingComment" class="linear-subtitle">備考・コメント</label>
+      <textarea id="landingComment" class="linear-textarea"
+        placeholder="「飛行の安全に影響のあった事項」"></textarea>
+
+      <div id="issueFieldsContainer">
+        <label for="flightSquawk" class="linear-subtitle">不具合事項</label>
+        <textarea id="flightSquawk" class="linear-textarea"
+          placeholder="「不具合事項」"></textarea>
+
+        <label for="actionDate" class="linear-subtitle">処置年月日</label>
+        <input type="date" id="actionDate" class="linear-textarea" 
+          style="min-height:auto; height:52px; max-height:none; resize:none;"
+          placeholder="処置年月日を選択">
+
+        <label for="correctiveAction" class="linear-subtitle">処置その他</label>
+        <textarea id="correctiveAction" class="linear-textarea"
+          placeholder="「処置その他」"></textarea>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+
+
+  <h3>本日の飛行データ</h3>
+  <div style="border:1px solid #ccc; border-radius:12px; background:#fff; padding:25px; margin-top:8px;
+              box-shadow:0 3px 8px rgba(0,0,0,0.1); display:flex; flex-direction:column; align-items:center;">
+    <button id="toggleDailyDataBtn" class="secondary" style="width:200px; padding:10px 16px; font-size:15px; border:none;
+                   background:#5a6772; color:#fff; border-radius:8px; font-weight:bold; cursor:pointer;">
+      データを表示する
+    </button>
+    <div id="dailyDataSection" style="display:none; margin-top:18px; width:100%; text-align:center;">
+      <div id="dailyDataTableContainer" style="overflow-x:auto; width:100%;">
+        <table id="dailyDataTable" style="width:100%; margin:10px auto; border-collapse:collapse; font-size:14px;">
+          <thead>
+            <tr style="background:#f8f8f8;">
+              <th style="border:1px solid #999; padding:8px; text-align:center;">操縦者</th>
+              <th style="border:1px solid #999; padding:8px; text-align:center;">機体</th>
+              <th style="border:1px solid #999; padding:8px; text-align:center;">目的</th>
+              <th style="border:1px solid #999; padding:8px; text-align:center;">場所</th>
+              <th style="border:1px solid #999; padding:8px; text-align:center;">離陸時間</th>
+              <th style="border:1px solid #999; padding:8px; text-align:center;">着陸時間</th>
+              <th style="border:1px solid #999; padding:8px; text-align:center;">飛行時間</th>
+              <th style="border:1px solid #999; padding:8px; text-align:center;">備考</th>
+            </tr>
+          </thead>
+          <tbody id="dailyDataTableBody">
+            <tr>
+              <td colspan="8" style="padding:20px; color:#999; text-align:center;">データがありません</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>

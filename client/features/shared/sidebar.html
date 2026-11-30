@@ -1,0 +1,32 @@
+<!-- SIDEBAR COMPONENT - Reusable -->
+<aside class="sidebar" id="sidebar">
+  <div class="logo" id="sidebarToggle">
+    <i class="ri-flight-takeoff-line"></i>
+    <span>AEROLOG</span>
+  </div>
+
+  <nav class="menu">
+    <a href="/home" data-menu-item="home"><i class="ri-home-line"></i> ホーム</a>
+    <a href="/registration" data-menu-item="registration"><i class="ri-file-chart-line"></i> 登録管理</a>
+    <a href="/template1" data-menu-item="template1"><i class="ri-file-chart-line"></i> 様式１&２</a>
+    <a href="/template3" data-menu-item="maintenance"><i class="ri-tools-line"></i> 様式３</a>
+    <a href="/template4" data-menu-item="template4"><i class="ri-user-line"></i> 個人記録</a>
+    <a href="/accumulated-data" data-menu-item="accumulated-data"><i class="ri-bar-chart-line"></i> 累計データ管理</a>
+    <a href="/data" data-menu-item="data"><i class="ri-database-line"></i> データ管理</a>
+  </nav>
+
+  <button class="sidebar-toggle-btn" id="sidebarToggleBtn" type="button"></button>
+</aside>
+
+<script>
+  // Sidebar toggle functionality
+  document.addEventListener("DOMContentLoaded", () => {
+    document.body.classList.add("sidebar-collapsed");
+    const toggleBtn = document.getElementById("sidebarToggleBtn");
+    if (toggleBtn) {
+      toggleBtn.addEventListener("click", () => {
+        document.body.classList.toggle("sidebar-collapsed");
+      });
+    }
+  });
+</script>

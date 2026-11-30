@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>管理者ページ | AEROLOG (エアログ)</title>
+  <link rel="icon" href="/assets/img/logo-icon.png" type="image/png">
+  <!-- CSS -->
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="stylesheet" href="/assets/css/template/selectBox.css">
+  <link rel="stylesheet" href="/assets/css/admin/admin.css">
+  <link rel="stylesheet" href="/assets/css/shared/alertModal.css">
+  <link rel="stylesheet" href="/assets/css/shared/toast.css">
+  
+  <!-- Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.3.0/fonts/remixicon.css" rel="stylesheet" />
+
+  <!-- JS -->
+  <script src="/config.js"></script>
+  <script type="module" src="/features/admin/admin.js"></script>
+</head>
+
+<body class="sidebar-collapsed">
+
+<div class="layout">
+  <!-- SIDEBAR - Loaded dynamically via sidebar.js -->
+  <!-- Sidebar will be injected here -->
+
+  <main class="main">
+    <div class="container-main">
+
+      <!-- Page header -->
+      <!-- <div class="page-header">
+        <div class="header-center">
+          <div class="page-title">
+            管理者ページ
+            <span class="badge-soft">Admin</span>
+          </div>
+          <div class="page-subtitle">
+            ユーザーアカウントとデータを管理できます。
+          </div>
+        </div>
+      </div> -->
+
+      <!-- Tabs -->
+      <nav class="admin-tabs" aria-label="管理メニュー">
+        <a class="tab-btn active" href="#user" data-tab="users" role="tab" aria-selected="true">
+          <i class="ri-user-line"></i>
+          ユーザー管理
+        </a>
+        <a class="tab-btn" href="#flights" data-tab="flights" role="tab" aria-selected="false">
+          <i class="ri-flight-takeoff-line"></i>
+          飛行記録
+        </a>
+        <a class="tab-btn" href="#maintenance" data-tab="maintenance" role="tab" aria-selected="false">
+          <i class="ri-tools-line"></i>
+          点検整備記録
+        </a>
+        <a class="tab-btn" href="#payments" data-tab="payments" role="tab" aria-selected="false">
+          <i class="ri-bank-card-line"></i>
+          決済・契約
+        </a>
+        <a class="tab-btn" href="#cancellation" data-tab="paymentCancellations" role="tab" aria-selected="false">
+          <i class="ri-file-list-3-line"></i>
+          解約理由
+        </a>
+      </nav>
+
+      <!-- Tab Content: Users -->
+      <div id="usersTab" class="tab-content active">
+        <div class="card">
+          <div class="card-header">
+            <h3>ユーザー一覧</h3>
+            <div class="card-actions">
+              <input type="text" id="userSearch" class="search-input" placeholder="ユーザーを検索..." onkeyup="filterUsers()">
+              <button class="btn btn-secondary" type="button" onclick="openAutoCreateUserModal()">
+                <i class="ri-user-add-line"></i> アカウント自動作成
+              </button>
+              <button class="btn btn-primary" onclick="refreshUsers()">
+                <i class="ri-refresh-line"></i> 更新
+              </button>
+            </div>
+          </div>
+          <div class="table-container">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>名前</th>
+                  <th>メール</th>
+                  <th>役割</th>
+                  <th>飛行記録</th>
+                  <th>点検記録</th>
+                  <th>登録日</th>
+                  <th>決済</th>
+                  <th>操作</th>
+                </tr>
+              </thead>
+              <tbody id="usersTableBody">
+                <tr>
+                  <td colspan="9" style="text-align: center; padding: 20px;">
+                    <i class="ri-loader-4-line spin"></i> 読み込み中...
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab Content: Flights -->
+      <div id="flightsTab" class="tab-content">
+        <div class="card">
+          <div class="card-header">
+            <h3 id="flightsTabTitle">飛行記録一覧</h3>
+            <div class="card-actions">
+              <input type="text" id="flightSearch" class="search-input" placeholder="操縦者を検索..." onkeyup="filterFlights()">
+              <input type="date" id="flightStartDate" class="date-input" onchange="filterFlights()">
+              <input type="date" id="flightEndDate" class="date-input" onchange="filterFlights()">
+              <div class="card-actions-buttons">
+                <button class="btn btn-primary" onclick="refreshFlights()">
+                  <i class="ri-refresh-line"></i> 更新
+                </button>
+                <button class="btn btn-secondary" onclick="clearUserFilter()" id="clearUserFilterBtn" style="display: none;">
+                  <i class="ri-close-line"></i> フィルター解除
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="table-container">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th style="width: 120px;">ID</th>
+                  <th class="col-username">ユーザー</th>
+                  <th>操縦者</th>
+                  <th>機体</th>
+                  <th>目的</th>
+                  <th class="col-place">場所</th>
+                  <th>離陸時刻</th>
+                  <th>着陸時刻</th>
+                  <th>操作</th>
+                </tr>
+              </thead>
+              <tbody id="flightsTableBody">
+                <tr>
+                  <td colspan="9" style="text-align: center; padding: 20px;">
+                    <i class="ri-loader-4-line spin"></i> 読み込み中...
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div id="flightsPagination" class="pagination"></div>
+        </div>
+      </div>
+
+      <!-- Tab Content: Maintenance -->
+      <div id="maintenanceTab" class="tab-content">
+        <div class="card">
+          <div class="card-header">
+            <h3 id="maintenanceTabTitle">点検整備記録一覧</h3>
+            <div class="card-actions">
+              <input type="text" id="maintenanceSearch" class="search-input" placeholder="操縦者を検索..." onkeyup="filterMaintenance()">
+              <input type="date" id="maintenanceStartDate" class="date-input" onchange="filterMaintenance()">
+              <input type="date" id="maintenanceEndDate" class="date-input" onchange="filterMaintenance()">
+              <div class="card-actions-buttons">
+                <button class="btn btn-primary" onclick="refreshMaintenance()">
+                  <i class="ri-refresh-line"></i> 更新
+                </button>
+                <button class="btn btn-secondary" onclick="clearUserFilterMaintenance()" id="clearUserFilterMaintenanceBtn" style="display: none;">
+                  <i class="ri-close-line"></i> フィルター解除
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="table-container">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th style="width: 120px;">ID</th>
+                  <th class="col-username">ユーザー</th>
+                  <th class="col-engineer">実施者</th>
+                  <th>機体</th>
+                  <th>実施日</th>
+                  <th class="col-place">場所</th>
+                  <th>総飛行時間</th>
+                  <th>実施理由</th>
+                  <th>備考</th>
+                  <th>点検内容</th>
+                  <th>操作</th>
+                </tr>
+              </thead>
+              <tbody id="maintenanceTableBody">
+                <tr>
+                  <td colspan="11" style="text-align: center; padding: 20px;">
+                    <i class="ri-loader-4-line spin"></i> 読み込み中...
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div id="maintenancePagination" class="pagination"></div>
+        </div>
+      </div>
+
+      <!-- Tab Content: Payments / subscriptions (per account) -->
+      <div id="paymentsTab" class="tab-content">
+        <div class="card">
+          <div class="card-header">
+            <h3>決済・契約一覧</h3>
+            <div class="card-actions card-actions--payments">
+              <select id="paymentsMethodFilter" class="payments-method-filter-native" onchange="filterPaymentsDetailByMethod()">
+                <option value="">決済方法</option>
+              </select>
+              <div class="card-actions-buttons">
+                <button class="btn btn-success" type="button" onclick="startPaymentsNewContractDraftRow()">
+                  <i class="ri-file-add-line"></i> 新規契約
+                </button>
+                <button class="btn btn-primary" type="button" onclick="refreshPaymentsDetail()">
+                  <i class="ri-refresh-line"></i> 更新
+                </button>
+                <button class="btn btn-secondary" type="button" onclick="exportPaymentsDetailCsv()">
+                  <i class="ri-file-excel-2-line"></i> CSV出力
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="table-container">
+            <table class="admin-table admin-table--payments-detail">
+              <thead>
+                <tr>
+                  <th>ユーザーID</th>
+                  <th>名前</th>
+                  <th>メール</th>
+                  <th>決済番号</th>
+                  <th>登録プラン</th>
+                  <th>決済方法</th>
+                  <th>ステータス</th>
+                  <th>有効期限</th>
+                  <th>自動更新</th>
+                  <th>操作</th>
+                </tr>
+              </thead>
+              <tbody id="paymentsDetailTableBody">
+                <tr>
+                  <td colspan="10" style="text-align: center; padding: 20px;">
+                    <i class="ri-loader-4-line spin"></i> 読み込み中...
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab Content: Payment cancellations -->
+      <div id="paymentCancellationsTab" class="tab-content">
+        <div class="card">
+          <div class="card-header">
+            <h3>解約理由ログ</h3>
+            <div class="card-actions">
+              <button class="btn btn-primary" type="button" onclick="refreshPaymentCancellations()">
+                <i class="ri-refresh-line"></i> 更新
+              </button>
+              <button class="btn btn-secondary" type="button" onclick="exportPaymentCancellationsCsv()">
+                <i class="ri-file-excel-2-line"></i> CSV出力
+              </button>
+            </div>
+          </div>
+          <div class="table-container">
+            <table class="admin-table admin-table--payment-cancellations">
+              <thead>
+                <tr>
+                  <th>ユーザー情報</th>
+                  <th>メール</th>
+                  <th>契約</th>
+                  <th>解約理由</th>
+                  <th>作成日時</th>
+                  <th>更新日時</th>
+                  <th>操作</th>
+                </tr>
+              </thead>
+              <tbody id="paymentCancellationsTableBody">
+                <tr>
+                  <td colspan="7" style="text-align: center; padding: 20px;">
+                    <i class="ri-information-line"></i> 「更新」を押して読み込んでください
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+</div>
+
+<!-- MODAL: User payment (admin) -->
+<div id="userPaymentModal" class="confirm-modal user-payment-modal">
+  <div class="confirm-box user-payment-box">
+    <div class="confirm-header">
+      <span class="confirm-icon"><i class="ri-bank-card-line"></i></span>
+      <h3 class="confirm-title" id="userPaymentModalTitle">決済情報</h3>
+    </div>
+    <p class="user-payment-sub" id="userPaymentModalSub"></p>
+    <div id="userPaymentModalBody" class="user-payment-body">
+      <p class="user-payment-loading"><i class="ri-loader-4-line spin"></i> 読み込み中...</p>
+    </div>
+    <div class="user-payment-edit">
+      <h4 class="user-payment-edit-title">管理者による更新</h4>
+      <p class="user-payment-hint">PATCH <code>/api/user/users/:userId/payment</code></p>
+      <div class="user-payment-form-grid">
+        <label>
+          <span>status</span>
+          <select id="userPaymentFieldStatus">
+            <option value="">（変更なし）</option>
+            <option value="paid">paid</option>
+            <option value="pending">pending</option>
+            <option value="failed">failed</option>
+          </select>
+        </label>
+        <label>
+          <span>planType</span>
+          <select id="userPaymentFieldPlanType">
+            <option value="">（変更なし）</option>
+            <option value="monthly">monthly</option>
+            <option value="yearly">yearly</option>
+          </select>
+        </label>
+        <label>
+          <span>accountType</span>
+          <select id="userPaymentFieldAccountType">
+            <option value="">（変更なし）</option>
+            <option value="personal">personal</option>
+            <option value="company">company</option>
+          </select>
+        </label>
+        <label>
+          <span>paymentMethod</span>
+          <select id="userPaymentFieldPaymentMethod">
+            <option value="">（変更なし）</option>
+          </select>
+        </label>
+        <label>
+          <span>autoRenew</span>
+          <select id="userPaymentFieldAutoRenew">
+            <option value="">（変更なし）</option>
+            <option value="true">true</option>
+            <option value="false">false</option>
+          </select>
+        </label>
+        <label>
+          <span>periodEndAt（有効期限）</span>
+          <input id="userPaymentFieldPeriodEndAt" type="datetime-local" />
+        </label>
+        <label class="user-payment-full">
+          <span>追加JSON（任意・上記とマージ）</span>
+          <textarea id="userPaymentFieldExtraJson" rows="3" placeholder='例: { "note": "..." }'></textarea>
+        </label>
+      </div>
+    </div>
+    <div class="confirm-actions user-payment-actions">
+      <button type="button" class="btn-cancel" onclick="closeUserPaymentModal()">閉じる</button>
+      <button type="button" class="btn-primary" id="userPaymentSaveBtn" onclick="saveUserPaymentFromModal()">保存</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: Auto Create User Account -->
+<div id="autoCreateUserModal" class="confirm-modal auto-create-user-modal">
+  <div class="confirm-box auto-create-user-box">
+    <div class="confirm-header">
+      <span class="confirm-icon"><i class="ri-user-add-line"></i></span>
+      <h3 class="confirm-title">ユーザーアカウント自動作成</h3>
+    </div>
+    <div class="auto-create-user-content">
+      <div class="auto-create-user-section-title">アカウント情報</div>
+      <div class="auto-create-user-grid">
+        <label>
+          <span>名前</span>
+          <input id="autoCreateUserName" type="text" placeholder="例: 山田 太郎" />
+        </label>
+        <label>
+          <span>メール</span>
+          <div class="auto-create-user-inline">
+            <input id="autoCreateUserEmail" type="email" placeholder="example@gmail.com" />
+            <button type="button" class="btn btn-sm btn-secondary auto-create-user-inline-btn" onclick="generateAutoCreateUserEmail()">自動生成</button>
+          </div>
+        </label>
+        <label class="auto-create-user-full">
+          <span>パスワード</span>
+          <div class="auto-create-user-inline">
+            <input id="autoCreateUserPassword" type="text" placeholder="パスワードを入力してください" autocomplete="new-password" />
+            <button type="button" class="btn btn-sm btn-secondary auto-create-user-inline-btn" onclick="generateAutoCreateUserPassword()">自動生成</button>
+          </div>
+        </label>
+      </div>
+      <div class="auto-create-user-section-title">契約情報</div>
+      <div class="auto-create-user-grid">
+        <label>
+          <span>決済方法</span>
+          <select id="autoCreateUserPaymentMethod">
+            <option value="FREE">決済免除</option>
+            <option value="BANK_TRANSFER">銀行振込</option>
+          </select>
+        </label>
+        <label>
+          <span>契約種別</span>
+          <select id="autoCreateUserAccountType">
+            <option value="">選択してください</option>
+            <option value="personal">個人</option>
+            <option value="company">法人</option>
+          </select>
+        </label>
+        <label>
+          <span>支払い周期</span>
+          <select id="autoCreateUserPlanType">
+            <option value="">選択してください</option>
+            <option value="monthly">月額払い</option>
+            <option value="yearly">年額払い</option>
+          </select>
+        </label>
+        <label>
+          <span>有効期限</span>
+          <input id="autoCreateUserPeriodEndAt" type="datetime-local" />
+        </label>
+      </div>
+    </div>
+    <div class="confirm-actions auto-create-user-actions">
+      <button type="button" class="btn-cancel" onclick="closeAutoCreateUserModal()">キャンセル</button>
+      <button type="button" class="btn-primary" id="autoCreateUserSubmitBtn" onclick="submitAutoCreateUser()">作成する</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: Delete Confirmation (đồng bộ với template1/maintenance) -->
+<div id="deleteModal" class="confirm-modal">
+  <div class="confirm-box">
+    <div class="confirm-header">
+      <span class="confirm-icon">!</span>
+      <h3 class="confirm-title">削除の確認</h3>
+    </div>
+    <p class="confirm-text">
+      <span id="deleteModalMessage">この操作は取り消せません。本当に削除しますか？</span>
+    </p>
+    <div class="confirm-actions">
+      <button type="button" class="btn-cancel" onclick="closeDeleteModal()">キャンセル</button>
+      <button type="button" class="btn-danger" onclick="confirmDelete()">削除する</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- NEW SIDEBAR - Load dynamically -->
+<script type="module">
+  import { loadSidebar } from "/features/shared/sidebar.js";
+  
+  // Load sidebar when DOM is ready
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', async () => {
+      await loadSidebar("admin");
+    });
+  } else {
+    (async () => {
+      await loadSidebar("admin");
+    })();
+  }
+</script>
+
+<!-- Toast Container -->
+<div id="toast-container"></div>
+
+</body>
+</html>

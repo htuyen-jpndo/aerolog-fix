@@ -1,0 +1,525 @@
+/* ===============================
+   REPORT EXPORT – DESKTOP
+=============================== */
+.report-box {
+  margin-top: 25px;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  background: #fff;
+  padding: 16px;
+}
+
+.report-title {
+  margin-top: 0;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+/* ===============================
+   FORM 1 – DRONE + PILOT GRID (DESKTOP)
+=============================== */
+.report-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin: 8px 0;
+}
+
+.report-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 8px 0;
+}
+
+/* report-row-two was replaced by report-grid-2 */
+
+.report-row label {
+  min-width: 120px;
+  font-weight: 600;
+}
+
+.report-box .report-drone-field,
+.report-box .report-pilot-field {
+  flex: 1;
+  min-width: 0;
+}
+
+.report-box .report-drone-field .custom-select,
+.report-box .report-pilot-field .custom-select {
+  width: 100%;
+}
+
+.report-box .report-drone-field .custom-select .selected,
+.report-box .report-pilot-field .custom-select .selected {
+  height: 56px;
+  padding: 0 56px 0 20px;
+  display: flex;
+  align-items: center;
+  background: #ffffff;
+  border: 1.5px solid #c7d7f5;
+  border-radius: 16px;
+  font-size: 16px;
+  font-weight: 500;
+  color: #243b5a;
+  cursor: pointer;
+  position: relative;
+  transition: border 0.2s ease, box-shadow 0.2s ease;
+}
+
+.report-box .report-drone-field .custom-select .selected:hover,
+.report-box .report-pilot-field .custom-select .selected:hover {
+  border-color: #8fb3ff;
+}
+
+.report-box .report-drone-field .custom-select .selected::after,
+.report-box .report-pilot-field .custom-select .selected::after {
+  content: "";
+  position: absolute;
+  right: 22px;
+  top: 50%;
+  width: 10px;
+  height: 10px;
+  border-right: 2px solid #64748b;
+  border-bottom: 2px solid #64748b;
+  transform: translateY(-60%) rotate(45deg);
+  transition: 0.25s ease;
+}
+
+.report-row .form-field.open .custom-select .selected::after {
+  transform: translateY(-40%) rotate(-135deg);
+  border-color: #4d8df6;
+}
+
+.report-box .report-drone-field .dropdown,
+.report-box .report-pilot-field .dropdown,
+#dropdown-portal .dropdown:has(.drone-names),
+#dropdown-portal .dropdown[data-field-id*="reportDrone"],
+#dropdown-portal .dropdown[data-field-id*="reportPilot"] {
+  position: fixed;
+  background: #ffffff;
+  border: 1.5px solid #c7d7f5;
+  border-radius: 16px;
+  max-height: 280px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  display: none;
+  z-index: 2147483647;
+  scrollbar-width: thin;
+  scrollbar-color: #b0c0d8 #f0f4ff;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+}
+
+.report-box .report-drone-field .dropdown::-webkit-scrollbar,
+.report-box .report-pilot-field .dropdown::-webkit-scrollbar,
+#dropdown-portal .dropdown:has(.drone-names)::-webkit-scrollbar,
+#dropdown-portal .dropdown[data-field-id*="reportDrone"]::-webkit-scrollbar,
+#dropdown-portal .dropdown[data-field-id*="reportPilot"]::-webkit-scrollbar {
+  width: 10px;
+}
+
+.report-box .report-drone-field .dropdown::-webkit-scrollbar-track,
+.report-box .report-pilot-field .dropdown::-webkit-scrollbar-track,
+#dropdown-portal .dropdown:has(.drone-names)::-webkit-scrollbar-track,
+#dropdown-portal .dropdown[data-field-id*="reportDrone"]::-webkit-scrollbar-track,
+#dropdown-portal .dropdown[data-field-id*="reportPilot"]::-webkit-scrollbar-track {
+  background: #f0f4ff;
+  border-radius: 10px;
+}
+
+.report-box .report-drone-field .dropdown::-webkit-scrollbar-thumb,
+.report-box .report-pilot-field .dropdown::-webkit-scrollbar-thumb,
+#dropdown-portal .dropdown:has(.drone-names)::-webkit-scrollbar-thumb,
+#dropdown-portal .dropdown[data-field-id*="reportDrone"]::-webkit-scrollbar-thumb,
+#dropdown-portal .dropdown[data-field-id*="reportPilot"]::-webkit-scrollbar-thumb {
+  background: #b0c0d8;
+  border-radius: 5px;
+}
+
+.report-box .report-drone-field .dropdown::-webkit-scrollbar-thumb:hover,
+.report-box .report-pilot-field .dropdown::-webkit-scrollbar-thumb:hover,
+#dropdown-portal .dropdown:has(.drone-names)::-webkit-scrollbar-thumb:hover,
+#dropdown-portal .dropdown[data-field-id*="reportDrone"]::-webkit-scrollbar-thumb:hover,
+#dropdown-portal .dropdown[data-field-id*="reportPilot"]::-webkit-scrollbar-thumb:hover {
+  background: #8fa0b8;
+}
+
+.report-box .report-drone-field .dropdown.show,
+.report-box .report-pilot-field .dropdown.show,
+#dropdown-portal .dropdown.show:has(.drone-names),
+#dropdown-portal .dropdown.show[data-field-id*="reportDrone"],
+#dropdown-portal .dropdown.show[data-field-id*="reportPilot"] {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Test footer - 50px spacing (only for report export dropdowns) */
+.report-box .report-drone-field .dropdown.show::after,
+.report-box .report-pilot-field .dropdown.show::after,
+#dropdown-portal .dropdown.show[data-field-id*="reportDrone"]::after,
+#dropdown-portal .dropdown.show[data-field-id*="reportPilot"]::after {
+  content: "";
+  display: block;
+  height: 50px;
+  flex-shrink: 0;
+}
+
+.report-box .report-drone-field .option,
+.report-box .report-pilot-field .option {
+  padding: 16px 20px;
+  font-size: 16px;
+  color: #243b5a;
+  cursor: pointer;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.report-box .report-drone-field .option:hover,
+.report-box .report-pilot-field .option:hover {
+  background: #f2f6ff;
+}
+
+.date-range {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  min-width: 0;
+  gap: 10px;
+}
+
+.report-row select,
+.report-row input[type="date"],
+.date-range input[type="date"] {
+  height: 56px;
+  padding: 0 52px 0 18px;           /* match custom-select spacing */
+  border: 1.5px solid #c7d7f5;
+  border-radius: 16px;
+  font-size: 16px;
+  font-weight: 500;
+  color: #243b5a;
+  background: #ffffff;
+  transition: border 0.2s ease, box-shadow 0.2s ease;
+  box-sizing: border-box;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.date-range input[type="date"] {
+  flex: 1 1 0;
+}
+
+.report-row select {
+  flex: 1;
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg width='12' height='8' viewBox='0 0 12 8' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%2364748b' stroke-width='1.8' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 18px center;
+  background-size: 12px;
+}
+
+.report-row select:hover,
+.report-row input[type="date"]:hover,
+.date-range input[type="date"]:hover {
+  border-color: #8fb3ff;
+}
+
+.report-row select:focus,
+.report-row input[type="date"]:focus,
+.date-range input[type="date"]:focus {
+  outline: none;
+  border-color: #4d8df6;
+  box-shadow: 0 0 0 4px rgba(77, 141, 246, 0.18);
+}
+
+.range-sep {
+  margin: 0 4px;
+}
+
+.report-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-top: 15px;
+}
+
+.report-actions .btn-pdf {
+  margin-left: 0;
+}
+
+/* Desktop: Secondary button styling */
+.report-actions .secondary {
+  padding: 14px 28px;
+  height: auto;
+  min-height: 48px;
+  font-size: 16px;
+  font-weight: 600;
+  border-radius: 12px;
+  background: #4f5b67;
+  color: #fff;
+  border: none;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+  transition: 0.25s ease;
+  cursor: pointer;
+}
+
+.report-actions .secondary:hover {
+  background: #3c4650;
+  box-shadow: 0 6px 14px rgba(0,0,0,0.12);
+  transform: translateY(-2px);
+}
+
+.report-actions .secondary:active {
+  transform: translateY(0);
+  box-shadow: 0 3px 8px rgba(0,0,0,0.15);
+}
+
+
+/* ===============================
+   REPORT FORM – MOBILE (UNIFIED)
+=============================== */
+@media (max-width: 600px) {
+  .report-actions {
+    justify-content: stretch;
+  }
+
+  .report-actions .btn {
+    flex: 1 1 100%;
+    width: 100%;
+  }
+
+  .report-grid-2 {
+    grid-template-columns: 1fr;
+  }
+
+  /* ===============================
+     SELECT – FIX iOS BASELINE
+  =============================== */
+  select {
+    width: 100%;
+    height: 54px;
+
+    box-sizing: border-box;
+    padding: 14px 16px;        /* 🔥 QUAN TRỌNG */
+    line-height: normal;       /* 🔥 FIX chữ bị thấp */
+
+    font-size: 16px;           /* iOS safe */
+    font-weight: 500;
+
+    border-radius: 16px;
+    border: 1px solid #d4dcec;
+    background: #ffffff;
+    color: #1b2b40;
+
+    appearance: none;
+    -webkit-appearance: none;
+  }
+
+  /* Placeholder-like option */
+  select option[value=""] {
+    color: #9aa4b2;
+    font-weight: 500;
+  }
+
+  /* ===============================
+     FORM BOX
+  =============================== */
+  .report-box {
+    padding: 20px 16px;
+    border-radius: 20px;
+    background: #ffffff;
+    box-shadow: 0 10px 28px rgba(0,0,0,0.08);
+  }
+
+  .report-title {
+    font-size: 19px;
+    font-weight: 700;
+    color: #1c3454;
+    margin-bottom: 18px;
+  }
+
+  /* ===============================
+     ROW
+  =============================== */
+  .report-row {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+
+  /* report-row-two replaced by report-grid-2 */
+
+  .report-row label {
+    flex: none;
+    min-width: 0;
+    width: 100%;
+    font-size: 14px;
+    font-weight: 600;
+    color: #334b68;
+  }
+
+  .date-range {
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+
+  /* Make drone/pilot fields full width */
+  .report-box .report-drone-field,
+  .report-box .report-pilot-field {
+    width: 100%;
+  }
+
+  .report-box .report-drone-field .custom-select,
+  .report-box .report-pilot-field .custom-select {
+    width: 100%;
+  }
+
+  /* Mobile custom select styling */
+  .report-box .report-drone-field .custom-select .selected,
+  .report-box .report-pilot-field .custom-select .selected {
+    height: 54px;
+    padding: 0 56px 0 16px;
+    font-size: 16px;
+    border: 1px solid #d4dcec;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+  }
+
+  .report-box .report-drone-field .custom-select .selected::after,
+  .report-box .report-pilot-field .custom-select .selected::after {
+    right: 16px;
+  }
+
+  .report-box .report-drone-field .dropdown,
+  .report-box .report-pilot-field .dropdown {
+    max-height: 50vh;
+    max-height: 50dvh;
+    position: absolute !important;
+    overflow-y: auto;
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: #b0c0d8 #f0f4ff;
+  }
+
+  .report-box .report-drone-field .dropdown::-webkit-scrollbar,
+  .report-box .report-pilot-field .dropdown::-webkit-scrollbar {
+    width: 10px;
+  }
+
+  .report-box .report-drone-field .dropdown::-webkit-scrollbar-track,
+  .report-box .report-pilot-field .dropdown::-webkit-scrollbar-track {
+    background: #f0f4ff;
+    border-radius: 10px;
+  }
+
+  .report-box .report-drone-field .dropdown::-webkit-scrollbar-thumb,
+  .report-box .report-pilot-field .dropdown::-webkit-scrollbar-thumb {
+    background: #b0c0d8;
+    border-radius: 5px;
+  }
+
+  .report-box .report-drone-field .dropdown::-webkit-scrollbar-thumb:hover,
+  .report-box .report-pilot-field .dropdown::-webkit-scrollbar-thumb:hover {
+    background: #8fa0b8;
+  }
+
+  .report-box .report-drone-field .option,
+  .report-box .report-pilot-field .option {
+    padding: 14px 16px;
+    font-size: 16px;
+  }
+
+  /* ===============================
+     INPUT / SELECT / DATE – SAME SIZE
+  =============================== */
+  .report-row select,
+  .report-row input[type="date"],
+  .date-range input[type="date"] {
+    width: 100%;
+    max-width: 100%;
+    height: 54px;
+    flex: none;
+
+    box-sizing: border-box;
+    padding: 14px 16px;
+    padding-right: 44px;
+
+    border-radius: 16px;
+    border: 1px solid #d4dcec;
+    background: #ffffff;
+
+    font-size: 16px;
+    font-weight: 500;
+    line-height: normal;
+
+    color: #1b2b40;
+    appearance: none;
+    -webkit-appearance: none;
+  }
+
+  .report-row select:focus,
+  .report-row input[type="date"]:focus,
+  .date-range input[type="date"]:focus {
+    outline: none;
+    border-color: #4d8df6;
+    box-shadow: 0 0 0 4px rgba(77,141,246,0.25);
+  }
+
+  /* Safari: remove internal padding so date text fits */
+  .date-range input[type="date"]::-webkit-datetime-edit,
+  .date-range input[type="date"]::-webkit-datetime-edit-fields-wrapper,
+  .date-range input[type="date"]::-webkit-datetime-edit-text,
+  .date-range input[type="date"]::-webkit-datetime-edit-day-field,
+  .date-range input[type="date"]::-webkit-datetime-edit-month-field,
+  .date-range input[type="date"]::-webkit-datetime-edit-year-field {
+    padding: 0;
+  }
+
+  .date-range input[type="date"]::-webkit-calendar-picker-indicator {
+    width: 22px;
+    height: 22px;
+    padding: 2px;
+    cursor: pointer;
+  }
+
+  /* ===============================
+     RANGE SEPARATOR
+  =============================== */
+  .range-sep {
+    display: none;
+  }
+
+  /* ===============================
+     ACTION BUTTON
+  =============================== */
+  .report-actions {
+    margin-top: 15px;
+  }
+
+  .report-actions .secondary {
+    width: 100%;
+    height: 54px;
+
+    font-size: 16px;
+    font-weight: 600;
+
+    border-radius: 18px;
+    background: #55616c;
+    box-shadow: 0 6px 16px rgba(0,0,0,0.18);
+  }
+
+  .report-actions .secondary:active {
+    transform: translateY(1px);
+    box-shadow: 0 3px 8px rgba(0,0,0,0.22);
+  }
+}

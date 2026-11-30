@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>累計データ管理 | AEROLOG (エアログ)</title>
+  <link rel="icon" href="/assets/img/logo-icon.png" type="image/png">
+  <script src="/config.js"></script>
+  <!-- CSS -->
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="stylesheet" href="/assets/css/profile/profile.css">
+  <link rel="stylesheet" href="/assets/css/admin/admin.css">
+  <link rel="stylesheet" href="/assets/css/data/data.css">
+  <link rel="stylesheet" href="/assets/css/accumulated-data/accumulated-data.css">
+  <link rel="stylesheet" href="/assets/css/shared/alertModal.css">
+  <link rel="stylesheet" href="/assets/css/shared/toast.css">
+  
+  <!-- Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.3.0/fonts/remixicon.css" rel="stylesheet" />
+
+  <!-- Apache ECharts - Professional charting library -->
+  <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+</head>
+
+<body class="sidebar-collapsed pages-accumulated-data" data-page="accumulated-data">
+
+<div class="layout">
+  <main class="main">
+    <div class="container-main">
+
+      <!-- Page header -->
+      <div class="data-page-header">
+        <div class="data-page-header-row">
+          <div class="data-page-title">
+            <i class="ri-bar-chart-line"></i>
+            累計データ管理
+            <span class="data-badge">Data</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Loading state -->
+      <div id="chartsLoading" class="charts-loading">
+        <i class="ri-loader-4-line spin"></i>
+        <p>データを読み込み中...</p>
+      </div>
+
+      <!-- Charts grid -->
+      <div id="chartsContainer" class="charts-container" style="display: none;">
+
+        <!-- 1. Total flight time by aircraft type (Bar chart) -->
+        <div class="chart-card">
+          <div class="chart-card-header">
+            <h3><i class="ri-bar-chart-grouped-line"></i> 機体別・累計飛行時間</h3>
+          </div>
+          <div class="chart-wrapper">
+            <div id="chartByDrone"></div>
+          </div>
+        </div>
+
+        <!-- 2. Flight purpose ratio by aircraft type (Pie/Doughnut) -->
+        <div class="chart-card">
+          <div class="chart-card-header">
+            <h3><i class="ri-pie-chart-line"></i> 機体別・飛行目的割合</h3>
+          </div>
+          <div class="chart-wrapper chart-wrapper-pie">
+            <div id="chartPurposeByDrone"></div>
+          </div>
+        </div> 
+
+        <!-- 3. Monthly flight time trend by aircraft type (Line chart) -->
+        <div class="chart-card">
+          <div class="chart-card-header">
+            <h3><i class="ri-line-chart-line"></i> 機体別・月次飛行時間推移</h3>
+          </div>
+          <div class="chart-wrapper">
+            <div id="chartMonthlyTrend"></div>
+          </div>
+        </div>
+
+        <!-- 4. Flight time by pilot (Bar chart) -->
+        <div class="chart-card">
+          <div class="chart-card-header">
+            <h3><i class="ri-user-line"></i> 操縦者別・飛行時間</h3>
+          </div>
+          <div class="chart-wrapper">
+            <div id="chartByPilot"></div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Empty state -->
+      <div id="chartsEmpty" class="charts-empty" style="display: none;">
+        <i class="ri-inbox-line"></i>
+        <p>飛行記録がありません。様式１でデータを登録してください。</p>
+      </div>
+
+    </div>
+  </main>
+</div>
+
+<!-- Load sidebar -->
+<script type="module">
+  import { loadSidebar } from "/features/shared/sidebar.js";
+  
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', async () => {
+      await loadSidebar("accumulated-data");
+    });
+  } else {
+    (async () => {
+      await loadSidebar("accumulated-data");
+    })();
+  }
+</script>
+
+<script type="module" src="/features/graph/graph.js"></script>
+
+<!-- Toast Container -->
+<div id="toast-container"></div>
+
+</body>
+</html>

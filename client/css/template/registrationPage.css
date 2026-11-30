@@ -1,0 +1,562 @@
+/* Registration management page styles */
+
+/* Tabs - dùng admin-tabs CSS, override màu xanh giống data page */
+.registration-page .admin-tabs.registration-tabs {
+  margin-bottom: 24px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid #e0e0e0;
+}
+
+.registration-page .admin-tabs.registration-tabs .tab-btn {
+  flex: 0 0 auto;
+  padding: 12px 40px;
+  font-size: 15px;
+}
+
+.registration-page .admin-tabs.registration-tabs .tab-btn.active {
+  background: #4d8df6;
+  color: #fff;
+  font-weight: 600;
+}
+
+.registration-page .admin-tabs.registration-tabs .tab-btn.active:hover {
+  background: #3b7ae4;
+}
+
+.registration-page .header {
+  flex-direction: column;
+  gap: 6px;
+}
+
+.registration-page .header-subtitle {
+  margin-top: 6px;
+  font-size: 14px;
+  color: #64748b;
+  text-align: center;
+}
+
+.registration-page .section-subtitle {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 18px 0 14px;
+  font-size: 17px;
+  font-weight: 700;
+  color: #1c3454;
+  padding-bottom: 10px;
+  border-bottom: 2px solid rgba(63, 134, 228, 0.18);
+}
+
+.registration-page .section-subtitle::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #3f86e4;
+  box-shadow: 0 0 0 4px rgba(63, 134, 228, 0.15);
+}
+
+.registration-page .helper-text {
+  margin-bottom: 18px;
+  font-size: 12px;
+  color: #64748b;
+}
+
+.registration-page .helper-text.inline {
+  margin-top: 6px;
+  margin-bottom: 0;
+}
+
+.registration-page .grid-2 {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 26px 40px;
+}
+
+.registration-page .grid-2 .form-field {
+  min-width: 0;
+}
+
+.registration-page .input-wrap-reg {
+  width: 100%;
+  min-width: 0;
+}
+
+/* Tất cả input cùng kích thước (chiều cao + chiều rộng) - trừ radio */
+.registration-page .form-field input:not([type="radio"]) {
+  width: 100%;
+  min-width: 0;
+  min-height: 52px;
+  height: 52px;
+  padding: 14px 18px;
+  box-sizing: border-box;
+  background: #ffffff;
+  border: 1px solid #d4dcec;
+  border-radius: 14px;
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: #1b2b40;
+  transition: 0.25s ease;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.04);
+}
+
+.registration-page .input-wrap-reg.date-input-wrap {
+  width: 100%;
+  min-width: 0;
+}
+
+.registration-page .input-wrap-reg.date-input-wrap input[type="date"] {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: 52px;
+  height: 52px;
+  box-sizing: border-box;
+}
+
+.registration-page .form-field input:not([type="radio"]):focus {
+  outline: none;
+  border-color: #4d8df6;
+  box-shadow: 0 0 0 4px rgba(90,140,255,0.28);
+}
+
+.registration-page .form-field input[readonly] {
+  background: #f8fafc;
+  color: #64748b;
+}
+
+/* リモートID 内蔵/外付け - radio 1 trong 2 */
+.registration-page .remote-id-type-wrap {
+  display: flex;
+  align-items: stretch;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+.registration-page .remote-id-type-wrap .radio-option {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 500;
+  color: #495057;
+  outline: none;
+  border: none;
+  box-shadow: none;
+  background: transparent;
+}
+.registration-page .remote-id-type-wrap .radio-option:focus,
+.registration-page .remote-id-type-wrap .radio-option:focus-within,
+.registration-page .remote-id-type-wrap .radio-option:focus-visible {
+  outline: none !important;
+  box-shadow: none !important;
+  border: none !important;
+}
+.registration-page .remote-id-type-wrap .radio-option input[type="radio"] {
+  width: 18px;
+  height: 18px;
+  accent-color: #2563eb;
+  cursor: pointer;
+  outline: none;
+  border: none;
+  box-shadow: none;
+  background: transparent;
+}
+.registration-page .remote-id-type-wrap .radio-option input[type="radio"]:focus,
+.registration-page .remote-id-type-wrap .radio-option input[type="radio"]:focus-visible {
+  outline: none;
+  box-shadow: none;
+  border: none;
+}
+
+
+.registration-page .registration-actions {
+  margin-top: 18px;
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.registration-page .registration-actions .btn.primary,
+.registration-page .registration-actions .btn.secondary {
+  padding: 0 24px;
+  height: 44px;
+  min-height: 44px;
+  max-height: 44px;
+  width: 160px;
+  font-size: 14px;
+  line-height: 44px;
+  flex: 0 0 auto;
+  border-radius: 10px;
+  box-sizing: border-box;
+  border: 1px solid transparent;
+}
+.registration-page .registration-actions .btn.secondary {
+  border-color: #cbd5e1;
+}
+
+.registration-page .pilot-table-wrap {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.06);
+}
+
+.registration-page .pilot-table {
+  min-width: 1200px;
+  width: max-content;
+}
+
+.registration-page .pilot-table-head,
+.registration-page .pilot-table-row {
+  display: grid;
+  grid-template-columns:
+    160px 120px 200px 140px 220px 200px
+    200px 140px 160px 120px 120px 120px 140px 120px 100px;
+  gap: 16px;
+  align-items: center;
+  padding: 12px 18px;
+}
+
+.registration-page .pilot-table-head {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background-color: #f1f5ff;
+  color: #1c3454;
+  font-weight: 700;
+  font-size: 13px;
+  border-bottom: 2px solid rgba(63, 134, 228, 0.18);
+  min-width: 0;
+}
+.registration-page .pilot-table-head span {
+  background-color: #f1f5ff;
+  color: #1c3454;
+  min-height: 100%;
+  padding: 2px 0;
+}
+
+.registration-page .pilot-table-row {
+  font-size: 14px;
+  color: #1f2937;
+  border-bottom: 1px solid #eef2f7;
+}
+
+.registration-page .pilot-table-row:last-child {
+  border-bottom: none;
+}
+
+.registration-page .pilot-table-row span:nth-last-child(2) {
+  color: #64748b;
+  font-size: 12px;
+}
+
+.registration-page .pilot-table-action {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.registration-page .pilot-table-action .btn {
+  padding: 10px 18px;
+  font-size: 14px;
+}
+.registration-page .pilot-btn-edit {
+  background: #2563eb;
+  color: #fff;
+  border: none;
+}
+.registration-page .pilot-btn-edit:hover {
+  background: #1d4ed8;
+  color: #fff;
+}
+.registration-page .pilot-btn-delete {
+  background: #dc3545;
+  color: #fff;
+  border: none;
+}
+.registration-page .pilot-btn-delete:hover {
+  background: #c82333;
+  color: #fff;
+}
+
+.registration-page .pilot-table-wrap {
+  overflow-x: auto;
+}
+
+.registration-page .pilot-list-empty {
+  padding: 18px;
+  font-size: 14px;
+  color: #94a3b8;
+}
+
+/* Drone (機体) section */
+.registration-page .drone-name-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.registration-page .drone-sync-hint {
+  font-size: 12px;
+  color: #64748b;
+}
+.registration-page .drone-table-wrap {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.06);
+}
+.registration-page .drone-table {
+  min-width: 1400px;
+  width: max-content;
+}
+.registration-page .drone-table-head,
+.registration-page .drone-table-row {
+  display: grid;
+  grid-template-columns: 120px 110px 90px 90px 100px 70px 70px 100px 95px 90px 90px 95px 95px 95px 100px 80px 95px 110px;
+  gap: 10px;
+  align-items: center;
+  padding: 12px 16px;
+}
+.registration-page .drone-table-head {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background-color: #f1f5ff;
+  color: #1c3454;
+  font-weight: 700;
+  font-size: 13px;
+  border-bottom: 2px solid rgba(63, 134, 228, 0.18);
+}
+.registration-page .drone-table-head span {
+  background-color: #f1f5ff;
+  color: #1c3454;
+}
+.registration-page .drone-table-row {
+  font-size: 14px;
+  color: #1f2937;
+  border-bottom: 1px solid #eef2f7;
+}
+.registration-page .drone-table-row:last-child {
+  border-bottom: none;
+}
+.registration-page .drone-table-action {
+  display: flex;
+  gap: 10px;
+}
+.registration-page .drone-list-empty {
+  padding: 18px;
+  font-size: 14px;
+  color: #94a3b8;
+  text-align: center;
+}
+
+/* iPad - 1 cột như iPhone để date input full width (tránh Safari bug 2 cột) */
+@media (max-width: 1024px) {
+  .registration-page #pilot-info .grid-2,
+  .registration-page #drone-info .grid-2 {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+}
+
+/* iPad */
+@media (max-width: 768px) {
+  .registration-page #pilot-info,
+  .registration-page #drone-info {
+    overflow-x: hidden;
+    max-width: 100%;
+    width: 100%;
+  }
+
+  .registration-page #pilot-info .grid-2,
+  .registration-page #drone-info .grid-2 {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+
+  .registration-page #pilot-info .form-field input:not([type="radio"]),
+  .registration-page #drone-info .form-field input:not([type="radio"]) {
+    min-height: 52px;
+    height: 52px;
+    padding: 14px 16px;
+    font-size: 16px;
+  }
+
+  .registration-page .pilot-table,
+  .registration-page .drone-table {
+    min-width: 700px;
+  }
+
+  .registration-page .registration-tab-content {
+    overflow-x: hidden;
+    max-width: 100%;
+  }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .registration-page .admin-tabs.registration-tabs {
+    margin-bottom: 16px;
+    gap: 8px;
+  }
+  .registration-page .admin-tabs.registration-tabs .tab-btn {
+    padding: 10px 36px;
+    font-size: 14px;
+  }
+
+  .registration-page .layout {
+    overflow-x: hidden;
+    max-width: 100vw;
+  }
+
+  .registration-page .main {
+    overflow-x: hidden;
+    padding: 0 12px 24px;
+    box-sizing: border-box;
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  .registration-page .registration-tab-content {
+    overflow-x: hidden;
+    max-width: 100%;
+    width: 100%;
+  }
+
+  .registration-page #pilot-info,
+  .registration-page #drone-info {
+    overflow-x: hidden;
+    max-width: 100%;
+    width: 100%;
+  }
+
+  .registration-page #pilot-info .grid-2,
+  .registration-page #drone-info .grid-2 {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+    min-width: 0;
+    max-width: 100%;
+    width: 100%;
+  }
+
+  .registration-page #pilot-info .form-field,
+  .registration-page #drone-info .form-field {
+    min-width: 0;
+    max-width: 100%;
+    width: 100%;
+  }
+
+  .registration-page #pilot-info .input-wrap-reg,
+  .registration-page #drone-info .input-wrap-reg {
+    width: 100%;
+    overflow: hidden;
+    min-width: 0;
+  }
+
+  .registration-page #pilot-info .form-field label,
+  .registration-page #drone-info .form-field label {
+    display: block;
+  }
+
+  .registration-page #pilot-info .form-field input:not([type="radio"]),
+  .registration-page #drone-info .form-field input:not([type="radio"]) {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    min-height: 52px;
+    height: 52px;
+    box-sizing: border-box;
+    padding: 14px 16px;
+    font-size: 16px;
+  }
+
+  .registration-page .drone-table {
+    min-width: 700px;
+  }
+
+  .registration-page .drone-table-action {
+    flex-direction: column;
+    gap: 10px;
+  }
+  .registration-page .drone-table-action .btn {
+    min-height: 44px;
+    padding: 12px 16px;
+    font-size: 15px;
+    width: 100%;
+  }
+
+  .registration-page .header {
+    padding: 24px 16px 0;
+  }
+
+  .registration-page .glass-panel {
+    padding: 20px 12px;
+    margin: 12px 0;
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+
+  .registration-page .pilot-table {
+    min-width: 900px;
+  }
+
+  .registration-page .pilot-table-action {
+    flex-direction: column;
+    gap: 10px;
+  }
+  .registration-page .pilot-table-action .btn {
+    min-height: 44px;
+    padding: 12px 16px;
+    font-size: 15px;
+    width: 100%;
+  }
+
+  .registration-page .registration-actions .btn.primary,
+  .registration-page .registration-actions .btn.secondary {
+    flex: 1 1 100%;
+    min-width: 0;
+    min-height: 44px;
+    padding: 12px 18px;
+    font-size: 15px;
+    border-radius: 10px;
+    box-sizing: border-box;
+  }
+}
+
+/* iPhone - giữ nguyên ô input, giảm ô date xuống 1/2 kích thước */
+@media (max-width: 480px) {
+  /* 2 ô radio 内蔵/外付け kích thước đồng đều */
+  .registration-page .remote-id-type-wrap {
+    display: flex;
+    width: 100%;
+  }
+  .registration-page .remote-id-type-wrap .radio-option {
+    flex: 1 1 0;
+    min-width: 0;
+    justify-content: center;
+    padding: 12px 8px;
+  }
+
+  .registration-page #pilot-info .input-wrap-reg.date-input-wrap input[type="date"],
+  .registration-page #drone-info .input-wrap-reg.date-input-wrap input[type="date"] {
+    min-height: 36px;
+    height: 36px;
+    padding: 8px 10px;
+    font-size: 14px;
+  }
+
+  /* Safari: bỏ padding nội bộ của date input để khớp kích thước */
+  .registration-page input[type="date"]::-webkit-datetime-edit,
+  .registration-page input[type="date"]::-webkit-datetime-edit-fields-wrapper,
+  .registration-page input[type="date"]::-webkit-datetime-edit-text,
+  .registration-page input[type="date"]::-webkit-datetime-edit-day-field,
+  .registration-page input[type="date"]::-webkit-datetime-edit-month-field,
+  .registration-page input[type="date"]::-webkit-datetime-edit-year-field {
+    padding: 0;
+  }
+}

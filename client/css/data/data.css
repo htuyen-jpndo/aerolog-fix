@@ -1,0 +1,925 @@
+/* ============================================================
+   DATA PAGE STYLES - Match Admin Page Exactly
+============================================================ */
+
+/* Override main padding to match admin page */
+body.pages-data .main,
+body[data-page="data"] .main {
+  padding: 0 !important;
+}
+
+/* Allow horizontal scrolling on data page (global body sets overflow:hidden) */
+body.pages-data,
+body[data-page="data"] {
+  overflow: auto !important;
+}
+
+body.pages-data main,
+body[data-page="data"] main {
+  overflow: auto !important;
+}
+
+/* Override container-main to match admin page - no max-width restriction */
+body.pages-data .main .container-main,
+body[data-page="data"] .main .container-main {
+  max-width: none !important;
+  width: 100% !important;
+  margin: 0 !important;
+  padding: 24px 32px !important;
+}
+
+/* Remove profile.css constraints - higher specificity */
+body.pages-data .container-main,
+body[data-page="data"] .container-main {
+  max-width: none !important;
+  width: 100% !important;
+  margin: 0 !important;
+}
+
+/* Card styling - match admin page */
+body.pages-data .card,
+body[data-page="data"] .card,
+.pages-data .card {
+  padding: 24px !important;
+  border-radius: 8px;
+  border: 1px solid #e0e0e0;
+  background: white;
+  box-shadow: none;
+}
+
+/* Card header - slightly different styling */
+.pages-data .card-header,
+body[data-page="data"] .card-header {
+  margin-bottom: 20px !important;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.pages-data .card-header h3,
+body[data-page="data"] .card-header h3 {
+  font-size: 20px !important;
+  font-weight: 600;
+  color: #2a2a2a;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.pages-data .card-header h3::before,
+body[data-page="data"] .card-header h3::before {
+  content: "";
+  width: 4px;
+  height: 20px;
+  background: #28a745;
+  border-radius: 2px;
+}
+
+/* Card actions - better spacing */
+.pages-data .card-actions,
+body[data-page="data"] .card-actions {
+  gap: 16px !important;
+  flex-wrap: nowrap;
+}
+
+/* Search and filter inputs - larger */
+.pages-data .search-input,
+body[data-page="data"] .search-input {
+  min-width: 250px !important;
+  padding: 10px 16px !important;
+  font-size: 15px !important;
+}
+
+.pages-data .date-input,
+body[data-page="data"] .date-input {
+  min-width: 180px !important;
+  padding: 10px 16px !important;
+  font-size: 15px !important;
+}
+
+/* Buttons - larger */
+.pages-data .btn,
+body[data-page="data"] .btn {
+  padding: 10px 20px !important;
+  font-size: 15px !important;
+  min-height: 42px;
+}
+
+/* Table container - full width, allow horizontal scroll if needed but prefer full display */
+.pages-data .table-container,
+body[data-page="data"] .table-container {
+  width: 100% !important;
+  max-width: 100% !important;
+  overflow-x: auto !important;
+  overflow-y: visible !important;
+  margin-top: 0;
+  -webkit-overflow-scrolling: touch;
+  position: relative;
+}
+
+/* Show scrollbar for table container */
+.pages-data .table-container::-webkit-scrollbar,
+body[data-page="data"] .table-container::-webkit-scrollbar {
+  height: 10px;
+}
+
+.pages-data .table-container::-webkit-scrollbar-track,
+body[data-page="data"] .table-container::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 5px;
+}
+
+.pages-data .table-container::-webkit-scrollbar-thumb,
+body[data-page="data"] .table-container::-webkit-scrollbar-thumb {
+  background: #888;
+  border-radius: 5px;
+}
+
+.pages-data .table-container::-webkit-scrollbar-thumb:hover,
+body[data-page="data"] .table-container::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}
+
+/* Table - full width with proper column widths */
+.pages-data .admin-table,
+body[data-page="data"] .admin-table {
+  /* Let table expand to fit content; container will scroll when needed */
+  width: max-content !important;
+  min-width: 100% !important;
+  max-width: none;
+  table-layout: auto; /* Allow columns to size naturally */
+}
+
+.pages-data .admin-table th,
+body[data-page="data"] .admin-table th {
+  padding: 16px 20px !important;
+  font-size: 15px !important;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.pages-data .admin-table td,
+body[data-page="data"] .admin-table td {
+  padding: 14px 20px !important;
+  font-size: 14px !important;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  line-height: 1.5;
+}
+
+/* Specific column widths for better display - Flights table */
+/* ID column is hidden */
+.pages-data #flightsTab .admin-table th:nth-child(1),
+.pages-data #flightsTab .admin-table td:nth-child(1) {
+  display: none !important;
+}
+
+.pages-data #flightsTab .admin-table th:nth-child(2),
+.pages-data #flightsTab .admin-table td:nth-child(2) {
+  width: 13%;
+  min-width: 130px;
+}
+
+.pages-data #flightsTab .admin-table th:nth-child(3),
+.pages-data #flightsTab .admin-table td:nth-child(3) {
+  width: 16%;
+  min-width: 160px;
+  max-width: 190px;
+}
+
+.pages-data #flightsTab .admin-table th:nth-child(4),
+.pages-data #flightsTab .admin-table td:nth-child(4) {
+  width: 12%;
+  min-width: 120px;
+}
+
+.pages-data #flightsTab .admin-table th:nth-child(5),
+.pages-data #flightsTab .admin-table td:nth-child(5) {
+  width: 19%;
+  min-width: 180px;
+  max-width: 220px;
+  overflow: hidden;
+}
+.pages-data #flightsTab .admin-table td:nth-child(5) .editable-cell,
+.pages-data #flightsTab .admin-table td:nth-child(5) .editable-input {
+  max-width: 100%;
+  box-sizing: border-box;
+}
+.pages-data #flightsTab .admin-table td:nth-child(5) .editable-cell[data-editing="true"] {
+  max-width: 100%;
+  overflow: hidden;
+  word-break: break-word;
+}
+
+.pages-data #flightsTab .admin-table th:nth-child(6),
+.pages-data #flightsTab .admin-table td:nth-child(6) {
+  width: 13%;
+  min-width: 150px;
+}
+
+.pages-data #flightsTab .admin-table th:nth-child(7),
+.pages-data #flightsTab .admin-table td:nth-child(7) {
+  width: 13%;
+  min-width: 150px;
+}
+
+.pages-data #flightsTab .admin-table th:nth-child(8),
+.pages-data #flightsTab .admin-table td:nth-child(8) {
+  width: 9%;
+  min-width: 100px;
+}
+
+/* Cột 操作 - luôn hiển thị, sticky bên phải khi scroll ngang */
+.pages-data #flightsTab .admin-table th:nth-child(9),
+.pages-data #flightsTab .admin-table td:nth-child(9) {
+  width: 13%;
+  min-width: 200px;
+  max-width: 220px;
+  white-space: nowrap;
+  position: sticky;
+  right: 0;
+  background: #fff;
+  box-shadow: -4px 0 8px rgba(0,0,0,0.06);
+  z-index: 1;
+}
+.pages-data #flightsTab .admin-table tbody tr.row-editing td:nth-child(9) {
+  background: #f5f5f5 !important;
+}
+.pages-data #flightsTab .admin-table thead th:nth-child(9) {
+  background: #f8f9fa;
+}
+
+/* Maintenance table column widths */
+/* ID column is hidden */
+.pages-data #maintenanceTab .admin-table th:nth-child(1),
+.pages-data #maintenanceTab .admin-table td:nth-child(1) {
+  display: none !important;
+}
+
+.pages-data #maintenanceTab .admin-table th:nth-child(2),
+.pages-data #maintenanceTab .admin-table td:nth-child(2) {
+  width: 13%;
+  min-width: 150px;
+}
+
+.pages-data #maintenanceTab .admin-table th:nth-child(3),
+.pages-data #maintenanceTab .admin-table td:nth-child(3) {
+  width: 17%;
+  min-width: 180px;
+}
+
+.pages-data #maintenanceTab .admin-table th:nth-child(4),
+.pages-data #maintenanceTab .admin-table td:nth-child(4) {
+  width: 11%;
+  min-width: 120px;
+}
+
+.pages-data #maintenanceTab .admin-table th:nth-child(5),
+.pages-data #maintenanceTab .admin-table td:nth-child(5) {
+  width: 11%;
+  min-width: 120px;
+}
+
+.pages-data #maintenanceTab .admin-table th:nth-child(6),
+.pages-data #maintenanceTab .admin-table td:nth-child(6) {
+  width: 17%;
+  min-width: 120px;
+  max-width: 220px;
+  overflow: hidden;
+}
+.pages-data #maintenanceTab .admin-table td:nth-child(6) .editable-cell,
+.pages-data #maintenanceTab .admin-table td:nth-child(6) .editable-input {
+  max-width: 100%;
+  box-sizing: border-box;
+}
+.pages-data #maintenanceTab .admin-table td:nth-child(6) .editable-cell[data-editing="true"] {
+  max-width: 100%;
+  overflow: hidden;
+  word-break: break-word;
+}
+
+.pages-data #maintenanceTab .admin-table th:nth-child(7),
+.pages-data #maintenanceTab .admin-table td:nth-child(7) {
+  width: 11%;
+  min-width: 120px;
+}
+
+.pages-data #maintenanceTab .admin-table th:nth-child(8),
+.pages-data #maintenanceTab .admin-table td:nth-child(8) {
+  width: 11%;
+  min-width: 120px;
+}
+
+.pages-data #maintenanceTab .admin-table th:nth-child(9),
+.pages-data #maintenanceTab .admin-table td:nth-child(9) {
+  width: 9%;
+  min-width: 100px;
+}
+
+/* Cột 操作 - luôn hiển thị, sticky bên phải khi scroll ngang */
+.pages-data #maintenanceTab .admin-table th:nth-child(10),
+.pages-data #maintenanceTab .admin-table td:nth-child(10) {
+  width: 11%;
+  min-width: 200px;
+  max-width: 220px;
+  white-space: nowrap;
+  position: sticky;
+  right: 0;
+  background: #fff;
+  box-shadow: -4px 0 8px rgba(0,0,0,0.06);
+  z-index: 1;
+}
+.pages-data #maintenanceTab .admin-table tbody tr.row-editing td:nth-child(10) {
+  background: #f5f5f5 !important;
+}
+.pages-data #maintenanceTab .admin-table thead th:nth-child(10) {
+  background: #f8f9fa;
+}
+
+/* Action buttons in table */
+.pages-data .action-buttons,
+body[data-page="data"] .action-buttons {
+  gap: 8px;
+  display: flex;
+  align-items: center;
+}
+
+.pages-data .action-buttons .btn,
+body[data-page="data"] .action-buttons .btn {
+  padding: 8px 16px !important;
+  font-size: 14px !important;
+  min-height: 36px;
+}
+
+/* Tabs - slightly different styling to differentiate */
+.pages-data .admin-tabs,
+body[data-page="data"] .admin-tabs {
+  margin-bottom: 24px !important;
+  padding-bottom: 12px;
+  border-bottom: 2px solid #e0e0e0;
+}
+
+.pages-data .tab-btn,
+body[data-page="data"] .tab-btn {
+  padding: 12px 24px !important;
+  font-size: 15px !important;
+}
+
+/* Different active tab color for data page */
+.pages-data .tab-btn.active,
+body[data-page="data"] .tab-btn.active {
+  background: #28a745;
+  color: #fff;
+}
+
+/* Page header - Small header to differentiate from admin */
+.pages-data .data-page-header,
+body[data-page="data"] .data-page-header {
+  margin-bottom: 20px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #e0e0e0;
+  text-align: center;
+}
+
+.pages-data .data-page-title,
+body[data-page="data"] .data-page-title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-size: 18px;
+  font-weight: 600;
+  color: #2a2a2a;
+  margin-bottom: 4px;
+}
+
+.pages-data .data-page-title i,
+body[data-page="data"] .data-page-title i {
+  font-size: 20px;
+  color: #3f86e4;
+}
+
+.pages-data .data-badge,
+body[data-page="data"] .data-badge {
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-size: 11px;
+  font-weight: 600;
+  background: #e3f2fd;
+  color: #1976d2;
+  margin-left: 4px;
+}
+
+.pages-data .data-page-note,
+body[data-page="data"] .data-page-note {
+  font-size: 13px;
+  color: #666;
+  margin-top: 4px;
+  text-align: center;
+}
+
+/* Pagination - better spacing */
+.pages-data .pagination,
+body[data-page="data"] .pagination {
+  margin-top: 24px !important;
+  padding: 20px 0 !important;
+}
+
+/* ============================================================
+   RESPONSIVE BREAKPOINTS
+============================================================ */
+
+/* Mobile - Small screens (< 768px) */
+@media (max-width: 767px) {
+  body.pages-data .main .container-main,
+  body[data-page="data"] .main .container-main {
+    padding: 16px 12px !important;
+  }
+
+  .pages-data .data-page-header,
+  body[data-page="data"] .data-page-header {
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+  }
+
+  .pages-data .data-page-title,
+  body[data-page="data"] .data-page-title {
+    font-size: 16px !important;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .pages-data .data-page-note,
+  body[data-page="data"] .data-page-note {
+    font-size: 12px !important;
+    padding: 0 8px;
+  }
+
+  .pages-data .admin-tabs,
+  body[data-page="data"] .admin-tabs {
+    margin-bottom: 16px !important;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .pages-data .tab-btn,
+  body[data-page="data"] .tab-btn {
+    padding: 10px 16px !important;
+    font-size: 13px !important;
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .pages-data .card,
+  body[data-page="data"] .card {
+    padding: 16px !important;
+  }
+
+  .pages-data .card-header h3,
+  body[data-page="data"] .card-header h3 {
+    font-size: 16px !important;
+  }
+
+  .pages-data .card-actions,
+  body[data-page="data"] .card-actions {
+    flex-direction: column;
+    gap: 10px !important;
+  }
+
+  .pages-data .search-input,
+  body[data-page="data"] .search-input,
+  .pages-data .date-input,
+  body[data-page="data"] .date-input {
+    width: 100% !important;
+    min-width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  .pages-data .btn,
+  body[data-page="data"] .btn {
+    width: 100%;
+    min-width: 100%;
+  }
+
+  .pages-data .admin-table th,
+  body[data-page="data"] .admin-table th {
+    padding: 10px 8px !important;
+    font-size: 12px !important;
+  }
+
+  .pages-data .admin-table td,
+  body[data-page="data"] .admin-table td {
+    padding: 8px 8px !important;
+    font-size: 12px !important;
+  }
+
+  /* Mobile: パイロット & 実施者 đủ rộng để không bị ẩn/cắt chữ */
+  .pages-data #flightsTab .admin-table th:nth-child(2),
+  .pages-data #flightsTab .admin-table td:nth-child(2),
+  .pages-data #maintenanceTab .admin-table th:nth-child(2),
+  .pages-data #maintenanceTab .admin-table td:nth-child(2) {
+    min-width: 100px;
+    width: 14%;
+    overflow: visible;
+  }
+  .pages-data #flightsTab .admin-table td:nth-child(2) .editable-cell,
+  .pages-data #maintenanceTab .admin-table td:nth-child(2) .editable-cell {
+    overflow: visible;
+    min-width: 0;
+  }
+
+  .pages-data #maintenanceTab .admin-table th:nth-child(3),
+  .pages-data #maintenanceTab .admin-table td:nth-child(3),
+  .pages-data #flightsTab .admin-table th:nth-child(3),
+  .pages-data #flightsTab .admin-table td:nth-child(3) {
+    width: 12% !important;
+    min-width: 80px !important;
+  }
+
+  .pages-data #maintenanceTab .admin-table th:nth-child(6),
+  .pages-data #maintenanceTab .admin-table td:nth-child(6),
+  .pages-data #flightsTab .admin-table th:nth-child(5),
+  .pages-data #flightsTab .admin-table td:nth-child(5) {
+    width: 20% !important;
+    min-width: 100px !important;
+    max-width: 180px !important;
+  }
+
+  .pages-data .action-buttons .btn {
+    padding: 6px 8px !important;
+    font-size: 11px !important;
+    min-height: 32px;
+  }
+
+  .pages-data .pagination,
+  body[data-page="data"] .pagination {
+    margin-top: 16px !important;
+    padding: 12px 0 !important;
+  }
+
+  /* Mobile: không dùng sticky, không giới hạn ô - giữ nguyên như cũ */
+  .pages-data #flightsTab .admin-table th:nth-child(9),
+  .pages-data #flightsTab .admin-table td:nth-child(9),
+  .pages-data #maintenanceTab .admin-table th:nth-child(10),
+  .pages-data #maintenanceTab .admin-table td:nth-child(10) {
+    position: static !important;
+    right: auto !important;
+    background: inherit !important;
+    box-shadow: none !important;
+    min-width: 80px !important;
+    max-width: none !important;
+  }
+  .pages-data #flightsTab .admin-table tbody tr.row-editing td:nth-child(9),
+  .pages-data #maintenanceTab .admin-table tbody tr.row-editing td:nth-child(10) {
+    background: #f5f5f5 !important;
+  }
+  .pages-data #flightsTab .admin-table td:nth-child(5),
+  .pages-data #maintenanceTab .admin-table td:nth-child(6) {
+    overflow: visible !important;
+    max-width: none !important;
+  }
+  .pages-data #flightsTab .admin-table td:nth-child(5) .editable-cell,
+  .pages-data #flightsTab .admin-table td:nth-child(5) .editable-input,
+  .pages-data #maintenanceTab .admin-table td:nth-child(6) .editable-cell,
+  .pages-data #maintenanceTab .admin-table td:nth-child(6) .editable-input {
+    max-width: none !important;
+  }
+  .pages-data #flightsTab .admin-table td:nth-child(5) .editable-cell[data-editing="true"],
+  .pages-data #maintenanceTab .admin-table td:nth-child(6) .editable-cell[data-editing="true"] {
+    max-width: none !important;
+    overflow: visible !important;
+  }
+  /* Mobile: editable-cell giữ nguyên như cũ */
+  .pages-data .editable-cell,
+  body[data-page="data"] .editable-cell {
+    max-width: none !important;
+    overflow: visible !important;
+  }
+  .pages-data .editable-cell[data-editing="true"],
+  body[data-page="data"] .editable-cell[data-editing="true"] {
+    max-width: none !important;
+    width: auto !important;
+  }
+}
+
+/* Tablet - Medium screens (768px - 1024px) */
+@media (min-width: 768px) and (max-width: 1024px) {
+  body.pages-data .main .container-main,
+  body[data-page="data"] .main .container-main {
+    padding: 20px 16px !important;
+  }
+
+  .pages-data .data-page-title,
+  body[data-page="data"] .data-page-title {
+    font-size: 17px !important;
+  }
+
+  .pages-data .data-page-note,
+  body[data-page="data"] .data-page-note {
+    font-size: 12px !important;
+  }
+
+  .pages-data .tab-btn,
+  body[data-page="data"] .tab-btn {
+    padding: 11px 20px !important;
+    font-size: 14px !important;
+  }
+
+  .pages-data .card-actions,
+  body[data-page="data"] .card-actions {
+    flex-wrap: wrap;
+    gap: 12px !important;
+  }
+
+  .pages-data .search-input,
+  body[data-page="data"] .search-input {
+    min-width: 200px !important;
+    flex: 1 1 auto;
+  }
+
+  .pages-data .date-input,
+  body[data-page="data"] .date-input {
+    min-width: 150px !important;
+    flex: 0 1 auto;
+  }
+
+  .pages-data .admin-table th,
+  body[data-page="data"] .admin-table th {
+    padding: 12px 12px !important;
+    font-size: 13px !important;
+  }
+
+  .pages-data .admin-table td,
+  body[data-page="data"] .admin-table td {
+    padding: 10px 12px !important;
+    font-size: 13px !important;
+  }
+
+  /* Adjust column widths for tablet */
+  .pages-data #maintenanceTab .admin-table th:nth-child(2),
+  .pages-data #maintenanceTab .admin-table td:nth-child(2),
+  .pages-data #flightsTab .admin-table th:nth-child(2),
+  .pages-data #flightsTab .admin-table td:nth-child(2) {
+    width: 10% !important;
+    min-width: 70px !important;
+  }
+
+  .pages-data #maintenanceTab .admin-table th:nth-child(6),
+  .pages-data #maintenanceTab .admin-table td:nth-child(6),
+  .pages-data #flightsTab .admin-table th:nth-child(5),
+  .pages-data #flightsTab .admin-table td:nth-child(5) {
+    width: 18% !important;
+    min-width: 120px !important;
+    max-width: 220px !important;
+  }
+}
+
+/* Laptop - Medium desktop screens (1025px - 1439px) */
+@media (min-width: 1025px) and (max-width: 1439px) {
+  body.pages-data .main,
+  body[data-page="data"] .main {
+    padding: 0 !important;
+    width: 100% !important;
+  }
+  
+  body.pages-data .main .container-main,
+  body[data-page="data"] .main .container-main {
+    max-width: none !important;
+    width: 100% !important;
+    padding: 20px 16px !important;
+    margin: 0 !important;
+  }
+  
+  body.pages-data .admin-table,
+  body[data-page="data"] .admin-table {
+    width: max-content !important;
+    min-width: 100% !important;
+    max-width: none;
+    table-layout: auto;
+  }
+  
+  /* Ensure table container shows scrollbar when needed */
+  body.pages-data .table-container,
+  body[data-page="data"] .table-container {
+    overflow-x: auto !important;
+    overflow-y: visible !important;
+  }
+  
+  /* Reduce padding slightly for laptop */
+  .pages-data .admin-table th,
+  body[data-page="data"] .admin-table th {
+    padding: 12px 12px !important;
+    font-size: 14px !important;
+  }
+
+  .pages-data .admin-table td,
+  body[data-page="data"] .admin-table td {
+    padding: 10px 12px !important;
+    font-size: 13px !important;
+  }
+  
+  /* Reduce column min-widths for laptop */
+  .pages-data #flightsTab .admin-table th:nth-child(2),
+  .pages-data #flightsTab .admin-table td:nth-child(2) {
+    width: 12% !important;
+    min-width: 100px !important;
+    max-width: 130px !important;
+  }
+
+  .pages-data #flightsTab .admin-table th:nth-child(3),
+  .pages-data #flightsTab .admin-table td:nth-child(3) {
+    width: 15% !important;
+    min-width: 130px !important;
+    max-width: 170px !important;
+  }
+
+  .pages-data #flightsTab .admin-table th:nth-child(4),
+  .pages-data #flightsTab .admin-table td:nth-child(4) {
+    width: 10% !important;
+    min-width: 100px !important;
+  }
+
+  .pages-data #flightsTab .admin-table th:nth-child(5),
+  .pages-data #flightsTab .admin-table td:nth-child(5) {
+    width: 18% !important;
+    min-width: 140px !important;
+    max-width: 170px !important;
+  }
+
+  .pages-data #flightsTab .admin-table th:nth-child(6),
+  .pages-data #flightsTab .admin-table td:nth-child(6) {
+    width: 11% !important;
+    min-width: 100px !important;
+  }
+
+  .pages-data #flightsTab .admin-table th:nth-child(7),
+  .pages-data #flightsTab .admin-table td:nth-child(7) {
+    width: 11% !important;
+    min-width: 100px !important;
+  }
+
+  .pages-data #flightsTab .admin-table th:nth-child(8),
+  .pages-data #flightsTab .admin-table td:nth-child(8) {
+    width: 7% !important;
+    min-width: 70px !important;
+  }
+  
+  .pages-data #flightsTab .admin-table th:nth-child(9),
+  .pages-data #flightsTab .admin-table td:nth-child(9) {
+    width: 13% !important;
+    min-width: 140px !important;
+    white-space: nowrap !important;
+  }
+
+  .pages-data #maintenanceTab .admin-table th:nth-child(2),
+  .pages-data #maintenanceTab .admin-table td:nth-child(2) {
+    min-width: 120px !important;
+  }
+
+  .pages-data #maintenanceTab .admin-table th:nth-child(3),
+  .pages-data #maintenanceTab .admin-table td:nth-child(3) {
+    min-width: 150px !important;
+  }
+
+  .pages-data #maintenanceTab .admin-table th:nth-child(6),
+  .pages-data #maintenanceTab .admin-table td:nth-child(6) {
+    min-width: 150px !important;
+  }
+  
+  /* Ensure table container uses full width */
+  body.pages-data .table-container,
+  body[data-page="data"] .table-container {
+    width: 100% !important;
+    overflow-x: auto !important;
+  }
+}
+
+/* Desktop - Large screens (>= 1440px) */
+@media (min-width: 1440px) {
+  body.pages-data .main,
+  body[data-page="data"] .main {
+    padding: 0 !important;
+    width: 100% !important;
+  }
+  
+  body.pages-data .main .container-main,
+  body[data-page="data"] .main .container-main {
+    max-width: none !important;
+    width: 100% !important;
+    padding: 24px 32px !important;
+    margin: 0 !important;
+  }
+  
+  body.pages-data .admin-table,
+  body[data-page="data"] .admin-table {
+    width: max-content !important;
+    min-width: 100% !important;
+    max-width: none;
+    table-layout: auto;
+  }
+  
+  /* Ensure table container uses full width and can scroll if needed */
+  body.pages-data .table-container,
+  body[data-page="data"] .table-container {
+    width: 100% !important;
+    overflow-x: auto !important;
+  }
+}
+
+
+/* Responsive table - switch to auto layout on smaller screens for better flexibility */
+@media (max-width: 1024px) {
+  .pages-data .admin-table,
+  body[data-page="data"] .admin-table {
+    table-layout: auto; /* Auto layout for better flexibility on smaller screens */
+    min-width: 100% !important;
+    max-width: 100% !important;
+  }
+  
+  /* Ensure all columns can shrink on smaller screens (trừ cột 2 - パイロット/実施者) */
+  .pages-data .admin-table th:not(:nth-child(2)),
+  .pages-data .admin-table td:not(:nth-child(2)),
+  body[data-page="data"] .admin-table th:not(:nth-child(2)),
+  body[data-page="data"] .admin-table td:not(:nth-child(2)) {
+    min-width: 0 !important;
+  }
+  
+  /* Cột 2 (パイロット / 実施者) chỉ tablet 768–1024px, mobile dùng rule trong block 767px */
+  @media (min-width: 768px) {
+    .pages-data #flightsTab .admin-table th:nth-child(2),
+    .pages-data #flightsTab .admin-table td:nth-child(2),
+    .pages-data #maintenanceTab .admin-table th:nth-child(2),
+    .pages-data #maintenanceTab .admin-table td:nth-child(2) {
+      min-width: 75px;
+    }
+  }
+
+  .pages-data #maintenanceTab .admin-table th:nth-child(10),
+  .pages-data #maintenanceTab .admin-table td:nth-child(10),
+  .pages-data #flightsTab .admin-table th:nth-child(9),
+  .pages-data #flightsTab .admin-table td:nth-child(9) {
+    min-width: 80px !important;
+  }
+}
+
+/* Editable cells styling - không để ô phình ra khi sửa */
+.pages-data .editable-cell,
+body[data-page="data"] .editable-cell {
+  display: inline-block;
+  min-width: 50px;
+  max-width: 100%;
+  padding: 2px 4px;
+  border-radius: 4px;
+  transition: background-color 0.2s;
+  box-sizing: border-box;
+  overflow: hidden;
+  word-break: break-word;
+}
+
+.pages-data .editable-cell[data-editing="true"],
+body[data-page="data"] .editable-cell[data-editing="true"] {
+  background-color: #fff;
+  border: 1px solid #3f86e4;
+  outline: none;
+  padding: 4px 8px;
+  min-width: 60px;
+  max-width: 100%;
+  width: 100%;
+}
+
+.pages-data .editable-input,
+body[data-page="data"] .editable-input {
+  width: 100%;
+  max-width: 100%;
+  padding: 4px 8px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-size: 14px;
+  box-sizing: border-box;
+}
+
+.pages-data .editable-input[data-editing="true"],
+body[data-page="data"] .editable-input[data-editing="true"] {
+  border-color: #3f86e4;
+  background-color: #fff;
+}
+
+/* Row editing highlight */
+.pages-data .admin-table tbody tr.row-editing,
+body[data-page="data"] .admin-table tbody tr.row-editing {
+  background-color: #f5f5f5 !important;
+}
+
+.pages-data .admin-table tbody tr.row-editing td,
+body[data-page="data"] .admin-table tbody tr.row-editing td {
+  background-color: #f5f5f5 !important;
+}
+
+/* Success button */
+.btn-success {
+  background: #28a745;
+  color: white;
+}
+
+.btn-success:hover {
+  background: #218838;
+}

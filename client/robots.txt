@@ -1,0 +1,22 @@
+User-agent: *
+Allow: /
+Disallow: /guide
+Disallow: /home
+Disallow: /profile
+Disallow: /admin
+Disallow: /data
+Disallow: /loading
+Disallow: /reset
+Disallow: /reset-code
+Disallow: /forgot
+Disallow: /payment
+Disallow: /registration
+Disallow: /template1
+Disallow: /template2
+Disallow: /template3
+Disallow: /template4
+Disallow: /accumulated-data
+Disallow: /dashboard
+Disallow: /api/
+
+Sitemap: https://aerolog.jp/sitemap.xml

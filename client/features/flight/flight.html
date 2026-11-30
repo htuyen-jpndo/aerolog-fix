@@ -1,0 +1,51 @@
+<!-- <div style="margin:20px;">
+  <div style="display:flex; justify-content:center; align-items:center; gap:30px;">
+
+    <button id="startBtn" class="ctrl-btn start" onclick="saveAndStart()">
+      保存して飛行開始
+    </button>
+
+    <button id="takeoffBtn" class="ctrl-btn takeoff" onclick="takeoff()" disabled>
+      離陸
+    </button>
+
+    <button id="landBtn" class="ctrl-btn land" onclick="land()" disabled>
+      着陸
+    </button>
+
+  </div>
+
+  <div id="flightStatus" style="font-size:20px; margin-top:40px; text-align:center;">
+    フライト準備中...
+  </div>
+</div> -->
+<div class="flight-control-wrapper">
+
+  <div class="flight-control-buttons">
+    <!-- Deprecated: currently unused (kept for backward compatibility, but hidden) -->
+    <button id="startBtn" class="ctrl-btn start" onclick="saveAndStart()" style="display:none" aria-hidden="true" tabindex="-1">
+      保存して飛行開始
+    </button>
+
+    <button id="takeoffBtn" class="ctrl-btn takeoff" onclick="takeoff()">
+      離陸
+    </button>
+
+    <button id="landBtn" class="ctrl-btn land" onclick="land()" disabled>
+      着陸
+    </button>
+
+    <button id="manualTimeBtn" class="ctrl-btn start" onclick="openManualFlightTimeModal()" type="button">
+      手動入力
+    </button>
+  </div>
+
+  <div id="flightStatus" class="flight-status">
+    フライト準備中...
+  </div>
+
+</div>
+
+<section id="segmentHistorySection" style="display:none; margin-top:14px;"></section>
+
+<section id="manualTimeSection" style="display:none; margin-top:14px;"></section>

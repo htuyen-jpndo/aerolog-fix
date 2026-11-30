@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no, maximum-scale=1.0" />
+  <title>ドローン飛行記録システム | AEROLOG (エアログ)</title>
+  <link rel="icon" href="/assets/img/logo-icon.png" type="image/png">
+  <script src="/config.js"></script>
+  <script>
+    // Stub for dropdown - main.js overwrites with full implementation
+    window.toggleDropdown = window.toggleDropdown || function(el) {
+      var field = el && el.closest && el.closest('.form-field');
+      var dd = el && el.nextElementSibling;
+      if (field && dd) {
+        field.classList.toggle('open');
+        dd.classList.toggle('show');
+      }
+    };
+  </script>
+
+  <!-- PDF libs -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf-autotable@3.8.2/dist/jspdf.plugin.autotable.min.js"></script>
+
+  <!-- Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.3.0/fonts/remixicon.css" rel="stylesheet" />
+
+  <!-- UI CSS -->
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="stylesheet" href="/assets/css/template/postLanding.css">
+  <link rel="stylesheet" href="/assets/css/template/selectBox.css">
+  <link rel="stylesheet" href="/assets/css/template/mobile.css">
+  <link rel="stylesheet" href="/assets/css/template/exportReport.css">
+  <link rel="stylesheet" href="/assets/css/shared/alertModal.css">
+  <link rel="stylesheet" href="/assets/css/shared/toast.css">
+</head>
+
+<body>
+
+  <div class="layout">
+
+    <!-- SIDEBAR - Loaded dynamically via sidebar.js -->
+    <div id="sidebar-container"></div>
+
+    <!-- MAIN -->
+    <main class="main">
+
+      <header class="header template1-header">
+        <h1>飛行記録</h1>
+      </header>
+
+      <!-- FLIGHT INFO -->
+      <section class="glass-panel">
+        <h2 class="panel-title"><i class="ri-map-pin-user-line"></i> 飛行情報入力</h2>
+
+        <div class="grid-2 flight-grid">
+          <div class="form-field no-arrow">
+            <label>操縦者</label>
+            <input type="hidden" id="pilotSelect" value="">
+
+            <div class="custom-select">
+              <div class="selected" onclick="toggleDropdown(this)">
+                選択してください
+              </div>
+              <div class="dropdown">
+                <div class="add-inline add-inline-link">
+                  <button type="button" class="add-btn-link" onclick="location.href='/registration#pilot-info'">
+                    <i class="ri-user-add-line"></i> 操縦者を追加
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-field no-arrow">
+            <label>機体</label>
+            <input type="hidden" id="droneSelect" value="">
+
+            <div class="custom-select">
+              <div class="selected" onclick="toggleDropdown(this)">
+                選択してください
+              </div>
+
+              <div class="dropdown">
+                <div class="add-inline add-inline-link drone-add-inline">
+                  <button type="button" class="add-btn-link" onclick="location.href='/registration#drone-info'">
+                    <i class="ri-plane-line"></i> 機体を追加
+                  </button>
+                </div>
+                <!-- <div class="add-inline" style="margin-top:6px;">
+                  <a href="/registration#drone-info" style="font-size:13px; color:#2563eb;">登録管理で機体を追加</a>
+                </div> -->
+              </div>
+            </div>
+          </div>
+          <div class="form-field no-arrow">
+            <label>飛行目的</label>
+            <input type="hidden" id="purposeSelect" value="">
+
+            <div class="custom-select">
+              <div class="selected" onclick="toggleDropdown(this)">
+                選択してください
+              </div>
+
+              <div class="dropdown">
+                <div class="option" onclick="selectOption(this, event)">
+                  <span class="option-text">空撮</span>
+                  <button class="delete-btn" onclick="deleteOption(this, event)">✕</button>
+                </div>
+                <div class="option" onclick="selectOption(this, event)">
+                  <span class="option-text">点検</span>
+                  <button class="delete-btn" onclick="deleteOption(this, event)">✕</button>
+                </div>
+                <div class="option" onclick="selectOption(this, event)">
+                  <span class="option-text">測量</span>
+                  <button class="delete-btn" onclick="deleteOption(this, event)">✕</button>
+                </div>
+                <div class="option" onclick="selectOption(this, event)">
+                  <span class="option-text">農薬散布</span>
+                  <button class="delete-btn" onclick="deleteOption(this, event)">✕</button>
+                </div>
+                <div class="option" onclick="selectOption(this, event)">
+                  <span class="option-text">訓練</span>
+                  <button class="delete-btn" onclick="deleteOption(this, event)">✕</button>
+                </div>
+                <div class="add-inline">
+                  <input type="text" placeholder="飛行目的を入力">
+                  <button type="button" class="add-btn-inline" onclick="addInlineOption(this)">
+                    <i class="ri-add-line"></i> 追加
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 飛行場所 + Nút GPS -->
+          <div class="form-field full no-arrow">
+            <label>飛行場所</label>
+
+            <div style="display:flex; gap:8px; align-items:center;">
+              <input id="flightLocation" type="text" placeholder="📍ボタンを押すと現在地を自動入力できます。">
+
+              <button id="btnGetLocation"
+                style="padding:10px 12px; border-radius:10px; background:#2563eb; border:none; color:white; cursor:pointer; font-size:18px;">
+                📍
+              </button>
+            </div>
+            <div id="miniMapContainer" style="
+              display:none;
+              width: 100%;
+              height: 250px;
+              margin-top: 10px;
+              border-radius: 10px;
+              border: 1px solid #ddd;
+              overflow:hidden;
+          ">
+              <div id="miniMap" style="width:100%; height:100%;"></div>
+            </div>
+
+            <div style="font-size:12px; color:#64748b; margin-top:6px;">* MAPが正しく反映されない場合は、自由記載で登録可能。
+              例：沖縄県〇〇市〇〇町、〇〇公園、〇〇河川敷 など
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- OTHER SECTIONS ( giữ nguyên ) -->
+      <section class="glass-panel">
+        <h2 class="panel-title">日常点検</h2>
+        <div id="checklistSection"></div>
+      </section>
+      <section class="glass-panel">
+        <!-- <h2 class="panel-title">飛行操作記録</h2> -->
+        <div id="flightControlSection"></div>
+      </section>
+
+      <!-- <section class="glass-panel">
+        <div id="postChecklistSection"></div>
+      </section> -->
+      <section class="glass-panel">
+        <h2 class="panel-title">着陸後点検</h2>
+        <div id="postLandingSection"></div>
+
+        <div class="report-actions post-landing-actions" style="margin-top:15px;">
+          <button class="btn primary post-landing-save-btn" onclick="saveFlightRecord()" type="button">
+            <i class="ri-database-2-line"></i> 保存
+          </button>
+
+          <!-- <button class="btn primary btn-pdf" onclick="savePDF()" type="button">
+            <i class="ri-save-3-line"></i> PDF保存
+          </button> -->
+        </div>
+      </section>
+
+
+      <section class="glass-panel">
+        <h2 class="panel-title">レポート書き出し</h2>
+        <div id="reportExportSection"></div>
+      </section>
+
+    </main>
+  </div>
+  <!-- CONFIRM DELETE MODAL - Pilot -->
+  <div id="confirmDeleteModal" class="confirm-modal">
+    <div class="confirm-box">
+      <div class="confirm-header">
+        <span class="confirm-icon">!</span>
+        <h3 class="confirm-title">削除の確認</h3>
+      </div>
+
+      <p class="confirm-text">
+        「<span id="deleteTargetText"></span>」を削除しますか？
+        <br>
+        <strong style="font-weight: 700;">注意：この操縦者名を削除すると、選択肢から削除されますが、既存の飛行記録データは削除されません。</strong>
+      </p>
+
+      <div class="confirm-actions">
+        <button class="btn-cancel" onclick="closeConfirm()">キャンセル</button>
+        <button class="btn-danger" onclick="confirmDelete()">削除する</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONFIRM DELETE MODAL - Drone -->
+  <div id="confirmDeleteDroneModal" class="confirm-modal">
+    <div class="confirm-box">
+      <div class="confirm-header">
+        <span class="confirm-icon">!</span>
+        <h3 class="confirm-title">削除の確認</h3>
+      </div>
+
+      <p class="confirm-text">
+        「<span id="deleteDroneTargetText"></span>」を削除しますか？
+        <br>
+        <strong style="font-weight: 700;">注意：この機体名を削除すると、選択肢から削除されますが、既存の飛行記録データは削除されません。</strong>
+      </p>
+
+      <div class="confirm-actions">
+        <button class="btn-cancel" onclick="closeConfirmDrone()">キャンセル</button>
+        <button class="btn-danger" onclick="confirmDeleteDrone()">削除する</button>
+      </div>
+    </div>
+  </div>
+
+
+
+  <!-- Map handler -->
+  <script src="/features/map/map.js"></script>
+  <script>
+    fetch(`${API_URL}/api/google-key`)
+      .then(res => res.json())
+      .then(data => {
+        if (!data?.key || data.code === 403) {
+          console.warn("Google Maps API key not available (403). Map disabled.");
+          return;
+        }
+        const script = document.createElement("script");
+        script.src = `https://maps.googleapis.com/maps/api/js?key=${data.key}&callback=initMiniMap&libraries=places&language=ja`;
+        script.async = true;
+        script.defer = true;
+        script.onerror = () => console.warn("Google Maps script failed to load.");
+        document.body.appendChild(script);
+      })
+      .catch(err => console.warn("Error loading map key:", err));
+  </script>
+
+
+  <!-- Main JS -->
+  <script type="module" src="/main.js"></script>
+
+  <!-- NEW SIDEBAR - Load dynamically (after main.js to avoid conflicts) -->
+  <script type="module">
+    import { loadSidebar } from "/features/shared/sidebar.js";
+    
+    // Load sidebar after a short delay to ensure main.js has run
+    // This prevents conflicts with main.js sidebar code
+    setTimeout(async () => {
+      // Load sidebar with active item "template1" (様式１&２)
+      await loadSidebar("template1");
+    }, 100);
+  </script>
+
+  <!-- Toast Container -->
+  <div id="toast-container"></div>
+
+</body>
+
+</html>

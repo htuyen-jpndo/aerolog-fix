@@ -1,0 +1,1219 @@
+/* ============================================================
+   GLOBAL BASE
+============================================================ */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Inter", "Noto Sans JP", sans-serif;
+  background: linear-gradient(135deg, #eef3fa, #ffffff);
+  height: 100vh;
+  overflow: hidden;
+  color: #2a2a2a;
+}
+
+/* main element (thẻ <main>) */
+main {
+  overflow-y: auto;
+  height: 100vh;
+  padding-bottom: 150px;
+}
+
+/* ============================================================
+   LAYOUT
+============================================================ */
+.layout {
+  display: flex;
+  height: 100vh;
+  position: relative; /* để đặt nút toggle absolute theo layout */
+  z-index: 1; /* Tạo stacking context */
+}
+
+/* ============================================================
+   SIDEBAR + TOGGLE
+============================================================ */
+.sidebar {
+  width: 260px;
+  background: #1e2a38;
+  color: #fff;
+  padding: 32px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 35px;
+  box-shadow: 4px 0 25px rgba(0,0,0,0.18);
+
+  /* dùng margin-left để có thể ẩn hoàn toàn */
+  margin-left: 0;
+  transition: margin-left 0.3s ease;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 26px;
+  font-weight: 700;
+}
+
+/* MENU */
+.menu {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.menu a {
+  padding: 14px 16px;
+  border-radius: 12px;
+  font-size: 16px;
+  color: #dfe8f0;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  transition: 0.25s ease;
+}
+
+.menu a:hover {
+  background: rgba(255,255,255,0.12);
+}
+
+.menu .active {
+  background: #3f86e4;
+  color: #fff;
+  font-weight: 600;
+}
+
+/* Nút toggle dính mép phải sidebar */
+.sidebar-toggle-btn {
+  position: absolute;
+  top: 50%;
+  left: 260px;                 /* đúng bằng width sidebar */
+  transform: translateY(-50%);
+  width: 28px;
+  height: 60px;
+  border: none;
+  border-radius: 0 12px 12px 0;
+  background: #1e2a38;
+  box-shadow: 4px 0 12px rgba(0,0,0,0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+  transition: left 0.3s ease;
+  z-index: 1000;
+  pointer-events: auto;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: rgba(255, 255, 255, 0.1);
+}
+
+/* Tự vẽ mũi tên bằng CSS, không dùng icon */
+.sidebar-toggle-btn::before {
+  content: "";
+  display: block;
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 8px 0 8px 8px;               /* mũi tên ">" */
+  border-color: transparent transparent transparent #ffffff;
+}
+
+/* Trạng thái COLLAPSED (ẩn sidebar) */
+/* Ẩn sidebar hoàn toàn */
+body.sidebar-collapsed .sidebar {
+  margin-left: -260px;
+}
+
+/* Cho nút trượt vào sát mép trái */
+body.sidebar-collapsed .sidebar-toggle-btn {
+  left: 0;
+}
+
+/* Khi collapsed, quay mũi tên ngược lại "<" */
+body.sidebar-collapsed .sidebar-toggle-btn::before {
+  border-width: 8px 8px 8px 0;
+  border-color: transparent #ffffff transparent transparent;
+}
+
+/* ============================================================
+   MAIN / HEADER
+============================================================ */
+.main {
+  flex: 1;
+  padding: 42px 60px;
+  overflow-y: auto;
+  position: relative;
+  z-index: 0; /* Đảm bảo không che toggle button */
+}
+
+/* Mobile: Remove top padding to prevent content being pushed down */
+@media (max-width: 600px) {
+  .main {
+    padding: 0;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    z-index: 0; /* Đảm bảo không che toggle button */
+  }
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 40px;
+}
+
+.header h1 {
+  font-size: 34px;
+  font-weight: 700;
+  color: #1c3454;
+}
+
+/* Template1: center page title in header */
+.template1-header {
+  justify-content: center;
+  align-items: center;
+}
+
+.template1-header h1 {
+  width: 100%;
+  text-align: center;
+}
+
+/* ============================================================
+   BUTTONS — PREMIUM
+============================================================ */
+.btn {
+  padding: 12px 24px;
+  border-radius: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  font-size: 15px;
+  border: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  transition: 0.25s ease;
+}
+
+/* Primary */
+.btn.primary {
+  background: linear-gradient(135deg, #4e8df9, #2f6fe8);
+  color: #fff;
+  box-shadow: 0 6px 14px rgba(63,120,255,0.35);
+}
+.btn.primary:hover {
+  filter: brightness(1.1);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(63,120,255,0.45);
+}
+
+/* Secondary button (全てチェック/解除) */
+button.secondary {
+  padding: 12px 20px;
+  background: #4f5b67 ;
+  color: #fff ;
+  border-radius: 12px;
+  border: none;
+  font-size: 15.5px;
+  font-weight: 600;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+  transition: 0.25s ease;
+}
+
+/* Mobile: Smaller secondary button */
+@media (max-width: 600px) {
+  button.secondary.toggle-all {
+    padding: 8px 14px ;
+    font-size: 13px ;
+    border-radius: 8px ;
+  }
+}
+button.secondary:hover {
+  background: #3c4650 ;
+  box-shadow: 0 6px 14px rgba(0,0,0,0.12);
+  transform: translateY(-2px);
+}
+
+/* ============================================================
+   GLASS PANELS
+============================================================ */
+.glass-panel {
+  background: rgba(255,255,255,0.55);
+  border-radius: 18px;
+  padding: 28px;
+  margin-bottom: 30px;
+  border: 1px solid rgba(255,255,255,0.4);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.06);
+  z-index: 1;
+}
+
+.panel-title {
+  font-size: 22px;
+  font-weight: 700;
+  color: #1c3454;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+/* ============================================================
+   FORM GRID + PREMIUM SELECT
+============================================================ */
+.grid-2.flight-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 26px 40px;
+}
+
+.flight-grid .full {
+  grid-column: 1 / 3;
+}
+
+label {
+  font-weight: 600;
+  color: #334b68;
+  font-size: 16px;
+  margin-bottom: 8px;
+  display: block;
+}
+
+.form-field {
+  position: relative;
+}
+
+/* Premium Select */
+.form-field select {
+  appearance: none;
+  width: 100%;
+  padding: 16px 52px 16px 18px;
+  background: #ffffff;
+  border: 1px solid #d4dcec;
+  border-radius: 14px;
+  font-size: 17px;
+  font-weight: 500;
+  color: #1b2b40;
+  transition: 0.25s ease;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.04);
+}
+
+/* Hover + Focus */
+.form-field select:hover {
+  border-color: #82a9ff;
+  box-shadow: 0 5px 14px rgba(120,150,255,0.22);
+}
+.form-field select:focus {
+  border-color: #4d8df6;
+  box-shadow: 0 0 0 4px rgba(90,140,255,0.28);
+}
+
+/* arrow icon */
+.form-field .custom-select ~ *::after,
+.form-field .custom-select::after {
+  content: "\EA4E";
+  font-family: "remixicon";
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 22px;
+  color: #526077;
+  pointer-events: none;
+  transition: 0.25s;
+  display: none !important;
+}
+.form-field:not(.no-arrow):focus-within::after {
+  color: #2f6fe8;
+  transform: translateY(-50%) rotate(180deg);
+}
+
+/* Address input */
+.form-field.no-arrow input {
+  width: 100%;
+  padding: 16px 18px;
+  background: #ffffff;
+  border: 1px solid #d4dcec;
+  border-radius: 14px;
+  font-size: 17px;
+  font-weight: 500;
+  transition: 0.25s ease;
+}
+.form-field.no-arrow input:focus {
+  border-color: #4d8df6;
+  box-shadow: 0 0 0 4px rgba(90,140,255,0.28);
+}
+
+/* ============================================================
+   CHECKLIST – Circle Checkbox
+============================================================ */
+#preCheckList,
+#postCheckList {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px 72px;
+  width: 100%;
+}
+
+.check-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  position: relative;
+  padding: 8px 0;
+  width: 100%;
+}
+
+.check-item-header {
+  padding: 12px 0 8px 0;
+  border-bottom: 2px solid #e0e0e0;
+  margin-bottom: 4px;
+  width: 100%;
+}
+
+.check-header-text {
+  font-weight: 600;
+  color: #1c3454;
+  font-size: 16px;
+}
+
+.check-header-label {
+  width: 34px;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 600;
+  color: #6b7280;
+  flex-shrink: 0;
+}
+
+.check-item .check-text {
+  flex: 1;
+  margin-right: 4px;
+  max-width: none;
+}
+
+.check-item .check-buttons {
+  flex-shrink: 0;
+  margin-left: 0;
+  margin-right: 0;
+}
+
+.remarks-icon {
+  margin-left: auto;
+  font-size: 18px;
+  color: #6b7280;
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 4px;
+  transition: 0.2s;
+  opacity: 0.6;
+}
+
+.remarks-icon:hover {
+  color: #2563eb;
+  background: #eff6ff;
+  opacity: 1;
+}
+
+.check-item:hover .remarks-icon {
+  opacity: 1;
+}
+
+.check-item input {
+  display: none;
+}
+
+/* Check buttons container */
+.check-buttons {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  flex-shrink: 0;
+  margin-left: 0;
+  margin-right: 0;
+}
+
+.check-item-header .check-buttons {
+  gap: 6px;
+  align-items: center;
+}
+
+/* Check button base styles - Circular buttons */
+.check-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  width: 34px;
+  height: 34px;
+  border: 2px solid;
+  border-radius: 50%;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  background: #fff;
+  position: relative;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.check-btn .btn-text {
+  display: none; /* Hide text in circle buttons, icon is enough */
+}
+
+.check-btn .btn-icon {
+  font-size: 16px;
+  transition: all 0.25s ease;
+  opacity: 0.3;
+  transform: scale(0.9);
+}
+
+.check-btn.active .btn-icon {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Normal button (正常) - Green */
+.check-btn-normal {
+  border-color: #c7ccd5;
+  color: #6b7280;
+  background: #f8f9fa;
+}
+
+.check-btn-normal:hover:not(.active) {
+  border-color: #3bbf4f;
+  color: #3bbf4f;
+  background: #f0fdf4;
+  transform: translateY(-1px) scale(1.05);
+  box-shadow: 0 3px 8px rgba(59, 191, 79, 0.2);
+}
+
+.check-btn-normal.active {
+  border-color: #3bbf4f;
+  background: linear-gradient(135deg, #3bbf4f, #2b9e40);
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(59, 191, 79, 0.35);
+  transform: scale(1.08);
+}
+
+/* Abnormal button (異常) - Red/Orange */
+.check-btn-abnormal {
+  border-color: #c7ccd5;
+  color: #6b7280;
+  background: #f8f9fa;
+}
+
+.check-btn-abnormal:hover:not(.active) {
+  border-color: #ef4444;
+  color: #ef4444;
+  background: #fef2f2;
+  transform: translateY(-1px) scale(1.05);
+  box-shadow: 0 3px 8px rgba(239, 68, 68, 0.2);
+}
+
+.check-btn-abnormal.active {
+  border-color: #ef4444;
+  background: linear-gradient(135deg, #ef4444, #dc2626);
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(239, 68, 68, 0.35);
+  transform: scale(1.08);
+}
+
+.check-text {
+  font-size: 18px;
+  font-weight: 500;
+  color: #1a1a1a;
+  flex: 1;
+  line-height: 1.5;
+  margin-right: 4px;
+  max-width: none;
+}
+
+/* ============================================================
+   FLIGHT CONTROL BUTTONS (Start / Takeoff / Land)
+============================================================ */
+.ctrl-btn {
+  padding: 14px 40px;
+  border-radius: 14px;
+  font-size: 17px;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  transition: 0.25s ease;
+  color: white;
+  min-width: 160px;
+  box-shadow: 0 6px 14px rgba(0,0,0,0.15);
+}
+
+/* Start */
+.ctrl-btn.start {
+  background: linear-gradient(135deg, #4e8df9, #2f6fe8);
+}
+.ctrl-btn.start:hover:not([disabled]) {
+  transform: translateY(-2px);
+  filter: brightness(1.12);
+}
+
+/* Takeoff */
+.ctrl-btn.takeoff {
+  background: linear-gradient(135deg, #3bbf4f, #2b9e40);
+}
+.ctrl-btn.takeoff:hover:not([disabled]) {
+  transform: translateY(-2px);
+  filter: brightness(1.12);
+}
+
+/* Land */
+.ctrl-btn.land {
+  background: linear-gradient(135deg, #e04242, #c73737);
+}
+.ctrl-btn.land:hover:not([disabled]) {
+  transform: translateY(-2px);
+  filter: brightness(1.08);
+}
+
+/* Disabled */
+.ctrl-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  box-shadow: none;
+  transform: none;
+}
+
+/* ============================================================
+   MOBILE
+============================================================ */
+@media (max-width: 900px) {
+  .grid-2.flight-grid {
+    grid-template-columns: 1fr;
+  }
+  .flight-grid .full {
+    grid-column: auto;
+  }
+  #preCheckList,
+  #postCheckList {
+    grid-template-columns: 1fr;
+  }
+}
+
+.select-with-btn {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.add-btn {
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: none;
+  background: #2563eb;
+  color: #fff;
+  cursor: pointer;
+  font-size: 18px;
+}
+
+.add-btn:hover {
+  background: #1d4ed8;
+}
+
+.remove-btn {
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: none;
+  background: #dc2626;
+  color: #fff;
+  cursor: pointer;
+  font-size: 18px;
+}
+
+.remove-btn:hover {
+  background: #b91c1c;
+}
+
+.custom-select {
+  position: relative;
+}
+
+.selected {
+  padding: 10px;
+  border-radius: 10px;
+  border: 1px solid #ccc;
+  cursor: pointer;
+  background: #fff;
+}
+
+.dropdown {
+  display: none;
+  position: absolute;
+  z-index: 10;
+  width: 100%;
+  background: #fff;
+  border: 1px solid #ccc;
+  border-radius: 10px;
+  margin-top: 6px;
+}
+
+.dropdown.show {
+  display: block;
+}
+
+.option {
+  padding: 10px;
+  cursor: pointer;
+}
+
+.option:hover {
+  background: #f1f5f9;
+}
+
+.divider {
+  height: 1px;
+  background: #e5e7eb;
+  margin: 6px 0;
+}
+
+.add-inline {
+  display: flex;
+  gap: 6px;
+  padding: 8px;
+}
+
+.add-inline input {
+  flex: 1;
+  padding: 6px;
+}
+
+.add-inline button {
+  padding: 6px 10px;
+  border: none;
+  background: #2563eb;
+  color: white;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+
+
+
+/* ============================================================
+   CHECKLIST – DESKTOP
+============================================================ */
+.checklist-wrapper {
+  width: 100%;
+}
+
+.checklist-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 0;
+}
+
+.checklist-header h3 {
+  font-size: 18px;
+  margin: 0;
+  font-weight: 600;
+  color: #1c3454;
+  white-space: nowrap;  
+}
+
+.checklist-header .toggle-all {
+  padding: 8px 16px;
+  font-size: 15px;
+  border-radius: 10px;
+  white-space: nowrap;   /* ⬅️ không bị gãy chữ */
+  flex-shrink: 0;
+}
+
+.checklist-body {
+  margin-top: 5px;
+}
+
+/* ===============================
+   CHECKLIST REMARKS EDITOR
+=============================== */
+.remarks-editor {
+  margin-top: 12px;
+  margin-bottom: 12px;
+  padding: 16px;
+  background: #f8f9fa;
+  border-radius: 8px;
+  border: 1px solid #e0e0e0;
+}
+
+/* Desktop/Tablet: Inline editor appears directly below the item */
+@media (min-width: 601px) {
+  .remarks-editor-inline {
+    margin-top: 8px;
+    margin-bottom: 8px;
+    margin-left: 0;
+    padding: 12px;
+    grid-column: 1 / -1; /* Span full width in grid */
+  }
+  
+  /* Make it appear seamlessly below the item */
+  .check-item + .remarks-editor-inline {
+    margin-top: 8px;
+  }
+  
+  /* Ensure the editor breaks out of the grid column to span full width */
+  #preCheckList .remarks-editor-inline,
+  #postCheckList .remarks-editor-inline {
+    grid-column: 1 / -1;
+    margin-left: 0;
+  }
+}
+
+.remarks-label {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  color: #1c3454;
+  margin-bottom: 8px;
+}
+
+.remarks-textarea {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 14px;
+  font-family: inherit;
+  resize: vertical;
+  box-sizing: border-box;
+}
+
+.remarks-buttons {
+  display: flex;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.btn-save-remarks,
+.btn-cancel-remarks {
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  transition: 0.2s;
+}
+
+.btn-save-remarks {
+  background: #2563eb;
+  color: #fff;
+}
+
+.btn-save-remarks:hover {
+  background: #1d4ed8;
+}
+
+.btn-cancel-remarks {
+  background: #6b7280;
+  color: #fff;
+}
+
+.btn-cancel-remarks:hover {
+  background: #4b5563;
+}
+
+/* ===============================
+   CHECKLIST NOTES SECTION
+=============================== */
+.checklist-notes-section {
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid #e0e0e0;
+}
+
+.notes-label {
+  display: block;
+  font-size: 16px;
+  font-weight: 600;
+  color: #1c3454;
+  margin-bottom: 10px;
+}
+
+.notes-textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 14px;
+  font-family: inherit;
+  resize: vertical;
+  box-sizing: border-box;
+  min-height: 80px;
+}
+
+/* ============================================================
+   CHECKLIST – MOBILE
+============================================================ */
+@media (max-width: 600px) {
+
+  .checklist-wrapper {
+    width: 100%;
+  }
+
+  /* Header: GIỮ NGANG */
+  .checklist-header {
+    display: flex;              
+    flex-direction: row;        
+    justify-content: space-between;
+    align-items: center;         
+    gap: 8px;
+    margin-top: 0;
+  }
+
+  /* Title */
+  .checklist-header h3 {
+    font-size: 16px;
+    line-height: 1.4;
+    margin: 0;
+    font-weight: 600;
+    color: #1c3454;
+    white-space: nowrap;           
+  }
+
+  /* Button */
+  .checklist-header .toggle-all {
+    padding: 6px 12px;
+    font-size: 13px;
+    border-radius: 8px;
+    white-space: nowrap;
+  }
+  
+  /* Check item layout for mobile */
+  .check-item {
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 0;
+    flex-wrap: nowrap;
+  }
+  
+  /* Header chỉ hiển thị 1 lần trên mobile - ẩn header thứ 2 */
+  .check-item-header-second {
+    display: none !important;
+  }
+  
+  .check-item .check-text {
+    flex: 1;
+    margin-right: 4px;
+    max-width: none;
+    font-size: 16px;
+    min-width: 0;
+  }
+  
+  .check-item .check-buttons {
+    margin-left: auto;
+    margin-right: 0;
+    width: auto;
+    min-width: 76px;
+    flex-shrink: 0;
+    display: flex;
+    flex-wrap: nowrap;
+    flex-direction: row;
+  }
+  
+  .check-buttons {
+    gap: 6px;
+    padding-bottom: 0;
+    flex-wrap: nowrap;
+  }
+  
+  .check-btn {
+    width: 32px;
+    height: 32px;
+    font-size: 11px;
+    flex-shrink: 0;
+    min-width: 32px;
+    white-space: nowrap;
+  }
+
+  .checklist-body {
+    margin-top: 10px;
+  }
+
+  .check-text {
+    font-size: 16px;
+  }
+
+  .remarks-editor {
+    margin-top: 10px;
+    margin-bottom: 10px;
+    padding: 12px;
+  }
+
+  .remarks-label {
+    font-size: 13px;
+    margin-bottom: 6px;
+  }
+
+  .remarks-textarea {
+    font-size: 14px;
+    padding: 8px;
+  }
+
+  .remarks-buttons {
+    gap: 8px;
+    margin-top: 10px;
+  }
+
+  .btn-save-remarks,
+  .btn-cancel-remarks {
+    padding: 6px 12px;
+    font-size: 13px;
+  }
+
+  .checklist-notes-section {
+    margin-top: 20px;
+    padding-top: 16px;
+  }
+
+  .notes-label {
+    font-size: 15px;
+    margin-bottom: 8px;
+  }
+
+  .notes-textarea {
+    font-size: 14px;
+    padding: 10px;
+    min-height: 70px;
+  }
+}
+
+/* ===============================
+   FLIGHT CONTROL – DESKTOP
+=============================== */
+.flight-control-wrapper {
+  margin: 20px;
+}
+
+.flight-control-buttons {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 30px;
+}
+
+.flight-status {
+  font-size: 20px;
+  margin-top: 40px;
+  text-align: center;
+}
+
+/* Keep #flightStatus available for PDF parsing, but hide from UI */
+.flight-status.hidden-for-ui {
+  position: absolute;
+  left: -99999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+/* ============================================================
+   SEGMENT HISTORY (multi 離陸/着陸)
+   Uses the same visual language as manual time entry.
+============================================================ */
+.segment-history-panel {
+  margin-top: 14px;
+}
+
+.segment-history-panel .manual-time-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: #1c3454;
+}
+
+/* ============================================================
+   MANUAL TIME ENTRY (後から入力)
+============================================================ */
+.manual-time-panel {
+  margin-top: 14px;
+  padding: 18px 18px;
+  border-radius: 16px;
+  border: 1px solid rgba(212, 220, 236, 0.9);
+  background: rgba(255, 255, 255, 0.65);
+  backdrop-filter: blur(10px);
+}
+
+.manual-time-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.manual-time-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: #1c3454;
+}
+
+.manual-time-help {
+  font-size: 13px;
+  line-height: 1.5;
+  color: #526077;
+  margin-bottom: 12px;
+}
+
+.manual-time-table-wrap {
+  overflow: auto;
+  border-radius: 14px;
+  border: 1px solid #d4dcec;
+  background: #ffffff;
+}
+
+.manual-time-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 680px;
+}
+
+.manual-time-table thead th {
+  text-align: left;
+  padding: 12px 12px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #334b68;
+  background: #f9fafb;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.manual-time-table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid #eef2f7;
+  vertical-align: middle;
+}
+
+.manual-time-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.manual-input {
+  width: 100%;
+  padding: 12px 14px;
+  background: #ffffff;
+  border: 1px solid #d4dcec;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #1b2b40;
+  transition: 0.25s ease;
+}
+
+.manual-input:focus {
+  outline: none;
+  border-color: #4d8df6;
+  box-shadow: 0 0 0 4px rgba(90, 140, 255, 0.18);
+}
+
+.manual-col-action {
+  width: 90px;
+}
+
+button.secondary.manual-row-delete {
+  padding: 10px 10px !important;
+  font-size: 13px !important;
+  border-radius: 12px !important;
+  width: 100%;
+}
+
+.manual-total-row {
+  margin-top: 12px;
+}
+
+.btn-pdf {
+  margin-left: auto;
+}
+
+
+
+/* ============================================================
+   SIDEBAR – MOBILE MINI (≈ 120px)
+============================================================ */
+@media (max-width: 600px) {
+
+  /* Sidebar siêu gọn */
+  .sidebar {
+    width: 120px;
+    padding: 16px 10px;
+    gap: 18px;
+  }
+
+  /* Logo thu nhỏ (sidebar only) */
+  .sidebar .logo {
+    font-size: 14px;
+    gap: 6px;
+    justify-content: center;
+  }
+
+  .sidebar .logo span {
+    display: none; /* 🔥 ẩn chữ Flight Log */
+  }
+
+  .sidebar .logo i {
+    font-size: 22px;
+  }
+
+  /* Menu icon-first */
+  .menu {
+    gap: 8px;
+  }
+
+  .menu a {
+    padding: 10px 0;
+    font-size: 12px;
+    border-radius: 10px;
+    flex-direction: column;     /* icon trên – text dưới */
+    gap: 4px;
+    justify-content: center;
+  }
+
+  .menu a i {
+    font-size: 18px;
+  }
+
+  /* Toggle button */
+  .sidebar-toggle-btn {
+    left: 120px;                /* = width sidebar */
+    width: 32px;                /* Tăng width để dễ bấm hơn trên mobile */
+    height: 56px;               /* Tăng height để dễ bấm hơn trên mobile */
+    border-radius: 0 8px 8px 0;
+    z-index: 1001 !important;   /* Đảm bảo nằm trên tất cả elements */
+    pointer-events: auto !important;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: rgba(255, 255, 255, 0.2);
+    min-width: 32px;            /* Đảm bảo có kích thước tối thiểu */
+    min-height: 56px;
+  }
+
+  .sidebar-toggle-btn::before {
+    border-width: 5px 0 5px 5px;
+  }
+
+  /* ===== COLLAPSED ===== */
+  body.sidebar-collapsed .sidebar {
+    margin-left: -120px;
+  }
+
+  body.sidebar-collapsed .sidebar-toggle-btn {
+    left: 0;
+  }
+
+  body.sidebar-collapsed .sidebar-toggle-btn::before {
+    border-width: 5px 5px 5px 0;
+  }
+}
+

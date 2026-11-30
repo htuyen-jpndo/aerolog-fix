@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>データ管理 | AEROLOG (エアログ)</title>
+  <link rel="icon" href="/assets/img/logo-icon.png" type="image/png">
+  <script src="/config.js"></script>
+  <!-- CSS -->
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="stylesheet" href="/assets/css/profile/profile.css">
+  <link rel="stylesheet" href="/assets/css/admin/admin.css">
+  <link rel="stylesheet" href="/assets/css/data/data.css">
+  <link rel="stylesheet" href="/assets/css/shared/alertModal.css">
+  <link rel="stylesheet" href="/assets/css/shared/toast.css">
+  
+  <!-- Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.3.0/fonts/remixicon.css" rel="stylesheet" />
+
+  <!-- JS -->
+  <script type="module" src="/features/data/data.js"></script>
+</head>
+
+<body class="sidebar-collapsed pages-data" data-page="data">
+
+<div class="layout">
+  <!-- SIDEBAR - Loaded dynamically via sidebar.js -->
+  <!-- Sidebar will be injected here -->
+
+  <main class="main">
+    <div class="container-main">
+
+      <!-- Page header - Small header to differentiate from admin -->
+      <div class="data-page-header">
+        <div class="data-page-title">
+          <i class="ri-database-line"></i>
+          データ管理
+          <span class="data-badge">Data</span>
+        </div>
+        <div class="data-page-note">
+          自分の飛行記録と点検整備記録を管理できます
+        </div>
+      </div>
+
+      <!-- Tabs -->
+      <div class="admin-tabs">
+        <button class="tab-btn active" data-tab="flights" onclick="switchTab('flights')">
+          <i class="ri-flight-takeoff-line"></i>
+          飛行記録
+        </button>
+        <button class="tab-btn" data-tab="maintenance" onclick="switchTab('maintenance')">
+          <i class="ri-tools-line"></i>
+          点検整備記録
+        </button>
+      </div>
+
+      <!-- Tab Content: Flights -->
+      <div id="flightsTab" class="tab-content active">
+        <div class="card">
+          <div class="card-header">
+            <h3>飛行記録一覧</h3>
+            <div class="card-actions">
+              <input type="text" id="flightSearch" class="search-input" placeholder="操縦者を検索..." onkeyup="filterFlights()">
+              <input type="date" id="flightStartDate" class="date-input" onchange="filterFlights()">
+              <input type="date" id="flightEndDate" class="date-input" onchange="filterFlights()">
+              <button class="btn btn-primary" onclick="refreshFlights()">
+                <i class="ri-refresh-line"></i> 更新
+              </button>
+            </div>
+          </div>
+          <div class="table-container">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th style="width: 200px; display: none;">ID</th>
+                  <th style="width: 200px;">パイロット</th>
+                  <th>機体</th>
+                  <th>目的</th>
+                  <th>場所</th>
+                  <th>離陸時刻</th>
+                  <th>着陸時刻</th>
+                  <th>飛行時間</th>
+                  <th>操作</th>
+                </tr>
+              </thead>
+              <tbody id="flightsTableBody">
+                <tr>
+                  <td colspan="8" style="text-align: center; padding: 20px;">
+                    <i class="ri-loader-4-line spin"></i> 読み込み中...
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div id="flightsPagination" class="pagination"></div>
+        </div>
+      </div>
+
+      <!-- Tab Content: Maintenance -->
+      <div id="maintenanceTab" class="tab-content">
+        <div class="card">
+          <div class="card-header">
+            <h3>点検整備記録一覧</h3>
+            <div class="card-actions">
+              <input type="text" id="maintenanceSearch" class="search-input" placeholder="実施者を検索..." onkeyup="filterMaintenance()">
+              <input type="date" id="maintenanceStartDate" class="date-input" onchange="filterMaintenance()">
+              <input type="date" id="maintenanceEndDate" class="date-input" onchange="filterMaintenance()">
+              <button class="btn btn-primary" onclick="refreshMaintenance()">
+                <i class="ri-refresh-line"></i> 更新
+              </button>
+            </div>
+          </div>
+          <div class="table-container">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th style="width: 120px; display: none;">ID</th>
+                  <th>実施者</th>
+                  <th>機体</th>
+                  <th>機体記号</th>
+                  <th>実施日</th>
+                  <th>場所</th>
+                  <th>総飛行時間</th>
+                  <th>実施理由</th>
+                  <th>備考</th>
+                  <th>操作</th>
+                </tr>
+              </thead>
+              <tbody id="maintenanceTableBody">
+                <tr>
+                  <td colspan="9" style="text-align: center; padding: 20px;">
+                    <i class="ri-loader-4-line spin"></i> 読み込み中...
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div id="maintenancePagination" class="pagination"></div>
+        </div>
+      </div>
+    </div>
+    </div>
+  </main>
+</div>
+
+<!-- MODAL EDIT FLIGHT - Hidden, using inline editing instead -->
+<div id="editFlightModal" class="modal-backdrop" style="display: none !important; visibility: hidden !important; opacity: 0 !important; pointer-events: none !important;">
+  <div class="modal modern-modal">
+
+    <h3 class="modal-title">フライト編集</h3>
+
+    <div class="modal-grid">
+
+      <div class="form-field">
+        <label>目的</label>
+        <div class="input-wrap">
+          <span class="icon">🎯</span>
+          <input id="editPurpose">
+        </div>
+      </div>
+
+      <div class="form-field">
+        <label>場所</label>
+        <div class="input-wrap">
+          <span class="icon">📍</span>
+          <input id="editLocation">
+        </div>
+      </div>
+
+      <div class="form-field">
+        <label>離陸時刻 (Takeoff)</label>
+        <div class="input-wrap no-icon">
+          <input id="editTakeoff" type="datetime-local" step="60">
+        </div>
+      </div>
+
+      <div class="form-field">
+        <label>着陸時刻 (Landing)</label>
+        <div class="input-wrap no-icon">
+          <input id="editLanding" type="datetime-local" step="60">
+        </div>
+      </div>
+
+      <div class="form-field full">
+        <label>飛行時間 (HH:MM)</label>
+        <div class="input-wrap">
+          <span class="icon">⏱️</span>
+          <input id="editDuration" type="text" inputmode="numeric" placeholder="00:00">
+        </div>
+      </div>
+
+      <div class="form-field full">
+        <label>飛行前点検</label>
+        <div class="input-wrap textarea-wrap">
+          <span class="icon">✅</span>
+          <textarea id="editPreFlightChecks" rows="4" placeholder="各項目を1行ずつ入力"></textarea>
+        </div>
+      </div>
+
+      <!-- <div class="form-field full">
+        <label>離陸後点検</label>
+        <div class="input-wrap textarea-wrap">
+          <span class="icon">✅</span>
+          <textarea id="editPostFlightChecks" rows="4" placeholder="各項目を1行ずつ入力"></textarea>
+        </div>
+      </div> -->
+
+      <div class="form-field full">
+        <label>飛行の安全に影響のあった事項</label>
+        <div class="input-wrap textarea-wrap">
+          <span class="icon">📝</span>
+          <textarea id="editPostLanding" rows="3" placeholder="Post-Landing comment"></textarea>
+        </div>
+      </div>
+
+      <div class="form-field">
+        <label>不具合事項</label>
+        <div class="input-wrap">
+          <span class="icon">📢</span>
+          <input id="editFlightSquawk" type="text">
+        </div>
+      </div>
+
+      <div class="form-field">
+        <label>処置年月日</label>
+        <div class="input-wrap no-icon">
+          <input id="editActionDate" type="date">
+        </div>
+      </div>
+
+      <div class="form-field full">
+        <label>処置その他</label>
+        <div class="input-wrap textarea-wrap">
+          <span class="icon">🔧</span>
+          <textarea id="editCorrectiveAction" rows="3" placeholder="Corrective action taken"></textarea>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="modal-buttons">
+      <button class="btn secondary" onclick="closeEditModal()">キャンセル</button>
+      <button class="btn primary" onclick="saveFlightEdit()">保存</button>
+    </div>
+
+  </div>
+</div>
+
+<!-- MODAL EDIT MAINTENANCE - Hidden, using inline editing instead -->
+<div id="editMaintenanceModal" class="modal-backdrop" style="display: none !important; visibility: hidden !important; opacity: 0 !important; pointer-events: none !important;">
+  <div class="modal modern-modal">
+
+    <h3 class="modal-title">点検整備記録編集</h3>
+
+    <div class="modal-grid">
+
+      <div class="form-field">
+        <label>実施者</label>
+        <div class="input-wrap">
+          <span class="icon">👤</span>
+          <input id="editEngineer" type="text">
+        </div>
+      </div>
+
+      <div class="form-field">
+        <label>機体</label>
+        <div class="input-wrap">
+          <span class="icon">🚁</span>
+          <input id="editDrone" type="text">
+        </div>
+      </div>
+
+      <div class="form-field">
+        <label>機体記号</label>
+        <div class="input-wrap">
+          <span class="icon">🏷️</span>
+          <input id="editRegId" type="text">
+        </div>
+      </div>
+
+      <div class="form-field">
+        <label>実施年月日</label>
+        <div class="input-wrap no-icon">
+          <input id="editMaintenanceDate" type="date">
+        </div>
+      </div>
+
+      <div class="form-field">
+        <label>実施場所</label>
+        <div class="input-wrap">
+          <span class="icon">📍</span>
+          <input id="editPlace" type="text">
+        </div>
+      </div>
+
+      <div class="form-field">
+        <label>総飛行時間</label>
+        <div class="input-wrap">
+          <span class="icon">⏱️</span>
+          <input id="editTotal" type="text" placeholder="例: 10時30分">
+        </div>
+      </div>
+
+      <div class="form-field">
+        <label>実施理由</label>
+        <div class="input-wrap">
+          <span class="icon">📝</span>
+          <input id="editReason" type="text">
+        </div>
+      </div>
+
+      <div class="form-field">
+        <label>備考</label>
+        <div class="input-wrap">
+          <span class="icon">📋</span>
+          <input id="editRemarks" type="text">
+        </div>
+      </div>
+
+      <div class="form-field full">
+        <label>点検内容</label>
+        <div class="input-wrap textarea-wrap">
+          <span class="icon">✅</span>
+          <textarea id="editDetail" rows="4" placeholder="点検内容を入力"></textarea>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="modal-buttons">
+      <button class="btn secondary" onclick="closeEditMaintenanceModal()">キャンセル</button>
+      <button class="btn primary" onclick="saveMaintenanceEdit()">保存</button>
+    </div>
+
+  </div>
+</div>
+
+<!-- NEW SIDEBAR - Load dynamically -->
+<script type="module">
+  import { loadSidebar } from "/features/shared/sidebar.js";
+  
+  // Load sidebar when DOM is ready
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', async () => {
+      // Load sidebar with active item "data"
+      await loadSidebar("data");
+    });
+  } else {
+    // DOM already loaded
+    (async () => {
+      await loadSidebar("data");
+    })();
+  }
+</script>
+
+<!-- Ensure modal close functions are available -->
+<script>
+  // Ensure close modal functions are available globally before module loads
+  // These will be overridden by the module when it loads, but at least they exist
+  window.closeEditModal = function(){
+    const modal = document.getElementById("editFlightModal");
+    if (modal) {
+      modal.style.display = "none";
+    }
+  };
+  
+  window.closeEditMaintenanceModal = function(){
+    const modal = document.getElementById("editMaintenanceModal");
+    if (modal) {
+      modal.style.display = "none";
+    }
+  };
+  
+  // Also make sure they're available after DOM loads
+  document.addEventListener('DOMContentLoaded', function() {
+    if (!window.closeEditModal) {
+      window.closeEditModal = function(){
+        const modal = document.getElementById("editFlightModal");
+        if (modal) modal.style.display = "none";
+      };
+    }
+    if (!window.closeEditMaintenanceModal) {
+      window.closeEditMaintenanceModal = function(){
+        const modal = document.getElementById("editMaintenanceModal");
+        if (modal) modal.style.display = "none";
+      };
+    }
+  });
+</script>
+
+<!-- Tab switching -->
+<script>
+  window.switchTab = function(tabName) {
+    // Update tab buttons
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.classList.remove("active");
+      if (btn.dataset.tab === tabName) {
+        btn.classList.add("active");
+      }
+    });
+
+    // Update tab content
+    document.querySelectorAll(".tab-content").forEach(content => {
+      content.classList.remove("active");
+    });
+    document.getElementById(`${tabName}Tab`).classList.add("active");
+  };
+
+  // Filter functions - will be set after module loads
+  window.filterFlights = function() {
+    const searchTerm = document.getElementById("flightSearch")?.value.toLowerCase() || "";
+    const startDate = document.getElementById("flightStartDate")?.value || "";
+    const endDate = document.getElementById("flightEndDate")?.value || "";
+    
+    // Reset to first page when filtering
+    window.currentFlightPage = 1;
+    
+    // Call the function from the module
+    if (typeof window.renderFlightsTable === 'function') {
+      window.renderFlightsTable(searchTerm, startDate, endDate);
+    } else {
+      // Wait a bit for module to load
+      setTimeout(() => {
+        if (typeof window.renderFlightsTable === 'function') {
+          window.renderFlightsTable(searchTerm, startDate, endDate);
+        }
+      }, 100);
+    }
+  };
+
+  window.filterMaintenance = function() {
+    const searchTerm = document.getElementById("maintenanceSearch")?.value.toLowerCase() || "";
+    const startDate = document.getElementById("maintenanceStartDate")?.value || "";
+    const endDate = document.getElementById("maintenanceEndDate")?.value || "";
+    
+    // Reset to first page when filtering
+    window.currentMaintenancePage = 1;
+    
+    // Call the function from the module
+    if (typeof window.renderMaintenanceTable === 'function') {
+      window.renderMaintenanceTable(searchTerm, startDate, endDate);
+    } else {
+      // Wait a bit for module to load
+      setTimeout(() => {
+        if (typeof window.renderMaintenanceTable === 'function') {
+          window.renderMaintenanceTable(searchTerm, startDate, endDate);
+        }
+      }, 100);
+    }
+  };
+
+  window.refreshFlights = function() {
+    // Clear filters
+    if (document.getElementById("flightSearch")) document.getElementById("flightSearch").value = "";
+    if (document.getElementById("flightStartDate")) document.getElementById("flightStartDate").value = "";
+    if (document.getElementById("flightEndDate")) document.getElementById("flightEndDate").value = "";
+    
+    // Reset pagination
+    window.currentFlightPage = 1;
+    
+    // Reload flights - wait a bit for module to load if needed
+    if (typeof window.listFlights === 'function') {
+      window.listFlights();
+    } else {
+      // Wait for module to load
+      setTimeout(() => {
+        if (typeof window.listFlights === 'function') {
+          window.listFlights();
+        } else {
+          console.error("listFlights function not available");
+        }
+      }, 100);
+    }
+  };
+
+  window.refreshMaintenance = function() {
+    // Clear filters
+    if (document.getElementById("maintenanceSearch")) document.getElementById("maintenanceSearch").value = "";
+    if (document.getElementById("maintenanceStartDate")) document.getElementById("maintenanceStartDate").value = "";
+    if (document.getElementById("maintenanceEndDate")) document.getElementById("maintenanceEndDate").value = "";
+    
+    // Reset pagination
+    window.currentMaintenancePage = 1;
+    
+    // Reload maintenance - wait a bit for module to load if needed
+    if (typeof window.listMaintenance === 'function') {
+      window.listMaintenance();
+    } else {
+      // Wait for module to load
+      setTimeout(() => {
+        if (typeof window.listMaintenance === 'function') {
+          window.listMaintenance();
+        } else {
+          console.error("listMaintenance function not available");
+        }
+      }, 100);
+    }
+  };
+</script>
+
+<!-- Toast Container -->
+<div id="toast-container"></div>
+
+</body>
+</html>

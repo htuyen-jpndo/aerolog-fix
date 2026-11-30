@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>パスワード再設定 | AEROLOG (エアログ)</title>
+    <link rel="icon" href="/assets/img/logo-icon.png" type="image/png">
+    <link rel="stylesheet" href="/assets/css/auth/auth.css">
+    <script src="/config.js"></script>
+</head>
+<body>
+
+<div class="container">
+
+    <h2>パスワード再設定</h2>
+
+    <label>登録したメールアドレス</label>
+    <input type="text" id="forgotEmail" placeholder="email@example.com">
+
+    <button onclick="forgotPassword()">再設定コードを送信</button>
+
+    <!-- <p><a href="/login.html">ログイン画面に戻る</a></p> -->
+     <p><a href="/login">ログイン画面に戻る</a></p>
+</div>
+<div id="toast-container"></div>
+
+<script src="/features/auth/script.js"></script>
+</body>
+</html>

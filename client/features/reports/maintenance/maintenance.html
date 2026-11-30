@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no, maximum-scale=1.0" />
+  <title>（様式３）点検整備記録 | AEROLOG (エアログ)</title>
+  <link rel="icon" href="/assets/img/logo-icon.png" type="image/png">
+  <script src="/config.js"></script>
+
+  <!-- PDF libs -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf-autotable@3.8.2/dist/jspdf.plugin.autotable.min.js"></script>
+
+  <!-- Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.3.0/fonts/remixicon.css" rel="stylesheet" />
+
+  <!-- UI CSS -->
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="stylesheet" href="/assets/css/template/postLanding.css">
+  <link rel="stylesheet" href="/assets/css/template/selectBox.css">
+  <link rel="stylesheet" href="/assets/css/template/mobile.css">
+  <link rel="stylesheet" href="/assets/css/template/exportReport.css">
+  <link rel="stylesheet" href="/assets/css/shared/alertModal.css">
+  <link rel="stylesheet" href="/assets/css/shared/toast.css">
+  <link rel="stylesheet" href="/assets/maintenance.css">
+</head>
+<body class="sidebar-collapsed">
+  <div class="layout">
+
+    <!-- SIDEBAR - Loaded dynamically via sidebar.js -->
+    <div id="sidebar-container"></div>
+
+    <!-- MAIN -->
+    <main class="main">
+
+      <header class="header">
+        <h1>点検整備記録</h1>
+      </header>
+
+      <!-- 入力フォーム -->
+      <section class="glass-panel">
+        <h2 class="panel-title"><i class="ri-tools-line"></i> 点検整備情報入力</h2>
+        
+        <div class="card">
+          <div class="row">
+            <div class="col-6">
+              <div class="form-field no-arrow">
+                <label>実施者</label>
+                <input type="text" id="maintenanceEngineer" value="">
+
+                <!-- <div class="custom-select">
+                  <div class="selected" onclick="toggleDropdown(this)">
+                    選択してください
+                  </div>
+
+                  <div class="dropdown">
+                    <div class="add-inline">
+                      <input type="text" placeholder="実施者を入力">
+                      <button type="button" onclick="addInlineOption(this, event)">追加</button>
+                    </div>
+                  </div>
+                </div> -->
+              </div>
+            </div>
+
+            <div class="col-6">
+              <div class="form-field no-arrow">
+                <label>機体</label>
+                <input type="hidden" id="maintenanceDrone" value="">
+
+                <div class="custom-select">
+                  <div class="selected" onclick="toggleDropdown(this)">
+                    選択してください
+                  </div>
+
+                  <div class="dropdown">
+                    <div class="add-inline add-inline-link drone-add-inline">
+                      <button type="button" class="add-btn-link" onclick="location.href='/registration#drone-info'">
+                        <i class="ri-plane-line"></i> 機体を追加
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-6">
+              <label>実施年月日</label>
+              <input type="date" id="maintenanceDate" />
+            </div>
+
+            <div class="col-6">
+              <label>総飛行時間</label>
+              <div class="time-selector">
+                <div class="form-field no-arrow">
+                  <input type="hidden" id="maintenanceTotalTimeHours" value="">
+                  <div class="custom-select">
+                    <div class="selected" onclick="toggleDropdown(this)">時</div>
+                    <div class="dropdown" id="hoursDropdown"></div>
+                  </div>
+                </div>
+                <span class="time-separator">:</span>
+                <div class="form-field no-arrow">
+                  <input type="hidden" id="maintenanceTotalTimeMinutes" value="">
+                  <div class="custom-select">
+                    <div class="selected" onclick="toggleDropdown(this)">分</div>
+                    <div class="dropdown" id="minutesDropdown"></div>
+                  </div>
+                </div>
+                <input type="hidden" id="maintenanceTotalTime" />
+              </div>
+            </div>
+
+            <div class="col-12">
+              <label>実施場所</label>
+              <div style="display:flex; gap:8px; align-items:center;">
+                <input id="maintenancePlace" type="text" placeholder="📍ボタンを押すと現在地を自動入力できます。" />
+
+                <button id="btnGetLocation"
+                  type="button"
+                  style="padding:10px 12px; border-radius:10px; background:#2563eb; border:none; color:white; cursor:pointer; font-size:18px;">
+                  📍
+                </button>
+              </div>
+
+              <div id="miniMapContainer" style="
+                display:none;
+                width: 100%;
+                height: 250px;
+                margin-top: 10px;
+                border-radius: 10px;
+                border: 1px solid #ddd;
+                overflow:hidden;
+              ">
+                <div id="miniMap" style="width:100%; height:100%;"></div>
+              </div>
+
+              <div style="font-size:12px; color:#64748b; margin-top:6px;">* MAPが正しく反映されない場合は、自由記載で登録可能。
+              例：沖縄県〇〇市〇〇町、〇〇公園、〇〇河川敷 など
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 点検項目 -->
+      <section class="glass-panel">
+        <h2 class="panel-title"><i class="ri-checkbox-multiple-line"></i> 点検・整備内容</h2>
+        
+        <div class="card">
+          <div class="checklist-wrapper">
+            <div class="checklist-header">
+              <h3>点検・整備内容</h3>
+              <button id="toggleAllMaintenance" type="button" class="btn secondary toggle-all">
+                全てチェック / 解除
+              </button>
+            </div>
+            <div id="checklist" class="checklist-body"></div>
+          </div>
+
+          <div class="custom-item-add">
+            <input id="customItem" placeholder="＋ 任意の項目を追加（例：カメラ点検など）" />
+            <button id="addCustom" class="btn ghost">＋ 追加</button>
+          </div>
+
+          <div class="row" style="margin-top:12px">
+            <div class="col-6">
+              <label>実施理由 / Reason</label>
+              <input id="maintenanceReason" />
+            </div>
+            <div class="col-6">
+              <label>備考 / Remarks</label>
+              <input id="maintenanceRemarks" />
+            </div>
+          </div>
+
+          <div class="toolbar">
+            <!-- <button id="backBtn" class="btn back">⬅️ 戻る</button> -->
+            <button id="saveRecords" class="btn primary">
+              <i class="ri-database-2-line"></i> 保存
+            </button>
+            <!-- <button id="exportPDF" class="btn">PDF 出力</button> -->
+          </div>
+        </div>
+      </section>
+
+      <!-- フィルター -->
+      <section class="glass-panel">
+        <h2 class="panel-title"><i class="ri-calendar-line"></i> 保存済みデータをPDF出力</h2>
+        
+        <div class="card">
+          <div class="row">
+            <div class="col-4">
+              <div class="form-field no-arrow">
+                <label>機体選択</label>
+                <input type="hidden" id="filterDrone" value="">
+
+                <div class="custom-select">
+                  <div class="selected" onclick="toggleDropdown(this)">
+                    選択してください
+                  </div>
+
+                  <div class="dropdown">
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="col-4">
+              <label>開始日</label>
+              <input type="date" id="filterStart">
+            </div>
+            <div class="col-4">
+              <label>終了日</label>
+              <input type="date" id="filterEnd">
+            </div>
+          </div>
+          <div class="report-actions">
+            <button id="exportPDFRange" type="button" class="secondary">様式を出力</button>
+            <button id="exportCSVRange" type="button" class="secondary">CSVを出力</button>
+          </div>
+        </div>
+      </section>
+
+      <footer class="page-footer">© 2026 日本ドローン機構株式会社.</footer>
+
+    </main>
+  </div>
+  <div id="toast-container"></div>
+
+  <!-- CONFIRM DELETE MODAL - Engineer -->
+  <div id="confirmDeleteModal" class="confirm-modal">
+    <div class="confirm-box">
+      <div class="confirm-header">
+        <span class="confirm-icon">!</span>
+        <h3 class="confirm-title">削除の確認</h3>
+      </div>
+
+      <p class="confirm-text">
+        「<span id="deleteTargetText"></span>」を削除しますか？
+        <br>
+        <strong style="font-weight: 700;">注意：この実施者名を削除すると、選択肢から削除されますが、既存の点検整備記録データは削除されません。</strong>
+      </p>
+
+      <div class="confirm-actions">
+        <button class="btn-cancel" onclick="closeConfirm()">キャンセル</button>
+        <button class="btn-danger" onclick="confirmDelete()">削除する</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONFIRM DELETE MODAL - Drone -->
+  <div id="confirmDeleteDroneModal" class="confirm-modal">
+    <div class="confirm-box">
+      <div class="confirm-header">
+        <span class="confirm-icon">!</span>
+        <h3 class="confirm-title">削除の確認</h3>
+      </div>
+
+      <p class="confirm-text">
+        「<span id="deleteDroneTargetText"></span>」を削除しますか？
+        <br>
+        <strong style="font-weight: 700;">注意：この機体名を削除すると、選択肢から削除されますが、既存の点検整備記録データは削除されません。</strong>
+      </p>
+
+      <div class="confirm-actions">
+        <button class="btn-cancel" onclick="closeConfirmDrone()">キャンセル</button>
+        <button class="btn-danger" onclick="confirmDeleteDrone()">削除する</button>
+      </div>
+    </div>
+  </div>
+
+<!-- NEW SIDEBAR - Load dynamically -->
+<script type="module">
+  import { loadSidebar } from "/features/shared/sidebar.js";
+  
+  // Load sidebar when DOM is ready
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', async () => {
+      // Load sidebar with active item "maintenance" (様式３)
+      // Can also use: loadSidebar("様式３") or loadSidebar({ href: "/maintenance" })
+      await loadSidebar("maintenance");
+    });
+  } else {
+    // DOM already loaded
+    (async () => {
+      await loadSidebar("maintenance");
+    })();
+  }
+</script>
+
+<!-- Map handler (same as template1) -->
+<script src="/features/map/map.js"></script>
+<script>
+  fetch(`${API_URL}/api/google-key`)
+    .then(res => res.json())
+    .then(data => {
+      if (!data?.key || data.code === 403) {
+        console.warn("Google Maps API key not available (403). Map disabled.");
+        return;
+      }
+      const script = document.createElement("script");
+      script.src = `https://maps.googleapis.com/maps/api/js?key=${data.key}&callback=initMiniMap&libraries=places&language=ja`;
+      script.async = true;
+      script.defer = true;
+      script.onerror = () => console.warn("Google Maps script failed to load.");
+      document.body.appendChild(script);
+    })
+    .catch(err => console.warn("Error loading map key:", err));
+</script>
+
+<script type="module">
+  import { setupMaintenanceDroneSelects, setupMaintenanceEngineerSelects } from "/features/reports/maintenance/droneSelectSync.js";
+  import { setupMaintenanceExport } from "/features/reports/maintenance/reportExportMaintenance.js";
+  import { setupMaintenanceListExport, setupMaintenanceListCSVExport } from "/features/reports/maintenance/reportExportMaintenanceList.js";
+  
+  await setupMaintenanceDroneSelects();
+  await setupMaintenanceEngineerSelects();
+  await setupMaintenanceExport();
+  setupMaintenanceListExport();
+  setupMaintenanceListCSVExport();
+  
+  // Setup time selector after custom select is initialized
+  setTimeout(() => {
+    const hoursHiddenInput = document.getElementById("maintenanceTotalTimeHours");
+    const minutesHiddenInput = document.getElementById("maintenanceTotalTimeMinutes");
+    const hoursDropdown = document.getElementById("hoursDropdown");
+    const minutesDropdown = document.getElementById("minutesDropdown");
+    const hiddenInput = document.getElementById("maintenanceTotalTime");
+    
+    // Mark time selector dropdowns for upward positioning on mobile
+    if (hoursDropdown) hoursDropdown.dataset.timeSelector = "1";
+    if (minutesDropdown) minutesDropdown.dataset.timeSelector = "1";
+
+    if (hoursHiddenInput && minutesHiddenInput && hoursDropdown && minutesDropdown && hiddenInput) {
+      // Populate hours dropdown (0-999)
+      for (let i = 0; i <= 999; i++) {
+        const option = document.createElement("div");
+        option.className = "option";
+        option.innerHTML = `<span class="option-text">${i}</span>`;
+        option.onclick = (e) => {
+          e.stopPropagation();
+          const selected = hoursHiddenInput.closest(".form-field").querySelector(".selected");
+          selected.innerText = i.toString();
+          hoursHiddenInput.value = i.toString();
+          updateTotalTime();
+          // Close dropdown - try multiple methods for compatibility
+          if (typeof closeAllDropdowns === 'function') {
+            closeAllDropdowns(null);
+          } else if (typeof window.__customSelectCloseAllDropdowns === 'function') {
+            window.__customSelectCloseAllDropdowns(null);
+          }
+          // Also manually close the specific dropdown
+          const field = hoursHiddenInput.closest(".form-field");
+          if (field) {
+            field.classList.remove("open");
+            hoursDropdown.classList.remove("show");
+          }
+        };
+        hoursDropdown.appendChild(option);
+      }
+
+      // Populate minutes dropdown (0-59)
+      for (let i = 0; i <= 59; i++) {
+        const option = document.createElement("div");
+        option.className = "option";
+        const displayValue = i.toString().padStart(2, "0");
+        option.innerHTML = `<span class="option-text">${displayValue}</span>`;
+        option.onclick = (e) => {
+          e.stopPropagation();
+          const selected = minutesHiddenInput.closest(".form-field").querySelector(".selected");
+          selected.innerText = displayValue;
+          minutesHiddenInput.value = i.toString();
+          updateTotalTime();
+          // Close dropdown - try multiple methods for compatibility
+          if (typeof closeAllDropdowns === 'function') {
+            closeAllDropdowns(null);
+          } else if (typeof window.__customSelectCloseAllDropdowns === 'function') {
+            window.__customSelectCloseAllDropdowns(null);
+          }
+          // Also manually close the specific dropdown
+          const field = minutesHiddenInput.closest(".form-field");
+          if (field) {
+            field.classList.remove("open");
+            minutesDropdown.classList.remove("show");
+          }
+        };
+        minutesDropdown.appendChild(option);
+      }
+
+      // Update hidden input when selects change
+      function updateTotalTime() {
+        const hours = hoursHiddenInput.value;
+        const minutes = minutesHiddenInput.value;
+        
+        if (hours === "" && minutes === "") {
+          hiddenInput.value = "";
+          return;
+        }
+
+        const h = parseInt(hours) || 0;
+        const m = parseInt(minutes) || 0;
+
+        if (h === 0 && m === 0) {
+          hiddenInput.value = "";
+        } else if (h === 0) {
+          hiddenInput.value = `${m}分`;
+        } else if (m === 0) {
+          hiddenInput.value = `${h}時`;
+        } else {
+          hiddenInput.value = `${h}時${m}分`;
+        }
+      }
+
+      window.updateTotalTime = updateTotalTime;
+    }
+  }, 100);
+</script>
+<script src="/features/home/toast.js"></script>
+</body>
+</html>

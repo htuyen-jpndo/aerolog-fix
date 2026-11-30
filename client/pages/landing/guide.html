@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="ja" class="guide-access-pending">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ご利用ガイド | AEROLOG (エアログ)</title>
+    <script src="/config.js"></script>
+    <style>html.guide-access-pending body { visibility: hidden; }</style>
+    <link rel="icon" href="/assets/img/logo-icon.png" type="image/png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+    
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5JBQTJ9D"></script>
+    <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    </script>
+
+    <style>
+        /* === 基本変数設定（LP共通） === */
+        :root {
+            --primary-color: #003366;
+            --primary-light: #e6f0fa;
+            --accent-color: #f39c12;
+            --text-color: #333333;
+            --gray-bg: #f4f7f6;
+            --white: #ffffff;
+        }
+
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Noto Sans JP', sans-serif;
+            margin: 0;
+            padding: 0;
+            color: var(--text-color);
+            line-height: 1.8;
+            background-color: var(--gray-bg);
+        }
+
+        a { text-decoration: none; color: inherit; }
+        h1, h2, h3 { margin: 0; font-weight: 700; line-height: 1.4; }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* === ヘッダー（LP共通） === */
+        header {
+            background-color: var(--white);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            height: 70px;
+            display: flex;
+            align-items: center;
+        }
+        .header-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+        }
+        .logo {
+            display: block;
+            width: 225px;
+            max-width: 40vw;
+            height: auto;
+            object-fit: contain;
+        }
+        .logo::before {
+            content: none;
+        }
+        .back-link {
+            font-size: 0.95rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            transition: color 0.3s;
+        }
+        .back-link:hover { color: var(--accent-color); }
+
+        @media (max-width: 480px) {
+            .logo { width: 175px; }
+        }
+        @media (max-width: 360px) {
+            .logo { width: 150px; }
+        }
+
+        /* === ご利用ガイド（Q&Aスタック） === */
+        .guide-section {
+            padding: 120px 0 80px;
+        }
+        .guide-wrapper {
+            background: var(--white);
+            padding: 50px;
+            border-radius: 15px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.05);
+        }
+        .guide-intro {
+            text-align: center;
+            margin-bottom: 36px;
+        }
+        .page-title {
+            font-size: 2rem;
+            color: var(--primary-color);
+            margin-bottom: 14px;
+            letter-spacing: 0.02em;
+            padding-bottom: 20px;
+            border-bottom: 2px solid var(--primary-light);
+        }
+        .guide-lead {
+            font-size: 0.95rem;
+            color: #555;
+            margin: 0;
+        }
+
+        .guide-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .guide-qa {
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 18px rgba(0, 51, 102, 0.12);
+            border: 1px solid rgba(0, 51, 102, 0.08);
+        }
+
+        .guide-q {
+            background-color: var(--primary-color);
+            color: var(--white);
+            padding: 16px 22px;
+            font-size: 1.05rem;
+            font-weight: 700;
+            line-height: 1.45;
+            letter-spacing: 0.02em;
+            width: 100%;
+            text-align: left;
+            border: 0;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-family: inherit;
+        }
+
+        .guide-q::after {
+            content: "▼";
+            font-size: 0.9rem;
+            font-weight: 700;
+            line-height: 1;
+            margin-left: 12px;
+        }
+
+        .guide-qa.is-open .guide-q::after {
+            content: "▲";
+        }
+
+        .guide-a {
+            background-color: var(--white);
+            color: var(--text-color);
+            padding: 18px 22px 22px;
+            font-size: 0.98rem;
+            line-height: 1.85;
+            display: none;
+        }
+
+        .guide-qa.is-open .guide-a {
+            display: block;
+        }
+
+        .guide-a p {
+            margin: 0;
+        }
+
+        .guide-a p + p {
+            margin-top: 0.85em;
+        }
+
+        .guide-steps-toggle {
+            background: var(--primary-light);
+            color: var(--primary-color);
+            border: 1px solid rgba(0, 51, 102, 0.2);
+            border-radius: 8px;
+            padding: 10px 14px;
+            font-size: 0.95rem;
+            font-weight: 700;
+            cursor: pointer;
+            margin-bottom: 12px;
+            font-family: inherit;
+        }
+
+        .guide-steps-toggle::after {
+            content: " ▼";
+            font-size: 0.8rem;
+        }
+
+        .guide-steps-toggle.is-open::after {
+            content: " ▲";
+        }
+
+        .guide-steps {
+            display: none;
+            margin: 0;
+            padding: 16px 16px 16px 34px;
+            background: #f8fbff;
+            border: 1px solid #d6e7fb;
+            border-radius: 10px;
+        }
+
+        .guide-steps.is-open {
+            display: block;
+        }
+
+        .guide-steps li {
+            margin-bottom: 10px;
+        }
+
+        .guide-steps li:last-child {
+            margin-bottom: 0;
+        }
+
+        .guide-step-block + .guide-step-block {
+            margin-top: 18px;
+        }
+
+        .guide-step-text {
+            margin: 0 0 10px;
+            padding: 12px 14px;
+            background: #f8fbff;
+            border: 1px solid #d6e7fb;
+            border-radius: 10px;
+            font-weight: 500;
+        }
+
+        .guide-images {
+            margin-top: 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .guide-image {
+            width: 100%;
+            height: auto;
+            display: block;
+            border-radius: 8px;
+            border: 1px solid rgba(0, 51, 102, 0.12);
+            box-shadow: 0 2px 8px rgba(0, 51, 102, 0.08);
+        }
+
+        @media (max-width: 768px) {
+            .guide-wrapper { padding: 30px 20px; }
+            .guide-q { padding: 14px 18px; font-size: 1rem; }
+            .guide-a { padding: 16px 18px 18px; font-size: 0.95rem; }
+            .page-title { font-size: 1.55rem; }
+        }
+
+        /* === フッター === */
+        footer { background: #222; color: #888; text-align: center; padding: 40px 0; font-size: 0.8rem; }
+    </style>
+</head>
+<body>
+
+    <script type="module">
+        (async () => {
+            const { requireAuth, getCurrentUser } = await import("/features/shared/authUtils.js");
+            const { enforceHomeAccess } = await import("/features/shared/homeAccess.js");
+            if (!requireAuth()) return;
+            const user = getCurrentUser();
+            if (!user.token || !(await enforceHomeAccess(user.token))) return;
+            document.documentElement.classList.remove("guide-access-pending");
+        })();
+    </script>
+
+    <header>
+        <div class="container header-inner">
+            <img src="/assets/img/logo.png" alt="AEROLOG" class="logo">
+            <a href="/" class="back-link">◀ トップページへ戻る</a>
+        </div>
+    </header>
+
+    <section class="guide-section">
+        <div class="container">
+            <div class="guide-wrapper">
+                <div class="guide-intro">
+                    <h1 class="page-title">ご利用ガイド</h1>
+                    <p class="guide-lead">アプリの主な機能について、用途ごとにご案内します。</p>
+                </div>
+
+                <div class="guide-stack" role="list">
+                <article class="guide-qa" role="listitem">
+                    <button class="guide-q" type="button" aria-expanded="false">様式1＆2の入力ガイド</button>
+                    <div class="guide-a">
+                        <button class="guide-steps-toggle is-open" type="button" aria-expanded="true">入力手順を表示 / 非表示</button>
+                        <ol class="guide-steps is-open">
+                            <li>ユーザーは、必要項目を順番に選択または入力してください。</li>
+                            <li>1〜4の項目では、必須情報を入力します。</li>
+                            <li>5の項目では、Xをチェックした項目に対して、理由を入力する備考欄が表示されます。</li>
+                            <li>また5の項目では、ボタン操作で「離陸」「着陸」を開始すると、時刻が自動記録されます。時刻を手動入力することも可能です。</li>
+                            <li>6の項目では、「異常なし」をチェックすると、下部の入力項目は必須ではなくなります。</li>
+                            <li>7の項目では、「データを表示する」ボタンを押すと、当日入力した情報の要約が表示されます。</li>
+                            <li>「保存」ボタンを押すことで、入力情報はシステムに保存されます。</li>
+                        </ol>
+                        <div class="guide-images">
+                            <img src="/assets/img/guide/guide1-img.png" alt="様式1＆2の入力ガイド画像1" class="guide-image">
+                            <img src="/assets/img/guide/guide2-img.png" alt="様式1＆2の入力ガイド画像2" class="guide-image">
+                        </div>
+                    </div>
+                </article>
+
+                <article class="guide-qa" role="listitem">
+                    <button class="guide-q" type="button" aria-expanded="false">（様式１＆２）飛行記録</button>
+                    <div class="guide-a">
+                        <div class="guide-step-block">
+                            <p class="guide-step-text">ユーザーは「操縦者」「機体」「期間指定」の各情報をすべて選択・入力したうえで、「様式を出力」または「CSVを出力」を選択します。</p>
+                            <img src="/assets/img/guide/guide4-img.png" alt="操縦者・機体・期間指定の入力と出力方法" class="guide-image">
+                        </div>
+                        <div class="guide-step-block">
+                            <p class="guide-step-text">必要情報をすべて選択すると、下の画像のように様式1の帳票が表示されます。</p>
+                            <img src="/assets/img/guide/guide3-img.png" alt="様式1の帳票表示画面" class="guide-image">
+                        </div>
+                        <div class="guide-step-block">
+                            <p class="guide-step-text">必要情報をすべて選択すると、下の画像のように様式2の帳票が表示されます。</p>
+                            <img src="/assets/img/guide/guide5-img.png" alt="様式2の帳票表示画面" class="guide-image">
+                        </div>
+                    </div>
+                </article>
+
+                <article class="guide-qa" role="listitem">
+                    <button class="guide-q" type="button" aria-expanded="false">（様式３）点検整備記録</button>
+                    <div class="guide-a">
+                        <div class="guide-step-block">
+                            <p class="guide-step-text">ユーザーは「機体」「期間指定」の各情報をすべて選択・入力したうえで、「様式3を出力」または「CSVを出力」を選択します。</p>
+                            <img src="/assets/img/guide/guide6-img.png" alt="操縦者・機体・期間指定の入力と出力方法" class="guide-image">
+                        </div>
+                        <div class="guide-step-block">
+                            <p class="guide-step-text">必要情報をすべて選択すると、下の画像のように様式3の帳票が表示されます。</p>
+                            <img src="/assets/img/guide/guide7-img.png" alt="様式3の帳票表示画面" class="guide-image">
+                        </div>
+                    </div>
+                </article>
+
+                <article class="guide-qa" role="listitem">
+                    <button class="guide-q" type="button" aria-expanded="false">個人記録</button>
+                    <div class="guide-a">
+                        <div class="guide-step-block">
+                            <p class="guide-step-text">ユーザーは「操縦者」「期間指定」の各情報をすべて選択・入力したうえで、「PDF出力」を選択します。</p>
+                            <img src="/assets/img/guide/guide8-img.png" alt="様式3の帳票表示画面" class="guide-image">
+                        </div>
+                        <div class="guide-step-block">
+                            <p class="guide-step-text">必要情報をすべて選択すると、下の画像のように様式の帳票が表示されます。</p>
+                            <img src="/assets/img/guide/guide11-img.png" alt="様式3の帳票表示画面" class="guide-image">
+                        </div>
+                    </div>
+                </article>
+
+                <article class="guide-qa" role="listitem">
+                    <button class="guide-q" type="button" aria-expanded="false">データ管理</button>
+                    <div class="guide-a">
+                        <div class="guide-step-block">
+                            <p class="guide-step-text">アプリ内のデータを管理・確認します。</p>
+                            <img src="/assets/img/guide/guide9-img.png" alt="データ管理表示画面" class="guide-image">
+                        </div>
+                    </div>
+                </article>
+
+                <article class="guide-qa" role="listitem">
+                    <button class="guide-q" type="button" aria-expanded="false">プロフィール編集</button>
+                    <div class="guide-a">
+                        <div class="guide-step-block">
+                            <p class="guide-step-text">ユーザー情報の編集に加え、ご契約情報の確認もできます。購入後は自動更新の停止や、システムの他プランへのアップグレードも行えます。</p>
+                            <img src="/assets/img/guide/guide10-img.png" alt="データ管理表示画面" class="guide-image">
+                        </div>
+                    </div>
+                </article>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 日本ドローン機構株式会社 All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        (function () {
+            const items = document.querySelectorAll(".guide-qa");
+            const buttons = document.querySelectorAll(".guide-q");
+
+            function closeAll() {
+                items.forEach(function (item) {
+                    item.classList.remove("is-open");
+                });
+                buttons.forEach(function (button) {
+                    button.setAttribute("aria-expanded", "false");
+                });
+            }
+
+            buttons.forEach(function (button) {
+                button.addEventListener("click", function () {
+                    const item = button.closest(".guide-qa");
+                    const isOpen = item.classList.contains("is-open");
+
+                    closeAll();
+
+                    if (!isOpen) {
+                        item.classList.add("is-open");
+                        button.setAttribute("aria-expanded", "true");
+                    }
+                });
+            });
+
+            const stepToggle = document.querySelector(".guide-steps-toggle");
+            const steps = document.querySelector(".guide-steps");
+
+            if (stepToggle && steps) {
+                stepToggle.addEventListener("click", function () {
+                    const isOpen = steps.classList.contains("is-open");
+                    steps.classList.toggle("is-open", !isOpen);
+                    stepToggle.classList.toggle("is-open", !isOpen);
+                    stepToggle.setAttribute("aria-expanded", String(!isOpen));
+                });
+            }
+        })();
+    </script>
+
+</body>
+</html>

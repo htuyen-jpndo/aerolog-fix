@@ -1,0 +1,1477 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>決済結果| AEROLOG (エアログ)</title>
+  <link rel="icon" href="/assets/img/logo-icon.png" type="image/png">
+  <script src="/config.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+  <!-- <style>
+    :root {
+      --bg: #f3f6fb;
+      --card: #ffffff;
+      --white: #ffffff;
+      --primary-color: #003366;
+      --primary-light: #e6f0fa;
+      --accent-color: #f39c12;
+      --text-color: #333333;
+      --text: #0f172a;
+      --muted: #64748b;
+      --ok: #16a34a;
+      --ng: #dc2626;
+      --primary: #2563eb;
+      --primary-strong: #1d4ed8;
+      --border: #e2e8f0;
+      --ring: rgba(37, 99, 235, 0.18);
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Noto Sans JP', sans-serif;
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      color: var(--text-color);
+      line-height: 1.8;
+      overflow-x: hidden;
+      background:
+        radial-gradient(1200px 420px at 8% -10%, rgba(37, 99, 235, 0.14), transparent 60%),
+        radial-gradient(900px 360px at 90% 0%, rgba(22, 163, 74, 0.08), transparent 60%),
+        var(--bg);
+    }
+    h1, h2, h3, h4 { margin: 0; font-weight: 700; line-height: 1.4; }
+    p { margin: 0 0 1.5em; }
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; padding: 0; margin: 0; }
+    img { max-width: 100%; height: auto; vertical-align: bottom; }
+    input, textarea, button, select { font-family: inherit; }
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+    header {
+      background-color: var(--white);
+      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+      position: fixed;
+      width: 100%;
+      top: 0;
+      z-index: 1000;
+      height: 70px;
+      display: flex;
+      align-items: center;
+    }
+    .header-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+    }
+    .logo {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--primary-color);
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .logo::before {
+      content: '✈';
+      display: inline-block;
+      background: var(--primary-color);
+      color: #fff;
+      width: 32px;
+      height: 32px;
+      border-radius: 5px;
+      text-align: center;
+      line-height: 32px;
+      font-size: 18px;
+      transform: rotate(-45deg);
+    }
+    .back-link {
+      font-size: 0.95rem;
+      font-weight: bold;
+      color: var(--primary-color);
+      transition: color 0.3s;
+    }
+    .back-link:hover { color: var(--accent-color); }
+    .nav-menu { display: flex; gap: 30px; }
+    .nav-menu a { font-size: 0.95rem; font-weight: 500; transition: color 0.3s; }
+    .nav-menu a:hover { color: var(--primary-color); }
+    .header-btn { white-space: nowrap; }
+    .btn {
+      display: inline-block;
+      padding: 18px 45px;
+      background-color: var(--accent-color);
+      color: var(--white);
+      border-radius: 50px;
+      font-weight: bold;
+      font-size: 1.1rem;
+      text-align: center;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(243, 156, 18, 0.4);
+      border: 2px solid transparent;
+      cursor: pointer;
+    }
+    .btn:hover {
+      background-color: var(--white);
+      color: var(--accent-color);
+      border-color: var(--accent-color);
+      transform: translateY(-3px);
+    }
+    .btn.header-btn {
+      padding: 10px 25px;
+      font-size: 0.9rem;
+    }
+    .wrap { max-width: 900px; margin: 0 auto; padding: 108px 16px 42px; }
+    .wrap {
+      flex: 1 0 auto;
+      width: 100%;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid rgba(226, 232, 240, 0.9);
+      border-radius: 18px;
+      padding: 26px 22px 22px;
+      box-shadow:
+        0 10px 30px rgba(15, 23, 42, 0.07),
+        0 2px 8px rgba(15, 23, 42, 0.05);
+    }
+    .title { font-size: 26px; font-weight: 800; margin: 0; letter-spacing: .01em; text-align: center; }
+    .subtitle { margin: 8px 0 18px; color: var(--muted); font-size: 14px; text-align: center; }
+    .badge { display: inline-flex; align-items: center; gap: 8px; padding: 8px 12px; border-radius: 999px; font-weight: 700; font-size: 14px; }
+    .badge.ok { background: rgba(22, 163, 74, 0.10); color: var(--ok); }
+    .badge.ng { background: rgba(220, 38, 38, 0.10); color: var(--ng); }
+    .badge.wait { background: rgba(37, 99, 235, 0.10); color: var(--primary); }
+    .status-hero {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 6px;
+      padding: 14px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: linear-gradient(180deg, #fff, #f8fbff);
+    }
+    .status-icon {
+      width: 24px; height: 24px; border-radius: 50%;
+      border: 2px solid #bfdbfe; border-top-color: var(--primary);
+      animation: spin 0.9s linear infinite;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+    .status-icon.done {
+      animation: none;
+      border: none;
+      background: #16a34a;
+      position: relative;
+    }
+    .status-icon.done::after {
+      content: "";
+      position: absolute;
+      left: 6px;
+      top: 3px;
+      width: 6px;
+      height: 11px;
+      border-right: 2px solid #fff;
+      border-bottom: 2px solid #fff;
+      transform: rotate(45deg);
+    }
+    .status-icon.fail {
+      animation: none;
+      border: none;
+      background: #dc2626;
+      position: relative;
+    }
+    .status-icon.fail::before,
+    .status-icon.fail::after {
+      content: "";
+      position: absolute;
+      left: 10px;
+      top: 5px;
+      width: 2px;
+      height: 12px;
+      background: #fff;
+    }
+    .status-icon.fail::before { transform: rotate(45deg); }
+    .status-icon.fail::after { transform: rotate(-45deg); }
+    .desc {
+      margin: 14px 0 0;
+      color: var(--muted);
+      line-height: 1.6;
+      font-size: 14px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      text-align: center;
+    }
+    .row {
+      margin-top: 14px;
+      display: grid;
+      grid-template-columns: 170px 1fr;
+      gap: 10px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      background: #fff;
+    }
+    .k { color: var(--muted); font-size: 13px; }
+    .v { font-size: 14px; word-break: break-all; font-weight: 600; }
+    .status-text.success { color: var(--ok); font-weight: 700; }
+    .status-text.failed { color: var(--ng); font-weight: 700; }
+    .status-text.pending { color: #4b5563; font-weight: 600; }
+    .actions { margin-top: 20px; display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+    .pay-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 700;
+      transition: all .18s ease;
+    }
+    .pay-btn:hover {
+      border-color: #cbd5e1;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+    }
+    .pay-btn.primary {
+      background: linear-gradient(180deg, var(--primary), var(--primary-strong));
+      border-color: var(--primary-strong);
+      color: #fff;
+    }
+    .pay-btn.primary:hover {
+      box-shadow: 0 8px 16px var(--ring);
+      border-color: var(--primary-strong);
+    }
+    footer {
+      background: #222;
+      color: #888;
+      text-align: center;
+      padding: 40px 0;
+      font-size: 0.8rem;
+      margin-top: auto;
+    }
+    footer p:last-child { margin-bottom: 0; }
+    @media (max-width: 768px) {
+      .nav-menu { display: none; }
+    }
+    @media (max-width: 640px) {
+      .wrap { padding: 22px 12px; }
+      .card { padding: 18px 14px; border-radius: 14px; }
+      .title { font-size: 22px; }
+      .wrap { padding-top: 96px; }
+      .row { grid-template-columns: 1fr; gap: 6px; }
+      .actions .pay-btn { width: 100%; }
+    }
+    @media (max-width: 480px) {
+      .logo { font-size: 1.4rem; gap: 5px; }
+      .logo::before { width: 26px; height: 26px; line-height: 26px; font-size: 15px; }
+      .btn.header-btn { padding: 8px 16px; font-size: 0.85rem; }
+    }
+    @media (max-width: 360px) {
+      .logo { font-size: 1.1rem; }
+      .btn.header-btn { padding: 6px 12px; font-size: 0.75rem; }
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+  </style> -->
+<style>
+:root {
+  --bg: #f3f6fb;
+  --card: #ffffff;
+  --white: #ffffff;
+
+  --primary-color: #003366;
+  --accent-color: #f39c12;
+
+  --text: #0f172a;
+  --text-color: #333333;
+  --muted: #64748b;
+
+  --primary: #2563eb;
+  --primary-strong: #1d4ed8;
+
+  --ok: #16a34a;
+  --ng: #dc2626;
+
+  --border: #e2e8f0;
+  --ring: rgba(37, 99, 235, 0.18);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Noto Sans JP', sans-serif;
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  color: var(--text-color);
+  line-height: 1.8;
+  overflow-x: hidden;
+
+  background:
+    radial-gradient(
+      1200px 420px at 8% -10%,
+      rgba(37, 99, 235, 0.12),
+      transparent 60%
+    ),
+    radial-gradient(
+      900px 360px at 90% 0%,
+      rgba(22, 163, 74, 0.06),
+      transparent 60%
+    ),
+    var(--bg);
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+.container {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* =========================
+   HEADER (OLD)
+========================= */
+
+header {
+  background-color: var(--white);
+  box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+  position: fixed;
+  width: 100%;
+  top: 0;
+  z-index: 1000;
+  height: 70px;
+  display: flex;
+  align-items: center;
+}
+
+.header-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+}
+
+.logo {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 26px;
+  font-weight: 800;
+  color: var(--primary-color);
+  letter-spacing: -0.02em;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.logo::before {
+  content: '✈';
+  display: inline-block;
+  background: var(--primary-color);
+  color: #fff;
+  width: 32px;
+  height: 32px;
+  border-radius: 5px;
+  text-align: center;
+  line-height: 32px;
+  font-size: 18px;
+  transform: rotate(-45deg);
+}
+
+.nav-menu {
+  display: flex;
+  gap: 30px;
+}
+
+.nav-menu a {
+  font-size: 0.95rem;
+  font-weight: 500;
+  transition: color 0.3s;
+}
+
+.nav-menu a:hover {
+  color: var(--primary-color);
+}
+
+.nav-menu a.nav-guide-link:not(.is-home-eligible) {
+  display: none !important;
+}
+
+.header-btn {
+  white-space: nowrap;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.header-auth-actions {
+  position: relative;
+  flex: 0 0 auto;
+}
+
+.header-auth .user-box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.header-auth .user-box:hover {
+  background: #f0f0f0;
+}
+
+.header-auth .username {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--text-color);
+  max-width: 120px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.header-auth .arrow {
+  font-size: 12px;
+  opacity: 0.7;
+}
+
+.header-auth .avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.header-auth .avatar-sm {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.header-auth .user-menu {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  width: 230px;
+  background: var(--white);
+  padding: 14px;
+  border-radius: 12px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18);
+  z-index: 1001;
+}
+
+.header-auth .user-menu-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.header-auth .user-info strong {
+  font-size: 15px;
+  color: #333;
+  display: block;
+}
+
+.header-auth .user-menu hr {
+  border: none;
+  border-top: 1px solid #eee;
+  margin: 8px 0;
+}
+
+.header-auth .user-menu a {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px;
+  border-radius: 8px;
+  color: #333;
+  font-size: 14px;
+  transition: background 0.2s;
+}
+
+.header-auth .user-menu a:hover {
+  background: #f5f5f5;
+}
+
+.btn {
+  display: inline-block;
+  padding: 18px 45px;
+  background-color: var(--accent-color);
+  color: var(--white);
+  border-radius: 50px;
+  font-weight: bold;
+  font-size: 1.1rem;
+  text-align: center;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(243, 156, 18, 0.4);
+  border: 2px solid transparent;
+  cursor: pointer;
+}
+
+.btn:hover {
+  background-color: var(--white);
+  color: var(--accent-color);
+  border-color: var(--accent-color);
+  transform: translateY(-3px);
+}
+
+.btn.header-btn {
+  padding: 10px 25px;
+  font-size: 0.9rem;
+}
+
+/* =========================
+   MAIN
+========================= */
+
+main {
+  flex: 1;
+  width: 100%;
+
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+
+  padding: 84px 16px 24px;
+}
+
+.payment-wrap {
+  width: 100%;
+  max-width: 600px;
+}
+
+.payment-card {
+  background: rgba(255, 255, 255, 0.96);
+
+  border: 1px solid rgba(226, 232, 240, 0.9);
+  border-radius: 18px;
+
+  padding: 22px 22px 18px;
+
+  box-shadow:
+    0 12px 32px rgba(15, 23, 42, 0.07),
+    0 2px 8px rgba(15, 23, 42, 0.03);
+}
+
+/* =========================
+   HEAD
+========================= */
+
+.payment-head {
+  text-align: center;
+  margin-bottom: 14px;
+}
+
+.status-circle {
+  width: 52px;
+  height: 52px;
+
+  margin: 0 auto 10px;
+
+  display: grid;
+  place-items: center;
+
+  border-radius: 50%;
+
+  background: rgba(37, 99, 235, 0.1);
+}
+
+.status-circle.success {
+  background: rgba(22, 163, 74, 0.12);
+}
+
+.status-circle.failed {
+  background: rgba(220, 38, 38, 0.1);
+}
+
+.status-icon {
+  width: 28px;
+  height: 28px;
+
+  border-radius: 50%;
+  border: 3px solid #bfdbfe;
+  border-top-color: var(--primary);
+
+  animation: spin 0.9s linear infinite;
+}
+
+.status-icon.done,
+.status-icon.fail {
+  position: relative;
+  border: none;
+  animation: none;
+}
+
+.status-icon.done {
+  background: var(--ok);
+}
+
+.status-icon.fail {
+  background: var(--ng);
+}
+
+.status-icon.done::after {
+  content: '';
+
+  position: absolute;
+  left: 9px;
+  top: 5px;
+
+  width: 5px;
+  height: 11px;
+
+  border-right: 3px solid #fff;
+  border-bottom: 3px solid #fff;
+
+  transform: rotate(45deg);
+}
+
+.status-icon.fail::before,
+.status-icon.fail::after {
+  content: '';
+
+  position: absolute;
+  left: 13px;
+  top: 6px;
+
+  width: 3px;
+  height: 15px;
+
+  border-radius: 999px;
+
+  background: #fff;
+}
+
+.status-icon.fail::before {
+  transform: rotate(45deg);
+}
+
+.status-icon.fail::after {
+  transform: rotate(-45deg);
+}
+
+.title {
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--text);
+}
+
+.subtitle {
+  margin-top: 4px;
+
+  font-size: 12px;
+  line-height: 1.5;
+
+  color: var(--muted);
+}
+
+/* =========================
+   STATUS
+========================= */
+
+.status-box {
+  margin-bottom: 12px;
+  padding: 11px 12px;
+
+  border: 1px solid var(--border);
+  border-radius: 12px;
+
+  background: linear-gradient(180deg, #ffffff, #f8fbff);
+}
+
+.status-message {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+
+  padding: 5px 10px;
+
+  border-radius: 999px;
+
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.badge.ok {
+  background: rgba(22, 163, 74, 0.1);
+  color: var(--ok);
+}
+
+.badge.ng {
+  background: rgba(220, 38, 38, 0.1);
+  color: var(--ng);
+}
+
+.badge.wait {
+  background: rgba(37, 99, 235, 0.1);
+  color: var(--primary);
+}
+
+.desc {
+  margin-top: 5px;
+
+  font-size: 12px;
+  line-height: 1.55;
+
+  color: var(--muted);
+}
+
+/* =========================
+   SUMMARY
+========================= */
+
+.summary {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+
+  margin-top: 12px;
+}
+
+.item {
+  padding: 14px;
+
+  background: #fff;
+
+  border: 1px solid var(--border);
+  border-radius: 12px;
+
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.03);
+
+  transition: 0.2s ease;
+}
+
+.item:hover {
+  transform: translateY(-1px);
+
+  box-shadow: 0 6px 14px rgba(15, 23, 42, 0.05);
+}
+
+.label {
+  margin-bottom: 4px;
+
+  font-size: 11px;
+  font-weight: 700;
+
+  color: var(--muted);
+}
+
+.value {
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1.45;
+
+  color: var(--text);
+
+  word-break: break-word;
+}
+
+.value.pending {
+  color: var(--primary);
+}
+
+.value.success {
+  color: var(--ok);
+}
+
+.value.failed {
+  color: var(--ng);
+}
+
+/* =========================
+   NOTE
+========================= */
+
+.renew-note {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+
+  margin-top: 12px;
+  padding: 10px 12px;
+
+  border-radius: 12px;
+  border: 1px solid rgba(22, 163, 74, 0.14);
+
+  background: linear-gradient(
+    135deg,
+    rgba(22, 163, 74, 0.08),
+    rgba(37, 99, 235, 0.04)
+  );
+
+  color: #14532d;
+
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.6;
+}
+
+.renew-note::before {
+  content: 'i';
+
+  width: 16px;
+  height: 16px;
+
+  flex-shrink: 0;
+
+  display: grid;
+  place-items: center;
+
+  border-radius: 50%;
+
+  background: var(--ok);
+  color: #fff;
+
+  font-size: 10px;
+  font-weight: 800;
+}
+
+/* =========================
+   ACTIONS
+========================= */
+
+.actions {
+  margin-top: 14px;
+
+  display: flex;
+  justify-content: center;
+}
+
+.pay-btn {
+  min-width: 130px;
+
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+
+  padding: 9px 14px;
+
+  border: 1px solid var(--border);
+  border-radius: 10px;
+
+  background: #fff;
+  color: var(--text);
+
+  font-size: 13px;
+  font-weight: 800;
+
+  transition: 0.2s ease;
+}
+
+.pay-btn:hover {
+  transform: translateY(-1px);
+
+  box-shadow: 0 4px 10px rgba(15, 23, 42, 0.05);
+}
+
+.pay-btn.primary {
+  background: linear-gradient(
+    180deg,
+    var(--primary),
+    var(--primary-strong)
+  );
+
+  border-color: var(--primary-strong);
+  color: #fff;
+}
+
+/* =========================
+   FOOTER (OLD)
+========================= */
+
+footer {
+  background: #222;
+  color: #888;
+  text-align: center;
+  padding: 40px 0;
+  font-size: 0.8rem;
+  margin-top: auto;
+}
+
+footer p:last-child {
+  margin-bottom: 0;
+}
+
+/* =========================
+   ANIMATION
+========================= */
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 768px) {
+  .nav-menu {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  main {
+    padding: 78px 10px 14px;
+  }
+
+  .payment-wrap {
+    max-width: 100%;
+  }
+
+  .payment-card {
+    padding: 16px 12px 14px;
+    border-radius: 14px;
+  }
+
+  .payment-head {
+    margin-bottom: 12px;
+  }
+
+  .status-circle {
+    width: 46px;
+    height: 46px;
+    margin-bottom: 8px;
+  }
+
+  .status-icon {
+    width: 24px;
+    height: 24px;
+  }
+
+  .title {
+    font-size: 18px;
+  }
+
+  .subtitle {
+    font-size: 11px;
+  }
+
+  .status-box {
+    padding: 9px 10px;
+    border-radius: 10px;
+  }
+
+  .desc {
+    font-size: 11px;
+  }
+
+  .summary {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+
+  .item {
+    padding: 12px;
+    border-radius: 10px;
+  }
+
+  .label {
+    font-size: 10px;
+  }
+
+  .value {
+    font-size: 13px;
+  }
+
+  .renew-note {
+    margin-top: 10px;
+    padding: 9px 10px;
+    border-radius: 10px;
+    font-size: 11px;
+  }
+
+  .actions {
+    margin-top: 12px;
+  }
+
+  .pay-btn {
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .logo {
+    font-size: 1.4rem;
+    gap: 5px;
+  }
+
+  .logo::before {
+    width: 26px;
+    height: 26px;
+    line-height: 26px;
+    font-size: 15px;
+  }
+
+  .btn.header-btn {
+    padding: 8px 16px;
+    font-size: 0.85rem;
+  }
+}
+
+@media (max-width: 360px) {
+  .logo {
+    font-size: 1.1rem;
+  }
+
+  .btn.header-btn {
+    padding: 6px 12px;
+    font-size: 0.75rem;
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+</style>
+</head>
+<body>
+  <header>
+    <div class="container header-inner">
+        <a href="/" class="logo">AEROLOG</a>
+        <nav class="nav-menu">
+            <a href="/#features">機能</a>
+            <a href="/#voices">開発協力者の声</a>
+            <a href="/#pricing">料金</a>
+            <a href="/guide" class="nav-guide-link">ガイド</a>
+            <a href="/#contact">お問い合わせ</a>
+        </nav>
+        <div class="header-auth-actions">
+          <a href="/login" id="headerLoginBtn" class="btn header-btn">ログイン</a>
+          <div id="headerUserAuth" class="header-auth hidden">
+            <div class="user-box" onclick="toggleLandingUserMenu()">
+              <img src="/assets/img/user.png" class="avatar" alt="">
+              <span class="username" id="landingUserName">User</span>
+              <span class="arrow">▾</span>
+            </div>
+            <div id="landingUserMenu" class="user-menu hidden">
+              <div class="user-menu-header">
+                <img src="/assets/img/user.png" class="avatar-sm" alt="">
+                <div class="user-info">
+                  <strong id="landingUserNameMenu">User</strong>
+                </div>
+              </div>
+              <hr>
+              <a href="/home">ホーム</a>
+              <a href="/profile">プロフィール</a>
+              <a href="#" onclick="event.preventDefault(); landingLogout();">ログアウト</a>
+            </div>
+          </div>
+        </div>
+    </div>
+</header>
+
+  <!-- <div class="wrap">
+    <div class="card">
+      <h1 class="title">決済結果照会</h1>
+      <p class="subtitle">ご契約のお支払い状況をご確認いただけます。</p>
+      <div class="status-hero">
+        <span id="statusIcon" class="status-icon" aria-hidden="true"></span>
+        <div id="statusBadge" class="badge wait">処理中</div>
+      </div>
+      <p id="statusText" class="desc">決済情報を確認しています。</p>
+
+      <div class="row">
+        <div class="k">決済ステータス</div>
+        <div class="v status-text pending" id="rawStatus">—</div>
+      </div>
+      <div class="row">
+        <div class="k">プラン</div>
+        <div class="v" id="planInfo">—</div>
+      </div>
+      <div class="row">
+        <div class="k">利用期間</div>
+        <div class="v" id="periodInfo">—</div>
+      </div>
+      <div class="row">
+        <div class="k">決済方法</div>
+        <div class="v" id="paymentMethodInfo">—</div>
+      </div>
+
+      <div class="actions">
+        <a class="pay-btn primary" href="/home">完了</a>
+      </div>
+    </div>
+  </div> -->
+
+  <main>
+    <section class="payment-wrap">
+      <div class="payment-card">
+        <div class="payment-head">
+          <div id="statusCircle" class="status-circle">
+            <span id="statusIcon" class="status-icon" aria-hidden="true"></span>
+          </div>
+
+          <h1 class="title">決済結果照会</h1>
+          <p class="subtitle">ご契約のお支払い状況をご確認いただけます。</p>
+        </div>
+
+        <div class="status-box">
+          <div class="status-message">
+            <div id="statusBadge" class="badge wait">処理中</div>
+            <p id="statusText" class="desc">決済情報を確認しています。</p>
+          </div>
+        </div>
+
+          <div class="summary">
+            <div class="item">
+              <div class="label">決済ステータス</div>
+              <div class="value pending" id="rawStatus">—</div>
+            </div>
+            <div class="item">
+              <div class="label">プラン</div>
+              <div class="value" id="planInfo">—</div>
+            </div>
+            <div class="item">
+              <div class="label">利用期間</div>
+              <div class="value" id="periodInfo">—</div>
+            </div>
+            <div class="item">
+              <div class="label">決済方法</div>
+              <div class="value" id="paymentMethodInfo">—</div>
+            </div>
+          </div>
+
+        <div class="renew-note">
+          このプランは翌月に自動更新されます。自動更新のキャンセルは、プロフィールページからいつでも行えます。
+        </div>
+
+        <div class="actions">
+          <a class="pay-btn primary" href="/home">完了</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+        <p>&copy; 日本ドローン機構株式会社 All Rights Reserved.</p>
+        <p><a href="#">プライバシーポリシー</a> | <a href="#">特定商取引法に基づく表記</a></p>
+    </div>
+</footer>
+
+  <script type="module">
+    import { isAuthenticated, getCurrentUser, clearAuthData } from "/features/shared/authUtils.js";
+
+    function syncLandingHeaderAuth() {
+      var loginBtn = document.getElementById("headerLoginBtn");
+      var userAuth = document.getElementById("headerUserAuth");
+      if (!loginBtn || !userAuth) return;
+
+      if (!isAuthenticated()) {
+        loginBtn.classList.remove("hidden");
+        userAuth.classList.add("hidden");
+        return;
+      }
+
+      loginBtn.classList.add("hidden");
+      userAuth.classList.remove("hidden");
+
+      var user = getCurrentUser();
+      var name = user.userName || "User";
+
+      var nameEl = document.getElementById("landingUserName");
+      var nameMenuEl = document.getElementById("landingUserNameMenu");
+      if (nameEl) nameEl.textContent = name;
+      if (nameMenuEl) nameMenuEl.textContent = name;
+    }
+
+    window.toggleLandingUserMenu = function () {
+      var menu = document.getElementById("landingUserMenu");
+      if (menu) menu.classList.toggle("hidden");
+    };
+
+    window.landingLogout = function () {
+      try {
+        clearAuthData();
+      } catch (_) {
+        try {
+          localStorage.removeItem("token");
+          localStorage.removeItem("userName");
+          localStorage.removeItem("userEmail");
+          localStorage.removeItem("currentUserId");
+        } catch (__) {}
+      }
+      window.location.href = "/login";
+    };
+
+    document.addEventListener("click", function (event) {
+      var menu = document.getElementById("landingUserMenu");
+      var box = document.querySelector("#headerUserAuth .user-box");
+      if (!menu || !box || menu.classList.contains("hidden")) return;
+      if (!menu.contains(event.target) && !box.contains(event.target)) {
+        menu.classList.add("hidden");
+      }
+    });
+
+    syncLandingHeaderAuth();
+  </script>
+  <script>
+    function normalize(s) {
+      return String(s || "").trim().toLowerCase();
+    }
+
+    function toYen(v) {
+      var n = Number(v);
+      if (!Number.isFinite(n) || n <= 0) return "—";
+      return n.toLocaleString("ja-JP") + "円";
+    }
+
+    function fmtDate(v) {
+      if (!v) return "—";
+      return String(v).trim().replace("T", " ");
+    }
+
+    function composePeriodText(result) {
+      var paidAt = result && result.paidAt ? String(result.paidAt) : "";
+      var periodStartAt = result && result.periodStartAt ? String(result.periodStartAt) : "";
+      var periodEndAt = result && result.periodEndAt ? String(result.periodEndAt) : "";
+
+      var startRaw = paidAt || periodStartAt;
+      var endRaw = periodEndAt;
+
+      return fmtDate(startRaw) + " 〜 " + fmtDate(endRaw);
+    }
+
+    function planText(planType, accountType, amount) {
+      var pt = normalize(planType);
+      var at = normalize(accountType);
+      var p = pt === "yearly" ? "年額" : (pt === "monthly" ? "月額" : "—");
+      var a = at === "company" ? "法人" : (at === "personal" ? "個人" : "—");
+      var am = toYen(amount);
+      if (p === "—" && a === "—") return am;
+      return a + " / " + p + " / " + am;
+    }
+
+    function paymentMethodText(v) {
+      var s = String(v || "").trim().toUpperCase();
+      if (!s) s = "CREDIT_CARD";
+      if (s === "CREDIT_CARD") return "クレジットカード";
+      if (s === "BANK_TRANSFER") return "銀行振込";
+      if (s === "FREE") return "決済免除";
+      return s;
+    }
+
+    function setPending(badge, text, rawStatusEl, icon) {
+      badge.className = "badge wait";
+      badge.textContent = "処理中";
+      text.textContent = "決済処理を確認しています。しばらくお待ちください。";
+      rawStatusEl.className = "v status-text pending";
+      rawStatusEl.textContent = "処理中";
+      if (icon) icon.className = "status-icon";
+    }
+
+    function setErrorState(badge, text, rawStatusEl, icon, message) {
+      badge.className = "badge ng";
+      badge.textContent = "照会不可";
+      text.textContent = message || "決済結果を取得できませんでした。";
+      rawStatusEl.className = "v status-text failed";
+      rawStatusEl.textContent = "照会エラー";
+      if (icon) icon.className = "status-icon fail";
+    }
+
+    function isInvalidPaymentEc(ec) {
+      var normalized = String(ec || "").trim().toUpperCase();
+      return normalized === "AMOUNT_MISMATCH" || normalized === "IDENTITY_MISMATCH";
+    }
+
+    function renderResult(result, badge, text, rawStatusEl, planInfoEl, periodInfoEl, paymentMethodEl, icon) {
+      var st = normalize(result.status);
+      planInfoEl.textContent = planText(result.planType, result.accountType, result.amount || result.expectedAmount);
+      periodInfoEl.textContent = composePeriodText(result);
+      paymentMethodEl.textContent = paymentMethodText(result.paymentMethod || result.payment_method);
+
+      if (st === "paid") {
+        badge.className = "badge ok";
+        badge.textContent = "成功";
+        text.textContent = "お支払いが完了しました。";
+        rawStatusEl.className = "v status-text success";
+        rawStatusEl.textContent = "支払い完了";
+        if (icon) icon.className = "status-icon done";
+        return "paid";
+      }
+      if (st === "failed") {
+        badge.className = "badge ng";
+        badge.textContent = "失敗";
+        text.textContent = isInvalidPaymentEc(result.ec)
+          ? "お支払い情報が無効です。もう一度お試しください。"
+          : "お支払いに失敗しました。";
+        rawStatusEl.className = "v status-text failed";
+        rawStatusEl.textContent = "決済失敗";
+        if (icon) icon.className = "status-icon fail";
+        return "failed";
+      }
+      setPending(badge, text, rawStatusEl, icon);
+      return "pending";
+    }
+
+    function setGuideNavVisibilityByStatus(status) {
+      var guideLink = document.querySelector("a.nav-guide-link");
+      if (!guideLink) return;
+      if (String(status || "").toLowerCase() === "paid") {
+        guideLink.classList.add("is-home-eligible");
+      } else {
+        guideLink.classList.remove("is-home-eligible");
+      }
+    }
+
+    function extractRecurringToken(result) {
+      if (!result || typeof result !== "object") return "";
+      var token =
+        result.recurringToken ||
+        result.recurring_token ||
+        (result.data && (result.data.recurringToken || result.data.recurring_token)) ||
+        (result.result && (result.result.recurringToken || result.result.recurring_token)) ||
+        "";
+      return String(token || "").trim();
+    }
+
+    function saveRecurringTokenIfPresent(result) {
+      var recurringToken = extractRecurringToken(result);
+      if (!recurringToken) return;
+      try { localStorage.setItem("recurringToken", recurringToken); } catch (_) {}
+      try { sessionStorage.setItem("recurringToken", recurringToken); } catch (_) {}
+    }
+
+    async function fetchResultByToken(r) {
+      var apiBase = (window.API_URL || "").replace(/\/+$/, "");
+      if (!apiBase) throw new Error("API_URL is not configured.");
+
+      var headers = {};
+      try {
+        var token = localStorage.getItem("token");
+        if (token) headers.Authorization = "Bearer " + token;
+      } catch (_) {}
+
+      var res = await fetch(apiBase + "/api/payment/result/" + encodeURIComponent(r), {
+        method: "GET",
+        headers: headers
+      });
+
+      if (!res.ok) {
+        var body = null;
+        try { body = await res.json(); } catch (_) {}
+        if (res.status === 410) {
+          throw new Error("照会結果の有効期限が切れました。お支払い履歴をご確認ください。");
+        }
+        var ec = body && body.ec ? String(body.ec) : "";
+        if (isInvalidPaymentEc(ec)) {
+          throw new Error("お支払い情報が無効です。もう一度お試しください。");
+        }
+        throw new Error((body && (body.message || body.error)) || ("決済結果の取得に失敗しました (" + res.status + ")"));
+      }
+      return await res.json();
+    }
+
+    (async function () {
+      var params = new URLSearchParams(window.location.search);
+      var r = params.get("r") || "";
+
+      var badge = document.getElementById("statusBadge");
+      var text = document.getElementById("statusText");
+      var rawStatusEl = document.getElementById("rawStatus");
+      var planInfoEl = document.getElementById("planInfo");
+      var periodInfoEl = document.getElementById("periodInfo");
+      var paymentMethodEl = document.getElementById("paymentMethodInfo");
+      var icon = document.getElementById("statusIcon");
+      var profileLink = document.getElementById("profileLink");
+      if (profileLink) profileLink.href = "/profile";
+
+      // Immediately remove sensitive query params from browser URL.
+      if (window.location.search) {
+        try { window.history.replaceState({}, "", "/payment"); } catch (_) {}
+      }
+
+      setPending(badge, text, rawStatusEl, icon);
+      setGuideNavVisibilityByStatus("pending");
+      planInfoEl.textContent = "—";
+      periodInfoEl.textContent = "—";
+      paymentMethodEl.textContent = "—";
+
+      if (!r) {
+        setErrorState(
+          badge,
+          text,
+          rawStatusEl,
+          icon,
+          "照会トークン（r）が見つかりません。決済完了後の戻り先URL設定をご確認ください。"
+        );
+        return;
+      }
+
+      try {
+        var first = await fetchResultByToken(r);
+        var current = renderResult(first, badge, text, rawStatusEl, planInfoEl, periodInfoEl, paymentMethodEl, icon);
+        setGuideNavVisibilityByStatus(current);
+        if (current === "paid") saveRecurringTokenIfPresent(first);
+
+        if (current === "pending") {
+          var attempt = 0;
+          var maxAttempt = 30; // 60s with 2s interval
+          var timer = setInterval(async function () {
+            attempt += 1;
+            try {
+              var latest = await fetchResultByToken(r);
+              var latestStatus = renderResult(latest, badge, text, rawStatusEl, planInfoEl, periodInfoEl, paymentMethodEl, icon);
+              setGuideNavVisibilityByStatus(latestStatus);
+              if (latestStatus === "paid") saveRecurringTokenIfPresent(latest);
+              if (latestStatus !== "pending" || attempt >= maxAttempt) {
+                clearInterval(timer);
+                if (attempt >= maxAttempt && latestStatus === "pending") {
+                  text.textContent = "処理に時間がかかっています。時間をおいて再度ご確認ください。";
+                }
+              }
+            } catch (_) {
+              if (attempt >= maxAttempt) clearInterval(timer);
+            }
+          }, 2000);
+        }
+      } catch (err) {
+        setGuideNavVisibilityByStatus("failed");
+        setErrorState(
+          badge,
+          text,
+          rawStatusEl,
+          icon,
+          (err && err.message) ? err.message : "決済結果の取得に失敗しました。"
+        );
+      }
+    })();
+  </script>
+</body>
+</html>
+

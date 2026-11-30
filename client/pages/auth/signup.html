@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>新規登録 | AEROLOG (エアログ)</title>
+    <link rel="icon" href="/assets/img/logo-icon.png" type="image/png">
+    <link rel="stylesheet" href="/assets/css/auth/auth.css">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.3.0/fonts/remixicon.css" rel="stylesheet" />
+    <script src="/config.js"></script>
+</head>
+<body>
+
+<div class="container">
+
+    <h2>新規登録</h2>
+
+    <label>お名前</label>
+    <input type="text" id="signupName" placeholder="山田 太郎">
+
+    <label>メールアドレス</label>
+    <input type="text" id="signupEmail" placeholder="email@example.com">
+
+    <label>パスワード</label>
+    <div class="password-field">
+        <input type="password" id="signupPassword" placeholder="パスワード" autocomplete="new-password">
+        <button class="toggle-password" type="button" aria-label="パスワードを表示" data-toggle-password="#signupPassword">
+            <i class="ri-eye-line" aria-hidden="true"></i>
+        </button>
+    </div>
+
+    <button onclick="signup()">登録する</button>
+
+    <!-- <p><a href="/login.html">ログイン画面へ戻る</a></p> -->
+       <p><a href="/login">ログイン画面へ戻る</a></p>
+</div>
+<div id="toast-container"></div>
+
+<script src="/features/auth/script.js"></script>
+</body>
+</html>

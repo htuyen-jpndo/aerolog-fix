@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>認証コード入力 | AEROLOG (エアログ)</title>
+    <link rel="icon" href="/assets/img/logo-icon.png" type="image/png">
+    <link rel="stylesheet" href="/assets/css/auth/auth.css">
+    <script src="/config.js"></script>
+</head>
+<body>
+
+<div class="container">
+
+    <h2>認証コードを入力</h2>
+
+    <label>メールアドレス</label>
+    <input type="text" id="resetCodeEmail" placeholder="email@example.com" readonly>
+
+    <label>認証コード（6桁）</label>
+    <input type="text" id="resetCodeInput" placeholder="123456" maxlength="6" inputmode="numeric" autocomplete="one-time-code">
+    <a id="resendCodeBtn" href="javascript:void(0)" onclick="resendResetCode()" style="text-decoration: underline; display: block; margin-top: 8px; text-align: right;">コードを再送</a>
+
+    <button onclick="goToResetPassword()">確認</button>
+
+    <p><a href="/login">ログイン画面に戻る</a></p>
+</div>
+<div id="toast-container"></div>
+
+<script src="/features/auth/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ホーム | AEROLOG (エアログ)</title>
+    <link rel="icon" href="/assets/img/logo-icon.png" type="image/png">
+    <script src="/config.js"></script>
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/home/home.css">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.3.0/fonts/remixicon.css" rel="stylesheet" />
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="header-left">
+            <div class="logo">
+                <a href="/" class="logo-sub" aria-label="トップページへ">
+                    <img src="/assets/img/logo.png" alt="AEROLOG" class="logo">
+                </a>
+            </div>
+        </div>
+
+        <div class="header-right">
+            <div class="user-box" onclick="toggleUserMenu()">
+                <img src="/assets/img/user.png" class="avatar">
+                <span class="username" id="userName">User</span>
+                <span class="arrow">▾</span>
+            </div>
+
+            <div id="userMenu" class="user-menu hidden">
+                <div class="user-menu-header">
+                    <img src="/assets/img/user.png" class="avatar-sm">
+                    <div class="user-info">
+                        <strong id="userNameMenu">User</strong>
+                        <small id="userEmailMenu">example@mail.com</small>
+                    </div>
+                </div>
+
+                <hr>
+
+                <a href="/profile">✏ プロフィール編集</a>
+                <a href="#" onclick="event.preventDefault(); logout();">🚪 ログアウト</a>
+            </div>
+        </div>
+    </header>
+
+    <div class="container home-wrapper">
+
+        <!-- <h2 class="section-title">飛行記録管理システム</h2> -->
+
+        <div class="template-grid">
+
+            <div class="template-card" onclick="openTemplate(1)">
+                <div class="template-icon">📄</div>
+                <h3>（様式１＆２）飛行記録</h3>
+                <p>無人航空機の飛行記録</p>
+            </div>
+
+            <div class="template-card" onclick="openTemplate(3)">
+                <div class="template-icon">✈️</div>
+                <h3>（様式３）点検整備記録</h3>
+                <p>無人航空機の点検整備記録</p>
+            </div>
+
+            <div class="template-card template-card-center" onclick="openTemplate(4)">
+                <div class="template-icon">📝</div>
+                <h3>個人記録</h3>
+                <p>個人の飛行記録</p>
+            </div>
+
+            <div class="template-card admin-card hidden" onclick="window.location.href='/admin'">
+                <div class="template-icon"><i class="ri-admin-line"></i></div>
+                <h3>管理者ページ</h3>
+                <p>システム管理</p>
+            </div>
+
+        </div>
+
+    </div>
+
+    <div id="toast-container"></div>
+
+    <script src="/features/home/toast.js"></script>
+    <script src="/features/home/home.js"></script>
+
+</body>
+
+</html>

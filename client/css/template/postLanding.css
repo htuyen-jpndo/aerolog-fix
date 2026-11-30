@@ -1,0 +1,179 @@
+/* ============================================================
+   LINEAR MINIMAL – Card
+============================================================ */
+.post-card-linear {
+  background: #ffffff;
+  border: 1px solid #e4e7ee;
+  border-radius: 12px;
+  padding: 24px 26px;
+  margin-top: 10px;
+
+}
+
+/* ============================================================
+   Toggle Row
+============================================================ */
+.linear-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 22px;
+}
+
+.linear-label {
+  font-size: 16px;
+  font-weight: 600;
+  color: #1e293b; /* slate-800 */
+}
+
+/* ============================================================
+   Toggle Switch (Linear Style)
+============================================================ */
+.linear-switch {
+  position: relative;
+  display: inline-block;
+  width: 38px;
+  height: 22px;
+}
+
+.linear-switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.linear-slider {
+  position: absolute;
+  background: #cdd3df;
+  top: 0; left: 0;
+  right: 0; bottom: 0;
+  border-radius: 30px;
+  transition: 0.2s ease;
+}
+
+.linear-slider::before {
+  content: "";
+  position: absolute;
+  height: 16px;
+  width: 16px;
+
+  background: #ffffff;
+  border-radius: 50%;
+  top: 3px;
+  left: 3px;
+
+  transition: 0.2s ease;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.18);
+}
+
+/* Switched ON */
+.linear-switch input:checked + .linear-slider {
+  background: #3b82f6; /* Linear blue */
+}
+
+.linear-switch input:checked + .linear-slider::before {
+  transform: translateX(16px);
+}
+
+/* ============================================================
+   Subtitle
+============================================================ */
+.linear-subtitle {
+  font-size: 14px;
+  font-weight: 600;
+  color: #475569; /* slate-600 */
+  margin-bottom: 8px;
+}
+
+/* ============================================================
+   Textarea — Linear Minimal
+============================================================ */
+.linear-textarea {
+  width: 100%;
+  padding: 12px 14px;
+
+  border: 1px solid #d1d5db; 
+  border-radius: 10px;
+
+  background: #ffffff;
+  font-size: 15px;
+  color: #1e293b;
+
+  min-height: 52px;
+  max-height: 120px;
+
+  resize: vertical;
+  outline: none;
+
+  transition: 0.15s ease;
+}
+
+/* Hover */
+.linear-textarea:hover {
+  border-color: #a5b4fc; 
+}
+
+/* Focus */
+.linear-textarea:focus {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 2px rgba(59,130,246,0.25);
+  background: #ffffff;
+}
+
+/* ============================================================
+   Input date — Linear Minimal
+============================================================ */
+input[type="date"].linear-textarea {
+  min-height: 52px;
+  max-height: 52px;
+  resize: none;
+  cursor: pointer;
+}
+
+input[type="date"].linear-textarea::-webkit-calendar-picker-indicator {
+  cursor: pointer;
+  opacity: 0.6;
+  margin-right: 4px;
+}
+
+input[type="date"].linear-textarea::-webkit-calendar-picker-indicator:hover {
+  opacity: 1;
+}
+
+/* ============================================================
+   Post-landing actions
+============================================================ */
+.post-landing-actions {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.post-landing-save-btn {
+  /* Match .ctrl-btn (離陸/着陸/手動入力) sizing */
+  min-width: 160px;
+  padding: 14px 40px;
+  font-size: 17px;
+  border-radius: 14px;
+}
+
+.post-landing-save-btn i {
+  font-size: 18px;
+}
+
+@media (max-width: 600px) {
+  .post-landing-actions {
+    justify-content: center;
+  }
+
+  .post-landing-actions .btn {
+    flex: 0 0 auto;
+    width: auto;
+  }
+
+  .post-landing-save-btn {
+    min-width: 160px;
+  }
+}

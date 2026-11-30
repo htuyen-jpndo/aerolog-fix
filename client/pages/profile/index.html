@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>プロフィール編集| AEROLOG (エアログ)</title>
+  <link rel="icon" href="/assets/img/logo-icon.png" type="image/png">
+  <script src="/config.js"></script>
+  <!-- CSS -->
+  <link rel="stylesheet" href="/assets/css/profile/profile.css">
+  <link rel="stylesheet" href="/assets/css/shared/toast.css">
+  <link rel="stylesheet" href="/assets/css/shared/alertModal.css">
+
+  <!-- JS -->
+  <script type="module" src="/features/profile/profile.js"></script>
+</head>
+
+<body>
+
+<div class="container-main">
+
+  <!-- Page header -->
+  <div class="page-header">
+    <div class="header-center">
+      <div class="page-title">
+        プロフィール編集
+        <span class="badge-soft">AEROLOG</span>
+      </div>
+      <div class="page-subtitle">
+        プロフィール情報とフライト記録を管理できます。
+      </div>
+    </div>
+  </div>
+
+  <!-- Main layout -->
+  <div class="layout-grid">
+
+    <!-- Profile card -->
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <div class="card-title">プロフィール</div>
+          <div class="card-subtitle">アカウント情報を更新できます。</div>
+        </div>
+      </div>
+
+      <div class="form-field">
+        <label>名前</label>
+        <input id="inpName" type="text" placeholder="お名前を入力">
+      </div>
+
+      <div class="form-field">
+        <label>メール</label>
+        <input id="inpEmail" type="text" readonly>
+      </div>
+
+      <div class="payment-info-box">
+        <div class="payment-info-title">ご契約情報</div>
+        <div class="payment-info-empty" id="paymentInfoEmpty">決済情報は現在ありません。</div>
+
+        <div id="paymentPaidWrap" class="payment-subsection" style="display:none;">
+          <div class="payment-subhead">最新のご契約情報</div>
+          <div class="payment-info-grid">
+            <div class="payment-info-row"><span>ご契約プラン</span><strong id="payPlanPaid">—</strong></div>
+            <div class="payment-info-row"><span>決済状況</span><strong id="payStatusPaid" class="pay-status-badge">—</strong></div>
+            <div class="payment-info-row"><span>ご利用期間</span><strong id="payPeriodPaid">—</strong></div>
+            <div class="payment-info-row" id="payGidRow" style="display:none;"><span>決済番号</span><strong id="payGid">—</strong></div>
+            <div class="payment-info-row" id="payRecurringTokenRow" style="display:none;"><span>自動課金番号</span><strong id="payRecurringToken">—</strong></div>
+          </div>
+          <div id="autoRenewSection" class="auto-renew-box" style="display:none;">
+            <div class="auto-renew-row">
+              <label class="auto-renew-label" for="autoRenewStopBtn">自動更新</label>
+              <button type="button" id="autoRenewStopBtn" class="btn secondary auto-renew-stop-btn">自動更新を停止する</button>
+            </div>
+            <p id="autoRenewHint" class="auto-renew-hint">自動更新を停止すると、次回以降は課金されません。</p>
+          </div>
+          <div class="payment-upgrade-actions">
+            <button type="button" id="changeCardBtn" class="btn secondary payment-change-card-btn" style="display:none;">カード情報を変更</button>
+            <button type="button" id="upgradePlanBtn" class="btn secondary">プランをアップグレード</button>
+          </div>
+        </div>
+
+        <div id="paymentPendingWrap" class="payment-subsection" style="display:none;">
+          <div class="payment-subhead payment-subhead-pending">
+            未払いのご注文
+            <span class="pay-status-badge unpaid" title="未払い">未払い</span>
+          </div>
+          <div class="payment-info-grid">
+            <div class="payment-info-row"><span>ご契約プラン</span><strong id="payPlanPending">—</strong></div>
+            <div class="payment-info-row"><span>決済状況</span><strong id="payStatusPending" class="pay-status-badge">—</strong></div>
+            <div class="payment-info-row"><span>ご利用期間</span><strong id="payPeriodPending">—</strong></div>
+          </div>
+        </div>
+
+        <div id="paymentHistoryWrap" class="payment-subsection" style="display:none;">
+          <div class="payment-subhead">お支払い履歴</div>
+          <div class="payment-history-table-wrap">
+            <table class="payment-history-table" aria-label="お支払い履歴">
+              <thead>
+                <tr>
+                  <th>プラン</th>
+                  <th>状況</th>
+                  <th>ご利用期間</th>
+                </tr>
+              </thead>
+              <tbody id="paymentHistoryBody"></tbody>
+            </table>
+          </div>
+          <p class="payment-history-empty" id="paymentHistoryEmpty" style="display:none;">履歴はまだありません。</p>
+          <button type="button" id="paymentHistoryMore" class="btn secondary payment-history-more" style="display:none;">さらに表示</button>
+        </div>
+      </div>
+
+      <div class="profile-actions">
+        <button id="backBtn" class="btn secondary">戻る</button>
+        <button id="logoutBtn" class="btn secondary">ログアウト</button>
+        <button id="saveProfileBtn" class="btn primary">保存する</button>
+      </div>
+    </div>
+
+    <!-- Data list card -->
+    <!-- <div class="card">
+      <div class="data-header">
+        <div>
+          <div class="data-title">あなたの保存データ</div>
+          <div class="data-note">サーバーに接続できない場合は一時的に表示されない場合があります。</div>
+        </div>
+
+        <div class="data-toolbar">
+          <label class="checkbox-wrap">
+            <input type="checkbox" id="chkShowAll">
+            <span>全データ</span>
+          </label>
+        </div>
+      </div>
+
+      <div id="dataList"></div>
+    </div> -->
+
+  </div>
+</div>
+
+<div id="toast-container"></div>
+
+<div id="cancelSurveyModal" class="modal-backdrop cancel-survey-backdrop" aria-hidden="true">
+  <div class="modal modern-modal cancel-survey-modal" role="dialog" aria-modal="true" aria-labelledby="cancelSurveyTitle">
+    <h3 class="modal-title cancel-survey-title" id="cancelSurveyTitle">解約理由を教えてください（1つ選択）</h3>
+
+    <form id="cancelSurveyForm" class="cancel-survey-form">
+      <div class="cancel-survey-options" role="group" aria-label="解約理由">
+        <label class="cancel-survey-option">
+          <input type="checkbox" name="cancelReason" value="料金が高い">
+          <span>料金が高い</span>
+        </label>
+        <label class="cancel-survey-option">
+          <input type="checkbox" name="cancelReason" value="あまり利用していない">
+          <span>あまり利用していない</span>
+        </label>
+        <label class="cancel-survey-option">
+          <input type="checkbox" name="cancelReason" value="必要な機能がない">
+          <span>必要な機能がない</span>
+        </label>
+        <label class="cancel-survey-option">
+          <input type="checkbox" name="cancelReason" value="他サービスへ移行する">
+          <span>他サービスへ移行する</span>
+        </label>
+        <label class="cancel-survey-option">
+          <input type="checkbox" name="cancelReason" value="一時的に利用を停止したい">
+          <span>一時的に利用を停止したい</span>
+        </label>
+        <label class="cancel-survey-option">
+          <input type="checkbox" name="cancelReason" value="その他" id="cancelReasonOther">
+          <span>その他</span>
+        </label>
+      </div>
+
+      <div id="cancelSurveyOtherWrap" class="cancel-survey-other" style="display:none;">
+        <label for="cancelSurveyOtherText">よろしければ詳細を教えてください（任意）</label>
+        <textarea id="cancelSurveyOtherText" rows="4" maxlength="500" placeholder="ご意見をご記入ください"></textarea>
+      </div>
+
+      <div class="modal-buttons cancel-survey-actions">
+        <button type="button" id="cancelSurveyCloseBtn" class="btn secondary">戻る</button>
+        <button type="submit" id="cancelSurveySubmitBtn" class="btn danger">送信して自動更新を停止</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- MODAL EDIT -->
+<!-- <div id="editFlightModal" class="modal-backdrop">
+  <div class="modal modern-modal">
+
+    <h3 class="modal-title">フライト編集</h3>
+
+    <div class="modal-grid">
+
+      <div class="form-field">
+        <label>目的</label>
+        <div class="input-wrap">
+          <span class="icon">🎯</span>
+          <input id="editPurpose">
+        </div>
+      </div>
+
+      <div class="form-field">
+        <label>場所</label>
+        <div class="input-wrap">
+          <span class="icon">📍</span>
+          <input id="editLocation">
+        </div>
+      </div>
+
+      <div class="form-field">
+        <label>離陸時刻 (Takeoff)</label>
+        <div class="input-wrap no-icon">
+          <input id="editTakeoff" type="datetime-local" step="60">
+        </div>
+      </div>
+
+      <div class="form-field">
+        <label>着陸時刻 (Landing)</label>
+        <div class="input-wrap no-icon">
+          <input id="editLanding" type="datetime-local" step="60">
+        </div>
+      </div>
+
+      <div class="form-field full">
+        <label>飛行時間 (HH:MM)</label>
+        <div class="input-wrap">
+          <span class="icon">⏱️</span>
+          <input id="editDuration" type="text" inputmode="numeric" placeholder="00:00">
+        </div>
+      </div>
+
+    </div>
+
+    <div class="modal-buttons">
+      <button class="btn secondary" onclick="closeEditModal()">キャンセル</button>
+      <button class="btn primary" onclick="saveFlightEdit()">保存</button>
+    </div>
+
+  </div>
+</div> -->
+
+</body>
+</html>

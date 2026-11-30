@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ログイン | AEROLOG (エアログ)</title>
+    <!-- SEO -->
+    <meta name="robots" content="noindex,follow">
+    <link rel="canonical" href="https://aerolog.jp/login">
+    
+    <link rel="icon" href="/assets/img/logo-icon.png" type="image/png">
+    <link rel="stylesheet" href="/assets/css/auth/auth.css">
+    <link rel="prefetch" href="/loading">
+    <link rel="preload" href="/assets/css/auth/loading.css" as="style">
+    <link rel="preload" href="/features/auth/loading.js" as="script">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.3.0/fonts/remixicon.css" rel="stylesheet" />
+    <script src="/config.js"></script>
+</head>
+<body>
+
+<div class="container">
+
+    <h2>ログイン</h2>
+
+    <label>メールアドレス</label>
+    <input type="text" id="loginEmail" placeholder="email@example.com">
+
+    <label>パスワード</label>
+    <div class="password-field">
+        <input type="password" id="loginPassword" placeholder="パスワード" autocomplete="current-password">
+        <button class="toggle-password" type="button" aria-label="パスワードを表示" data-toggle-password="#loginPassword">
+            <i class="ri-eye-line" aria-hidden="true"></i>
+        </button>
+    </div>
+
+    <button onclick="login()">ログイン</button>
+    <!-- <p><a href="/forgot.html">パスワードをお忘れですか？</a></p> -->
+    <p><a href="/forgot">パスワードをお忘れですか？</a></p>
+
+    <!-- <p>アカウントをお持ちでない方は <a href="signup.html">新規登録</a></p> -->
+     <p>アカウントをお持ちでない方は <a href="/signup">新規登録</a></p>
+
+</div>
+<div id="toast-container"></div>
+
+<script type="module">
+    // Kiểm tra nếu đã đăng nhập thì redirect đến home
+    function shouldForceStayOnLogin() {
+        try {
+            return new URLSearchParams(window.location.search).get("forceLogin") === "1";
+        } catch (_) {
+            return false;
+        }
+    }
+
+    function getSafePostLoginPath() {
+        try {
+            const r = new URLSearchParams(window.location.search).get("redirect");
+            if (r && r.startsWith("/") && !r.startsWith("//")) return r;
+        } catch (_) {}
+        return "/home";
+    }
+
+    async function checkIfAlreadyLoggedIn() {
+        if (shouldForceStayOnLogin()) return;
+        try {
+            const { isAuthenticated } = await import("/features/shared/authUtils.js");
+            if (isAuthenticated()) {
+                window.location.replace(getSafePostLoginPath());
+                return;
+            }
+        } catch (e) {
+            console.warn("Failed to load authUtils:", e);
+            // Fallback: kiểm tra token
+            const token = localStorage.getItem("token");
+            if (token) {
+                window.location.replace(getSafePostLoginPath());
+            }
+        }
+    }
+    
+    // Chạy ngay khi load trang
+    checkIfAlreadyLoggedIn();
+</script>
+<script src="/features/auth/script.js"></script>
+</body>
+</html>

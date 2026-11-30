@@ -1,0 +1,101 @@
+{
+  "outputDirectory": ".",
+  "routes": [
+    {
+      "src": "/",
+      "dest": "/pages/landing/landing.html"
+    },
+    {
+      "src": "/landing",
+      "dest": "/pages/landing/landing.html"
+    },
+    {
+      "src": "/registration",
+      "dest": "/pages/template/registrationPage/registrationPage.html"
+    },
+    {
+      "src": "/login",
+      "dest": "/pages/auth/login.html"
+    },
+    {
+      "src": "/signup",
+      "dest": "/pages/auth/signup.html"
+    },
+    {
+      "src": "/forgot",
+      "dest": "/pages/auth/forgot.html"
+    },
+    {
+      "src": "/reset-code",
+      "dest": "/pages/auth/reset-code.html"
+    },
+    {
+      "src": "/reset",
+      "dest": "/pages/auth/reset.html"
+    },
+    {
+      "src": "/loading",
+      "dest": "/pages/auth/loading.html"
+    },
+    {
+      "src": "/guide",
+      "dest": "/pages/landing/guide.html"
+    },
+    {
+      "src": "/home",
+      "dest": "/pages/home/home.html"
+    },
+    {
+      "src": "/dashboard",
+      "dest": "/pages/dashboard/index.html"
+    },
+    {
+      "src": "/profile",
+      "dest": "/pages/profile/index.html"
+    },
+    {
+      "src": "/data",
+      "dest": "/pages/data/index.html"
+    },
+    {
+      "src": "/admin",
+      "dest": "/pages/admin/index.html"
+    },
+    {
+      "src": "/template1",
+      "dest": "/pages/template/template1/template1.html"
+    },
+    {
+      "src": "/template2",
+      "dest": "/pages/template/template2/template2.html"
+    },
+    {
+      "src": "/template3",
+      "dest": "/features/reports/maintenance/maintenance.html"
+    },
+    {
+      "src": "/template4",
+      "dest": "/pages/template/template4/template4.html"
+    },
+    {
+      "src": "/accumulated-data",
+      "dest": "/pages/template/accumulatedPage/accumulatePage.html"
+    },
+    {
+      "src": "/privacy",
+      "dest": "/pages/landing/privacy.html"
+    },
+    {
+      "src": "/law",
+      "dest": "/pages/landing/law.html"
+    },
+    {
+      "src": "/payment",
+      "dest": "/pages/payment/payment.html"
+    },
+    {
+      "src": "/(.*)",
+      "dest": "/$1"
+    }
+  ]
+}

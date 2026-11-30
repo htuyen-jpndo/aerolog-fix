@@ -1,0 +1,251 @@
+/* ============================================================
+   MOBILE – FINAL OVERRIDE (CLEAN VERSION)
+   (VẪN ĐỂ CUỐI FILE)
+============================================================ */
+@media (max-width: 600px) {
+
+  /* KHÓA KÉO NGANG + PREVENT LAYOUT SHIFT */
+  html,
+  body {
+    overflow-x: hidden;
+    overscroll-behavior-x: none;
+    touch-action: pan-y;
+    width: 100%;
+    overflow-y: auto;
+  }
+
+  body {
+    position: fixed;
+    height: 100vh;
+    height: 100dvh;
+  }
+
+  /* MAIN */
+  .main {
+    padding: 16px 10px;
+  }
+
+  /* HEADER */
+  .header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+  }
+
+  /* Template1: match Maintenance header bar */
+  .template1-header {
+    padding: 16px;
+    background: #ffffff;
+    border-bottom: 1px solid #e5e7eb;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+
+  .template1-header h1 {
+    font-size: 20px;
+    margin: 0;
+    flex: 1;
+    text-align: center;
+  }
+
+  .header h1 {
+    font-size: 22px;
+    line-height: 1.4;
+  }
+
+  /* NÚT PDF – NHỎ LẠI */
+  .header .btn.primary {
+    width: auto;
+    padding: 10px 16px;
+    height: 44px;
+    font-size: 14px;
+  }
+
+  /* GLASS PANEL */
+  .glass-panel {
+    width: 94%;
+    margin: 0 auto 18px;
+    padding: 20px 16px;
+    z-index: 1;
+  }
+
+  /* GRID */
+  .grid-2.flight-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* FLIGHT BUTTONS – 1 NÚT / HÀNG */
+  .flight-control-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .flight-control-buttons .ctrl-btn {
+    width: 100%;
+    min-width: unset;
+  }
+
+  /* LOCATION INPUT + MAP BUTTON: give the input more room */
+  #flightLocation,
+  #maintenancePlace {
+    flex: 1;
+    min-width: 0;
+  }
+
+  #btnGetLocation {
+    flex: 0 0 54px;
+    width: 54px;
+    height: 54px;
+    padding: 0 !important;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  #flightLocation::placeholder,
+  #maintenancePlace::placeholder {
+    font-size: 13px;
+  }
+
+  /* MANUAL TIME TABLE - MOBILE: Mỗi field 1 dòng */
+  .manual-time-table-wrap {
+    overflow: visible;
+    border: none;
+    background: transparent;
+  }
+
+  .manual-time-table {
+    min-width: unset;
+    display: block;
+  }
+
+  .manual-time-table thead {
+    display: none;
+  }
+
+  .manual-time-table tbody {
+    display: block;
+  }
+
+  .manual-time-table tbody tr {
+    display: block;
+    margin-bottom: 16px;
+    padding: 16px;
+    background: #ffffff;
+    border: 1px solid #d4dcec;
+    border-radius: 12px;
+  }
+
+  .manual-time-table tbody tr:last-child {
+    margin-bottom: 0;
+  }
+
+  .manual-time-table tbody td {
+    display: block;
+    width: 100% !important;
+    padding: 0;
+    margin-bottom: 16px;
+    border: none;
+    border-bottom: none;
+  }
+
+  .manual-time-table tbody td:last-child {
+    margin-bottom: 0;
+  }
+
+  .manual-time-table tbody td::before {
+    content: attr(data-label);
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    color: #334b68;
+    margin-bottom: 8px;
+  }
+
+  .manual-time-table tbody td.manual-col-action::before {
+    margin-bottom: 8px;
+  }
+
+  .manual-input {
+    width: 100%;
+    margin: 0;
+    padding: 16px 18px !important;
+    font-size: 16px !important;
+    min-height: 52px;
+    -webkit-appearance: none;
+    appearance: none;
+  }
+
+  /* Tăng kích thước icon calendar trên mobile cho 2 ô thời gian */
+  .manual-time-table tbody td[data-label="離陸時間"] .manual-input::-webkit-calendar-picker-indicator,
+  .manual-time-table tbody td[data-label="着陸時間"] .manual-input::-webkit-calendar-picker-indicator {
+    width: 24px;
+    height: 24px;
+    padding: 4px;
+    cursor: pointer;
+  }
+
+  /* Wrapper cho datetime input với placeholder */
+  .datetime-input-wrapper {
+    position: relative;
+    width: 100%;
+  }
+
+  /* Placeholder text cho datetime-local trên mobile */
+  .datetime-placeholder {
+    position: absolute;
+    left: 18px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #9ca3af;
+    font-size: 16px;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  /* Ẩn placeholder khi input có giá trị */
+  .datetime-input-wrapper input:not(:placeholder-shown) ~ .datetime-placeholder,
+  .datetime-input-wrapper input:valid ~ .datetime-placeholder {
+    display: none;
+  }
+
+  /* Đảm bảo input có z-index cao hơn placeholder */
+  .datetime-input-wrapper input {
+    position: relative;
+    z-index: 2;
+  }
+
+  /* Căn giữa nội dung select - sử dụng padding cân bằng và text-align-last */
+  .manual-time-table tbody td[data-label="飛行時間(分)"] {
+    position: relative;
+  }
+
+  .manual-time-table tbody td[data-label="飛行時間(分)"] .manual-input {
+    padding: 16px 18px !important;
+    font-size: 16px !important;
+    min-height: 52px;
+    text-align: center;
+    text-align-last: center;
+    direction: ltr;
+    padding-left: 18px !important;
+    padding-right: 18px !important;
+    background-image: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+  }
+
+  /* Căn giữa option khi mở dropdown */
+  .manual-time-table tbody td[data-label="飛行時間(分)"] .manual-input option {
+    text-align: center;
+  }
+
+  /* Đảm bảo select text căn giữa trên các trình duyệt khác nhau */
+  .manual-time-table tbody td[data-label="飛行時間(分)"] .manual-input::-webkit-select {
+    text-align: center;
+  }
+}

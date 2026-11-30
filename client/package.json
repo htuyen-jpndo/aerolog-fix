@@ -1,0 +1,11 @@
+{
+  "scripts": {
+    "build": "node scripts/generate-config.js",
+    "build:dev": "node scripts/generate-config.js --env=dev",
+    "build:prod": "node scripts/generate-config.js --env=prod"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "moment-timezone": "^0.6.0"
+  }
+}

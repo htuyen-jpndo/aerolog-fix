@@ -1,0 +1,12 @@
+# Environment files (chứa API URL, secrets)
+.env
+.env.dev
+.env.prod
+.env.local
+.env.*.local
+# Generated config - dùng cho EC2, không cần cho Vercel
+config.js
+node_modules/
+.next/
+dist/
+build/

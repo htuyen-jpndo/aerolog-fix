@@ -1,0 +1,2418 @@
+/* ============================================================
+   ADMIN PAGE STYLES
+============================================================ */
+
+/* User payment modal */
+.user-payment-modal .user-payment-box {
+  max-width: 720px;
+  width: 95%;
+  max-height: 90vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.user-payment-sub {
+  margin: 0 0 12px;
+  font-size: 0.9rem;
+  color: #64748b;
+}
+.user-payment-body {
+  overflow: auto;
+  max-height: 42vh;
+  margin-bottom: 16px;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 12px;
+  background: #f8fafc;
+  font-size: 0.88rem;
+}
+.user-payment-loading {
+  text-align: center;
+  color: #64748b;
+  margin: 0;
+}
+.user-payment-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.user-payment-table th,
+.user-payment-table td {
+  border: 1px solid #e2e8f0;
+  padding: 8px 10px;
+  text-align: left;
+  vertical-align: top;
+  word-break: break-word;
+}
+.user-payment-table th {
+  background: #f1f5f9;
+  white-space: nowrap;
+}
+.user-payment-json {
+  margin: 0;
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-size: 0.8rem;
+}
+.user-payment-edit {
+  border-top: 1px solid #e2e8f0;
+  padding-top: 14px;
+}
+.user-payment-edit-title {
+  margin: 0 0 8px;
+  font-size: 0.95rem;
+  color: #0f172a;
+}
+.user-payment-hint {
+  margin: 0 0 10px;
+  font-size: 0.78rem;
+  color: #94a3b8;
+}
+.user-payment-form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px 14px;
+}
+.user-payment-form-grid label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.82rem;
+  color: #475569;
+}
+.user-payment-form-grid label span:first-child {
+  font-weight: 600;
+}
+.user-payment-form-grid select,
+.user-payment-form-grid textarea {
+  padding: 8px 10px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  font-size: 0.88rem;
+}
+.user-payment-full {
+  grid-column: 1 / -1;
+}
+.user-payment-actions {
+  margin-top: 12px;
+}
+.user-payment-modal .btn-primary {
+  background: #2563eb;
+  color: #fff;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+}
+.user-payment-modal .btn-primary:hover {
+  background: #1d4ed8;
+}
+
+/* Auto create user modal */
+.auto-create-user-modal .auto-create-user-box {
+  max-width: 760px;
+  width: min(92vw, 760px);
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.auto-create-user-content {
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  background: linear-gradient(180deg, #f8fbff 0%, #ffffff 62%);
+  padding: 14px;
+}
+
+.auto-create-user-note {
+  margin: 0 0 12px;
+  font-size: 12px;
+  color: #64748b;
+  line-height: 1.55;
+}
+
+.auto-create-user-section-title {
+  margin: 0 0 10px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: #1e3a8a;
+  text-transform: uppercase;
+}
+
+.auto-create-user-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 14px;
+  margin-bottom: 14px;
+}
+
+.auto-create-user-grid:last-child {
+  margin-bottom: 0;
+}
+
+.auto-create-user-grid label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.auto-create-user-full {
+  grid-column: 1 / -1;
+}
+
+.auto-create-user-grid label span:first-child {
+  font-size: 12px;
+  color: #334155;
+  font-weight: 600;
+}
+
+.auto-create-user-grid input,
+.auto-create-user-grid select {
+  width: 100%;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  padding: 10px 11px;
+  font-size: 14px;
+  background: #ffffff;
+  color: #0f172a;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.auto-create-user-grid input:focus,
+.auto-create-user-grid select:focus {
+  outline: none;
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.12);
+}
+
+.auto-create-user-inline {
+  display: flex;
+  gap: 8px;
+  align-items: stretch;
+}
+
+.auto-create-user-inline input {
+  flex: 1;
+  min-width: 0;
+}
+
+.auto-create-user-inline .btn,
+.auto-create-user-inline-btn {
+  flex-shrink: 0;
+  white-space: nowrap;
+  min-width: 86px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.auto-create-user-actions {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid #e2e8f0;
+}
+
+.auto-create-user-actions .btn-cancel,
+.auto-create-user-actions .btn-primary {
+  min-width: 132px;
+  font-weight: 700;
+  border-radius: 10px;
+  min-height: 42px;
+  padding: 10px 18px;
+  border: 1px solid transparent;
+  transition: all 0.18s ease;
+}
+
+.auto-create-user-actions .btn-cancel {
+  background: #f8fafc;
+  border-color: #cbd5e1;
+  color: #0f172a;
+}
+
+.auto-create-user-actions .btn-cancel:hover {
+  background: #f1f5f9;
+  border-color: #94a3b8;
+}
+
+.auto-create-user-actions .btn-primary {
+  background: linear-gradient(180deg, #4f96ea 0%, #3f86e4 100%);
+  border-color: #3b78cb;
+  color: #ffffff;
+}
+
+.auto-create-user-actions .btn-primary:hover {
+  background: linear-gradient(180deg, #3f86e4 0%, #2f74cf 100%);
+  border-color: #2d65b3;
+}
+
+.auto-create-user-actions .btn-cancel:focus-visible,
+.auto-create-user-actions .btn-primary:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+}
+
+@media (max-width: 740px) {
+  .auto-create-user-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .auto-create-user-full {
+    grid-column: auto;
+  }
+
+  .auto-create-user-inline {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+.user-payment-col {
+  vertical-align: middle;
+  max-width: 220px;
+}
+.user-payment-plan-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+  line-height: 1.35;
+}
+.user-payment-plan-text {
+  font-size: 0.88rem;
+  color: #0f172a;
+  word-break: break-word;
+}
+.user-payment-none {
+  font-size: 0.88rem;
+  color: #94a3b8;
+}
+.user-payment-plan-loading {
+  font-size: 0.85rem;
+  color: #64748b;
+}
+.payments-tab-lead {
+  margin: 0 0 14px;
+  font-size: 0.9rem;
+  color: #64748b;
+}
+.admin-table--payments-detail .user-payment-plan-cell {
+  max-width: 240px;
+  word-break: break-word;
+}
+
+/* 契約コード (cod) */
+.admin-table--payments-detail th:nth-child(4),
+.admin-table--payments-detail td:nth-child(4),
+.admin-table--payments-detail .payments-order-cod-cell {
+  width: 9%;
+  min-width: 6.5rem;
+  word-break: break-all;
+  font-size: 0.82rem;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 登録プラン — 少し広げる */
+.admin-table--payments-detail th:nth-child(5),
+.admin-table--payments-detail td:nth-child(5) {
+  width: 14%;
+  min-width: 11.5rem;
+}
+
+/* 自動更新 — 少し狭める */
+.admin-table--payments-detail th:nth-child(9),
+.admin-table--payments-detail td:nth-child(9) {
+  width: 8%;
+  min-width: 5.25rem;
+  white-space: nowrap;
+}
+
+.payments-row-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  justify-content: flex-start;
+}
+.payments-row-actions .btn-sm {
+  white-space: nowrap;
+}
+.payments-row--editing {
+  background: #f0f9ff;
+}
+.pay-row-edit-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 0.78rem;
+  color: #475569;
+}
+.pay-row-edit-grid label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-weight: 600;
+}
+.pay-row-select {
+  max-width: 100%;
+  padding: 6px 8px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  font-size: 0.85rem;
+}
+.user-payment-link {
+  color: #0ea5e9;
+  font-weight: 600;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.user-payment-link:hover {
+  color: #0284c7;
+}
+
+/* Tabs */
+.admin-tabs {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 24px;
+  border-bottom: 2px solid #e0e0e0;
+  padding-bottom: 12px;
+}
+
+.tab-btn {
+  padding: 12px 24px;
+  border: none;
+  background: transparent;
+  color: #666;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  border-radius: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.2s ease;
+  text-decoration: none;
+  box-sizing: border-box;
+}
+
+a.tab-btn:visited {
+  color: #666;
+}
+
+a.tab-btn.active:visited {
+  color: #fff;
+}
+
+.tab-btn:hover {
+  background: #f5f5f5;
+  color: #333;
+}
+
+.tab-btn.active {
+  background: #3f86e4;
+  color: #fff;
+  font-weight: 600;
+}
+
+.tab-content {
+  display: none;
+}
+
+.tab-content.active {
+  display: block;
+}
+
+/* Sub-tabs for user data */
+.sub-tab-content {
+  display: none;
+}
+
+.sub-tab-content.active {
+  display: block;
+}
+
+/* Card Header */
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.card-header h3 {
+  font-size: 20px;
+  font-weight: 600;
+  color: #2a2a2a;
+  margin: 0;
+}
+
+.card-actions {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.card-actions-buttons {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-shrink: 0;
+  flex-wrap: wrap;
+}
+
+.search-input {
+  padding: 8px 12px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-size: 14px;
+  min-width: 200px;
+}
+
+.date-input {
+  padding: 8px 12px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+.select-input {
+  padding: 8px 12px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-size: 14px;
+  background: white;
+  cursor: pointer;
+}
+
+.card-actions--payments {
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 10px;
+  --payments-action-control-h: 34px;
+}
+
+.card-actions--payments .card-actions-buttons {
+  flex-shrink: 0;
+}
+
+.admin-table--payments-detail tbody tr.payments-row--new-contract,
+.admin-table--payments-detail tbody tr.payments-row--just-created {
+  box-shadow: inset 3px 0 0 0 #0d9488;
+  background: linear-gradient(90deg, rgba(13, 148, 136, 0.06) 0%, #f0fdfa 12%, #f0f9ff 100%);
+  position: relative;
+  z-index: 3;
+}
+
+.admin-table--payments-detail tbody tr.payments-row--new-contract td,
+.admin-table--payments-detail tbody tr.payments-row--editing td {
+  overflow: visible;
+  vertical-align: top;
+}
+
+.admin-table--payments-detail tbody tr.payments-row--new-contract td:first-child {
+  font-weight: 600;
+}
+
+.admin-table--payments-detail th:nth-child(2),
+.admin-table--payments-detail td:nth-child(2) {
+  min-width: 11rem;
+}
+
+.admin-table--payments-detail .payments-new-contract-name-cell {
+  vertical-align: top;
+  min-width: 11rem;
+}
+
+.admin-table--payments-detail .payments-new-contract-id-cell {
+  vertical-align: top;
+  white-space: nowrap;
+  font-size: 0.82rem;
+}
+
+.admin-table--payments-detail .payments-new-contract-id-preview {
+  word-break: break-all;
+  white-space: normal;
+}
+
+.admin-table--payments-detail .payments-new-contract-user-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #475569;
+}
+
+.admin-table--payments-detail .payments-new-contract-user-label-text {
+  display: block;
+}
+
+.admin-table--payments-detail .pay-new-contract-user-select {
+  min-width: 10rem;
+  max-width: 100%;
+  width: 100%;
+  font-weight: 400;
+  position: relative;
+  z-index: 4;
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+#paymentsTab .table-container:has(tr.payments-row--new-contract) {
+  overflow-y: visible;
+}
+
+.admin-table--payments-detail .payments-new-contract-preview {
+  display: inline-block;
+  word-break: break-all;
+}
+
+.payments-new-contract-badge {
+  display: inline-block;
+  margin-right: 6px;
+  padding: 2px 8px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: #fff;
+  background: #0d9488;
+  border-radius: 4px;
+  vertical-align: middle;
+}
+
+.payments-contract-history-badge,
+.payments-contract-latest-badge {
+  display: inline-block;
+  margin-right: 6px;
+  padding: 2px 7px;
+  font-size: 10px;
+  font-weight: 700;
+  border-radius: 4px;
+  vertical-align: middle;
+}
+
+.payments-contract-latest-badge {
+  color: #0f766e;
+  background: #ccfbf1;
+}
+
+.payments-contract-history-badge {
+  color: #64748b;
+  background: #f1f5f9;
+}
+
+.admin-table--payments-detail tbody tr.payments-row--contract-history {
+  background: #fafafa;
+}
+
+.admin-table--payments-detail tbody tr.payments-row--contract-history td {
+  color: #64748b;
+}
+
+.payments-method-filter-field {
+  position: relative;
+  display: block;
+  width: auto;
+  min-width: 6.5rem;
+  max-width: 8.25rem;
+  flex-shrink: 0;
+  margin: 0;
+  gap: 0;
+}
+
+#paymentsTab #paymentsMethodFilter,
+#paymentsMethodFilter.payments-method-filter-native {
+  display: none;
+}
+
+.payments-method-filter-field .payments-method-filter-select {
+  width: 100%;
+}
+
+/* Override selectBox.css — same box model as .card-actions .btn (no border; inset ring) */
+.card-actions--payments .card-actions-buttons .btn {
+  box-sizing: border-box;
+  height: var(--payments-action-control-h);
+  min-height: var(--payments-action-control-h);
+  max-height: var(--payments-action-control-h);
+  padding: 0 16px;
+  line-height: 1;
+}
+
+.card-actions--payments .payments-method-filter-field .custom-select.payments-method-filter-select .selected {
+  box-sizing: border-box;
+  height: var(--payments-action-control-h);
+  min-height: var(--payments-action-control-h);
+  max-height: var(--payments-action-control-h);
+  padding: 0 28px 0 12px;
+  background: #fff;
+  border: none;
+  border-radius: 6px;
+  box-shadow: inset 0 0 0 1px #ddd;
+  font-size: 14px;
+  font-weight: 500;
+  color: #333;
+  line-height: 1;
+}
+
+.card-actions--payments .payments-method-filter-field .custom-select.payments-method-filter-select .selected:hover {
+  box-shadow: inset 0 0 0 1px #bbb;
+}
+
+.card-actions--payments .payments-method-filter-field.open .custom-select.payments-method-filter-select .selected {
+  box-shadow: inset 0 0 0 1px #3f86e4, 0 0 0 2px rgba(63, 134, 228, 0.15);
+}
+
+.card-actions--payments .payments-method-filter-field .custom-select.payments-method-filter-select .selected::after {
+  right: 10px;
+  width: 7px;
+  height: 7px;
+}
+
+.payments-method-filter-field .dropdown {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  min-width: 9.5rem;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+  background: #fff;
+  overflow: hidden;
+  max-height: 240px;
+  z-index: 120;
+}
+
+.payments-method-filter-field .option {
+  padding: 8px 12px;
+  font-size: 14px;
+  color: #333;
+}
+
+.payments-method-filter-field .option:hover {
+  background: #f1f5ff;
+}
+
+.payments-method-filter-field .option.is-selected {
+  background: #2f6fd1;
+  color: #fff;
+}
+
+.payments-method-filter-field .option.is-selected .option-text {
+  color: inherit;
+}
+
+/* Table - cho phép cuộn ngang xem toàn bộ cột */
+.table-container {
+  overflow-x: auto;
+  overflow-y: visible;
+  border-radius: 8px;
+  border: 1px solid #e0e0e0;
+  -webkit-overflow-scrolling: touch;
+}
+.table-container::-webkit-scrollbar {
+  height: 8px;
+}
+.table-container::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 4px;
+}
+.table-container::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 4px;
+}
+.table-container::-webkit-scrollbar-thumb:hover {
+  background: #a8a8a8;
+}
+
+.admin-table {
+  width: 100%;
+  min-width: 1200px; /* Cuộn ngang khi màn hình nhỏ */
+  border-collapse: collapse;
+  background: white;
+  table-layout: fixed;
+}
+#maintenanceTab .admin-table {
+  min-width: 1400px; /* Bảng maintenance nhiều cột hơn */
+}
+#paymentCancellationsTab .admin-table {
+  min-width: 1100px;
+}
+#paymentCancellationsTab .admin-table th:nth-child(1),
+#paymentCancellationsTab .admin-table td:nth-child(1) {
+  display: table-cell;
+}
+.admin-table--payment-cancellations td:nth-child(5),
+.admin-table--payment-cancellations td:nth-child(6) {
+  white-space: nowrap;
+}
+.admin-table--payment-cancellations td:nth-child(1) {
+  white-space: normal;
+  word-break: break-word;
+  min-width: 160px;
+  vertical-align: top;
+}
+.admin-table--payment-cancellations td:nth-child(2) {
+  min-width: 220px;
+  white-space: normal;
+  word-break: break-word;
+}
+.admin-table--payment-cancellations td:nth-child(3) {
+  min-width: 170px;
+}
+
+.admin-table thead {
+  background: #f8f9fa;
+}
+
+.admin-table th {
+  padding: 14px 16px;
+  text-align: left;
+  font-weight: 600;
+  font-size: 14px;
+  color: #495057;
+  border-bottom: 2px solid #dee2e6;
+  white-space: nowrap;
+}
+
+.admin-table td {
+  padding: 12px 16px;
+  border-bottom: 1px solid #e9ecef;
+  font-size: 14px;
+  color: #495057;
+  overflow: hidden;
+  vertical-align: middle;
+}
+
+.admin-table tbody tr:hover {
+  background: #f8f9fa;
+}
+
+.admin-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* Desktop: điều chỉnh kích thước cột + cột 操作 sticky phải */
+@media (min-width: 1025px) {
+  #flightsTab .admin-table th.col-username,
+  #flightsTab .admin-table td:nth-child(2),
+  #maintenanceTab .admin-table th.col-username,
+  #maintenanceTab .admin-table td:nth-child(2) {
+    width: 120px;
+    min-width: 120px;
+    max-width: 120px;
+  }
+  #flightsTab .admin-table th:nth-child(3),
+  #flightsTab .admin-table td:nth-child(3) {
+    width: 155px;
+    min-width: 155px;
+  }
+  #maintenanceTab .admin-table th.col-engineer,
+  #maintenanceTab .admin-table td:nth-child(3) {
+    width: 160px;
+    min-width: 160px;
+  }
+  /* 場所 - flights: col 6, maintenance: col 6 */
+  #flightsTab .admin-table th.col-place,
+  #flightsTab .admin-table td:nth-child(6) {
+    min-width: 200px;
+    width: 200px;
+  }
+  #maintenanceTab .admin-table th.col-place,
+  #maintenanceTab .admin-table td:nth-child(6) {
+    min-width: 200px;
+    width: 200px;
+  }
+  /* Cột 操作 sticky bên phải - luôn hiển thị khi cuộn ngang */
+  #flightsTab .admin-table th:last-child,
+  #flightsTab .admin-table td:last-child {
+    position: sticky;
+    right: 0;
+    background: white;
+    z-index: 5;
+    box-shadow: -4px 0 8px rgba(0,0,0,0.06);
+  }
+  #flightsTab .admin-table thead th:last-child {
+    background: #f8f9fa;
+  }
+  #flightsTab .admin-table tbody tr:hover td:last-child {
+    background: #f8f9fa;
+  }
+  #flightsTab .admin-table tbody tr.row-editing td:last-child {
+    background: #f8f9fa !important;
+  }
+  #maintenanceTab .admin-table th:last-child,
+  #maintenanceTab .admin-table td:last-child {
+    position: sticky;
+    right: 0;
+    background: white;
+    z-index: 5;
+    box-shadow: -4px 0 8px rgba(0,0,0,0.06);
+  }
+  #maintenanceTab .admin-table thead th:last-child {
+    background: #f8f9fa;
+  }
+  #maintenanceTab .admin-table tbody tr:hover td:last-child {
+    background: #f8f9fa;
+  }
+  #maintenanceTab .admin-table tbody tr.row-editing td:last-child {
+    background: #f8f9fa !important;
+  }
+
+  /* Users tab: ưu tiên hiển thị đủ nội dung, cho phép cuộn ngang trên desktop nếu cần */
+  #usersTab .admin-table {
+    table-layout: auto;
+    width: 100%;
+    min-width: 1240px;
+  }
+  #usersTab .admin-table th:nth-child(2),
+  #usersTab .admin-table td:nth-child(2) {
+    width: 170px;
+    min-width: 170px;
+    max-width: 170px;
+    white-space: nowrap;
+  }
+  #usersTab .admin-table th:nth-child(3),
+  #usersTab .admin-table td:nth-child(3) {
+    width: 250px;
+    min-width: 250px;
+    max-width: none;
+    white-space: nowrap;
+  }
+  #usersTab .admin-table th:nth-child(4),
+  #usersTab .admin-table td:nth-child(4) {
+    width: 86px;
+    min-width: 86px;
+    max-width: 86px;
+    white-space: nowrap;
+  }
+  #usersTab .admin-table th:nth-child(5),
+  #usersTab .admin-table td:nth-child(5),
+  #usersTab .admin-table th:nth-child(6),
+  #usersTab .admin-table td:nth-child(6) {
+    width: 110px;
+    min-width: 110px;
+    max-width: 110px;
+    text-align: center;
+    white-space: nowrap;
+  }
+  #usersTab .admin-table th:nth-child(7),
+  #usersTab .admin-table td:nth-child(7) {
+    width: 118px;
+    min-width: 118px;
+    max-width: 118px;
+    white-space: nowrap;
+  }
+  #usersTab .admin-table th:nth-child(8),
+  #usersTab .admin-table td:nth-child(8) {
+    width: 190px;
+    min-width: 190px;
+    max-width: 190px;
+    white-space: nowrap;
+  }
+  #usersTab .admin-table th:nth-child(9),
+  #usersTab .admin-table td:nth-child(9) {
+    width: 196px;
+    min-width: 196px;
+    max-width: 196px;
+    white-space: nowrap;
+  }
+
+  #usersTab .user-payment-col {
+    overflow: visible;
+  }
+
+  #usersTab .user-payment-plan-wrap {
+    flex-wrap: nowrap;
+    white-space: nowrap;
+  }
+
+  #usersTab .user-payment-plan-text,
+  #usersTab .user-payment-none,
+  #usersTab .user-payment-plan-loading {
+    white-space: nowrap;
+  }
+
+  #usersTab .action-buttons .btn {
+    min-width: 78px;
+    padding: 6px 10px;
+  }
+}
+
+/* Ẩn cột ID */
+.admin-table th:nth-child(1),
+.admin-table td:nth-child(1) {
+  display: none;
+}
+
+/* Ô chỉ đọc - không cho phép chỉnh sửa khi bấm 編集 */
+.admin-table .cell-readonly {
+  background-color: #f8f9fa;
+  cursor: default;
+  user-select: none;
+}
+.admin-table tbody tr.row-editing .cell-readonly {
+  background-color: #f0f0f0 !important;
+}
+/* 操縦者・実施者列 - nền trùng các cột khác */
+#flightsTab .admin-table td.cell-readonly,
+#maintenanceTab .admin-table td.cell-readonly {
+  background-color: white;
+}
+#flightsTab .admin-table tbody tr:hover td.cell-readonly,
+#maintenanceTab .admin-table tbody tr:hover td.cell-readonly {
+  background-color: #f8f9fa;
+}
+#flightsTab .admin-table tbody tr.row-editing td.cell-readonly,
+#maintenanceTab .admin-table tbody tr.row-editing td.cell-readonly {
+  background-color: #f8f9fa !important;
+}
+
+/* Hiển thị tất cả cột, không ẩn */
+
+/* Editable cells - giữ nguyên kích thước khi bật edit */
+.admin-table .editable-cell {
+  display: block;
+  width: 100%;
+  min-height: 1.5em;
+  padding: 4px 8px;
+  border-radius: 4px;
+  box-sizing: border-box;
+  overflow: hidden;
+  word-break: break-word;
+}
+.admin-table .editable-cell[data-editing="true"] {
+  outline: 1px solid #3f86e4;
+  outline-offset: -1px;
+  background-color: #fff;
+}
+.admin-table .editable-input {
+  width: 100%;
+  min-width: 0;
+  padding: 4px 8px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-size: 14px;
+  box-sizing: border-box;
+  min-height: 32px;
+  height: 32px;
+}
+.admin-table .editable-input[data-editing="true"] {
+  border-color: #3f86e4;
+  background-color: #fff;
+}
+
+/* Clickable links in table cells */
+.admin-table td a {
+  color: var(--primary-color, #3f86e4);
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+
+.admin-table td a:hover {
+  color: var(--primary-hover, #2d6bc4);
+  text-decoration: underline;
+}
+
+/* Users tab: giữ "số + 詳細" cùng hàng, không đẩy lệch số */
+#usersTab .count-with-detail {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  white-space: nowrap;
+  min-width: 0;
+  width: 100%;
+}
+#usersTab .count-with-detail a {
+  position: static !important;
+  right: auto !important;
+  white-space: nowrap;
+}
+#usersTab .count-detail-placeholder {
+  visibility: hidden;
+  display: inline-block;
+  white-space: nowrap;
+}
+
+/* Row editing mode - giữ nguyên padding và kích thước */
+.admin-table tbody tr.row-editing {
+  background-color: #f8f9fa !important;
+}
+
+.admin-table tbody tr.row-editing td {
+  background-color: #f8f9fa !important;
+  padding: 12px 16px !important;
+}
+
+.admin-table tbody tr.row-editing .editable-cell,
+.admin-table tbody tr.row-editing .editable-cell[data-editing="true"] {
+  padding: 4px 8px !important;
+  min-height: 1.5em;
+  display: block !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+.admin-table tbody tr.row-editing .editable-input {
+  padding: 4px 8px !important;
+  font-size: 14px !important;
+  height: 32px !important;
+  min-height: 32px !important;
+  border-radius: 4px !important;
+  background: white !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+/* Action Buttons */
+.action-buttons {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+/* Users tab 操作: 2 columns × 2 rows (all viewports) */
+#usersTab .action-buttons {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  justify-content: start;
+  align-items: stretch;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+
+#usersTab .action-buttons .btn {
+  justify-content: center;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 6px 8px;
+  font-size: 12px;
+  white-space: nowrap;
+  box-sizing: border-box;
+}
+
+#usersTab .admin-table th:last-child,
+#usersTab .admin-table td:last-child {
+  overflow: visible;
+  vertical-align: top;
+}
+
+.btn {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.btn-primary {
+  background: #3f86e4;
+  color: white;
+}
+
+.btn-primary:hover {
+  background: #2d6bc7;
+}
+
+.btn-secondary {
+  background: #6c757d;
+  color: white;
+}
+
+.btn-secondary:hover {
+  background: #5a6268;
+}
+
+.btn-danger {
+  background: #dc3545;
+  color: white;
+}
+
+.btn-danger:hover {
+  background: #c82333;
+}
+
+/* Modal buttons: .btn.danger and .btn.secondary (class with space) */
+.btn.danger {
+  background: #dc3545;
+  color: white;
+  border: none;
+}
+
+.btn.danger:hover {
+  background: #c82333;
+  color: white;
+}
+
+.btn.secondary {
+  background: #6c757d;
+  color: white;
+  border: none;
+}
+
+.btn.secondary:hover {
+  background: #5a6268;
+  color: white;
+}
+
+.btn-success {
+  background: #28a745;
+  color: white;
+}
+
+.btn-success:hover {
+  background: #218838;
+}
+
+.btn-warning {
+  background: #ffc107;
+  color: #212529;
+}
+
+.btn-warning:hover {
+  background: #e0a800;
+  color: #212529;
+}
+
+.btn-edit-user {
+  background: #6b7280;
+  color: white;
+}
+
+.btn-edit-user:hover {
+  background: #4b5563;
+}
+
+.btn-stop-user {
+  background: #f97316;
+  color: white;
+}
+
+.btn-stop-user:hover {
+  background: #ea580c;
+}
+
+.btn-republish-user {
+  background: #22c55e;
+  color: white;
+}
+
+.btn-republish-user:hover {
+  background: #16a34a;
+}
+
+.btn-delete-user {
+  background: #dc2626;
+  color: white;
+}
+
+.btn-delete-user:hover {
+  background: #b91c1c;
+}
+
+.user-name-with-status {
+  position: relative;
+  display: block;
+  width: 100%;
+}
+
+.user-stopped-badge {
+  position: absolute;
+  top: -4px;
+  right: 0;
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 6px;
+  border-radius: 999px;
+  border: 1px solid #f59e0b;
+  background: #fff7d6;
+  color: #b45309;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.user-name-with-status.is-stopped .editable-cell[data-field="name"] {
+  display: inline-block;
+  padding-right: 56px;
+}
+
+.btn-sm {
+  padding: 6px 12px;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.btn-login-as {
+  background: #2563eb;
+  color: white;
+  border: none;
+  padding-inline: 9px;
+}
+
+.btn-login-as:hover {
+  background: #1d4ed8;
+}
+
+.btn-ghost {
+  background: transparent;
+  border: 1px solid #ddd;
+  color: #666;
+}
+
+.btn-ghost:hover {
+  background: #f5f5f5;
+}
+
+/* Pagination */
+.pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  margin-top: 20px;
+  padding: 16px;
+}
+
+.pagination button {
+  padding: 8px 12px;
+  border: 1px solid #ddd;
+  background: white;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: all 0.2s ease;
+}
+
+.pagination button:hover:not(:disabled) {
+  background: #f5f5f5;
+}
+
+.pagination button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.pagination button.active {
+  background: #3f86e4;
+  color: white;
+  border-color: #3f86e4;
+}
+
+/* Modal */
+.modal-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.modern-modal {
+  background: white;
+  border-radius: 12px;
+  padding: 24px;
+  max-width: 600px;
+  width: 90%;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+}
+
+.modal-title {
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 16px;
+  color: #2a2a2a;
+}
+
+.modal-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form-field label {
+  font-size: 14px;
+  font-weight: 500;
+  color: #495057;
+}
+
+.input-wrap {
+  display: flex;
+  align-items: center;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  padding: 8px 12px;
+  background: white;
+}
+
+.input-wrap .icon {
+  margin-right: 8px;
+  font-size: 16px;
+}
+
+.input-wrap input,
+.input-wrap textarea {
+  flex: 1;
+  border: none;
+  outline: none;
+  font-size: 14px;
+  background: transparent;
+}
+
+.modal-buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+/* Loading Spinner */
+.spin {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Empty State */
+.empty-state {
+  text-align: center;
+  padding: 40px 20px;
+  color: #999;
+}
+
+.empty-state i {
+  font-size: 48px;
+  margin-bottom: 12px;
+  opacity: 0.5;
+}
+
+/* Toast Styles */
+.toast {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  padding: 12px 24px;
+  border-radius: 8px;
+  color: white;
+  font-size: 14px;
+  font-weight: 500;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  z-index: 10000;
+  animation: slideIn 0.3s ease;
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+.toast-success {
+  background: #28a745;
+}
+
+.toast-error {
+  background: #dc3545;
+}
+
+/* Responsive - Tablet/iPad (768px - 1024px) */
+@media (max-width: 1024px) and (min-width: 769px) {
+  .admin-tabs {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    gap: 8px;
+    justify-content: flex-start;
+  }
+
+  .tab-btn {
+    flex: 0 0 auto;
+    white-space: nowrap;
+    padding: 10px 16px;
+    font-size: 14px;
+  }
+
+  .card-header h3 {
+    font-size: 18px;
+  }
+
+  .admin-table th,
+  .admin-table td {
+    padding: 10px 12px;
+    font-size: 13px;
+  }
+
+  .admin-table th {
+    font-size: 13px;
+  }
+
+  .admin-table tbody tr.row-editing .editable-cell {
+    padding: 4px 8px !important;
+    min-height: 1.5em;
+    width: 100% !important;
+    font-size: 13px;
+  }
+
+  .admin-table tbody tr.row-editing .editable-input {
+    padding: 4px 8px !important;
+    font-size: 13px !important;
+    min-height: 32px !important;
+  }
+
+  .action-buttons {
+    gap: 6px;
+  }
+
+  #usersTab .admin-table th:last-child,
+  #usersTab .admin-table td:last-child {
+    min-width: 10.5rem;
+    width: 10.5rem;
+    max-width: 10.5rem;
+  }
+
+  .btn-sm {
+    padding: 6px 10px;
+    font-size: 12px;
+  }
+
+  .pagination {
+    padding: 12px;
+    gap: 6px;
+  }
+
+  .pagination button {
+    padding: 6px 10px;
+    font-size: 13px;
+  }
+
+  /* Keep action buttons together on iPad - prevent リセット from wrapping alone */
+  .card-actions-buttons {
+    flex-wrap: nowrap;
+    white-space: nowrap;
+    width: 100%;
+  }
+
+  /* Reduce search width on tablet to fit buttons on one line */
+  .card-actions .search-input {
+    min-width: 140px;
+  }
+
+  .card-actions--payments .payments-method-filter-field {
+    width: auto;
+    min-width: 6.5rem;
+    max-width: 8.25rem;
+  }
+
+  /* Ensure date inputs match button width on iPad */
+  .card-actions input[type="date"],
+  .card-actions input[type="date"].date-input,
+  #flightStartDate,
+  #flightEndDate,
+  #maintenanceStartDate,
+  #maintenanceEndDate {
+    width: auto;
+    min-width: 0;
+    box-sizing: border-box;
+  }
+
+  /* Fixed position for 詳細 link on iPad */
+  .count-with-detail {
+    position: relative;
+  }
+  
+  .count-with-detail a {
+    position: absolute;
+    right: 30px;
+  }
+
+  /* 場所 column - increase width for iPad */
+  #maintenanceTableBody td:nth-child(6),
+  #maintenanceTab .admin-table th:nth-child(6) {
+    max-width: calc(150px + 8px);
+    min-width: calc(80px + 8px);
+  }
+}
+
+/* Desktop - Fixed position for 詳細 link */
+@media (min-width: 1025px) {
+  .count-with-detail {
+    position: relative;
+  }
+  
+  .count-with-detail a {
+    position: absolute;
+    right: 30px;
+  }
+}
+
+/* Responsive - Mobile & Small Tablet (max-width: 768px) */
+@media (max-width: 768px) {
+  /* Prevent horizontal overflow */
+  html, body {
+    overflow-x: hidden;
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .main {
+    overflow-x: hidden;
+    width: 100%;
+  }
+
+  /* Container adjustments */
+  .main .container-main {
+    padding: 12px 16px !important;
+    max-width: 100% !important;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .card {
+    padding: 16px;
+    border-radius: 8px;
+  }
+
+  .admin-tabs {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 4px;
+    margin-bottom: 16px;
+    padding-bottom: 8px;
+    border-bottom-width: 1px;
+    overflow: hidden;
+  }
+
+  .tab-btn {
+    width: 100%;
+    min-width: 0;
+    justify-content: center;
+    text-align: center;
+    font-size: 10px;
+    line-height: 1.15;
+    padding: 8px 2px;
+    gap: 0;
+    border-radius: 0;
+    white-space: normal;
+  }
+
+  .tab-btn i {
+    display: none;
+  }
+
+  .tab-btn span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .card-header {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+
+  .card-header h3 {
+    font-size: 18px;
+    width: 100%;
+    margin: 0;
+  }
+
+  .card-actions {
+    width: 100%;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .card-actions-buttons {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .search-input,
+  .date-input,
+  .select-input {
+    width: 100% !important;
+    min-width: 0 !important;
+    font-size: 14px;
+    padding: 12px 16px;
+    box-sizing: border-box;
+    min-height: 44px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+  }
+
+  .card-actions--payments .payments-method-filter-field {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: none !important;
+  }
+
+  .card-actions--payments {
+    --payments-action-control-h: 44px;
+  }
+
+  .card-actions--payments .card-actions-buttons .btn {
+    height: var(--payments-action-control-h);
+    min-height: var(--payments-action-control-h);
+    max-height: var(--payments-action-control-h);
+    padding: 0 16px;
+  }
+
+  .card-actions--payments .payments-method-filter-field .custom-select.payments-method-filter-select .selected {
+    height: var(--payments-action-control-h);
+    min-height: var(--payments-action-control-h);
+    max-height: var(--payments-action-control-h);
+    padding: 0 28px 0 16px;
+  }
+  
+  /* Ensure date inputs have reduced width on mobile */
+  .card-actions input[type="date"],
+  .card-actions input[type="date"].date-input,
+  input[type="date"].date-input,
+  #flightStartDate,
+  #flightEndDate,
+  #maintenanceStartDate,
+  #maintenanceEndDate {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    height: auto !important;
+    min-height: 44px !important;
+    padding: 12px 16px !important;
+    margin: 0 !important;
+    border: 1px solid #ddd !important;
+  }
+
+  .card-actions .btn {
+    width: 100%;
+    max-width: 100%;
+    justify-content: center;
+    padding: 12px 16px;
+    font-size: 14px;
+    min-height: 44px;
+    box-sizing: border-box;
+  }
+
+  .table-container {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    border-radius: 6px;
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    position: relative;
+  }
+
+  /* Table container should not exceed 100% width */
+  #maintenanceTab .table-container {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .table-container::-webkit-scrollbar {
+    height: 6px;
+  }
+
+  .table-container::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 3px;
+  }
+
+  .table-container::-webkit-scrollbar-thumb {
+    background: #888;
+    border-radius: 3px;
+  }
+
+  .table-container::-webkit-scrollbar-thumb:hover {
+    background: #555;
+  }
+
+  .admin-table {
+    min-width: 1200px;
+    font-size: 13px;
+    width: 100%;
+  }
+
+  .admin-table th {
+    padding: 8px 6px;
+    font-size: 11px;
+    white-space: nowrap;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
+
+  .admin-table td {
+    padding: 8px 6px;
+    font-size: 12px;
+    word-break: break-word;
+    white-space: normal;
+    line-height: 1.4;
+    vertical-align: top;
+  }
+
+  /* User name column - keep on one line */
+  .admin-table td:nth-child(2),
+  .admin-table th:nth-child(2),
+  #flightsTableBody td:nth-child(2),
+  #flightsTab .admin-table th:nth-child(2),
+  #maintenanceTableBody td:nth-child(2),
+  #maintenanceTab .admin-table th:nth-child(2) {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100px !important;
+    min-width: 70px !important;
+    width: 100px !important;
+  }
+
+  /* 実施者 column - increase width by 5px (maintenance only) */
+  #maintenanceTableBody td:nth-child(3),
+  #maintenanceTab .admin-table th:nth-child(3) {
+    max-width: calc(150px + 5px) !important;
+    min-width: calc(80px + 5px) !important;
+  }
+
+  /* 機体 column - increase width by 2px */
+  #flightsTableBody td:nth-child(4),
+  #flightsTab .admin-table th:nth-child(4),
+  #maintenanceTableBody td:nth-child(4),
+  #maintenanceTab .admin-table th:nth-child(4) {
+    max-width: calc(150px + 4px) !important;
+    min-width: calc(80px + 4px) !important;
+  }
+
+  /* 実施日 column - increase width by 5px (maintenance only) */
+  #maintenanceTableBody td:nth-child(5),
+  #maintenanceTab .admin-table th:nth-child(5) {
+    max-width: calc(150px + 5px);
+    min-width: calc(80px + 5px);
+  }
+
+  /* 場所 column - increase width by 8px */
+  #flightsTableBody td:nth-child(6),
+  #flightsTab .admin-table th:nth-child(6),
+  #maintenanceTableBody td:nth-child(6),
+  #maintenanceTab .admin-table th:nth-child(6) {
+    max-width: 250px;
+    min-width: 120px;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+  }
+
+  /* Text columns that can wrap but not break words unnecessarily */
+  .admin-table td:nth-child(6),
+  .admin-table td:nth-child(7),
+  .admin-table td:nth-child(8),
+  .admin-table td:nth-child(9),
+  .admin-table td:nth-child(10),
+  .admin-table td:nth-child(11) {
+    word-wrap: break-word;
+    word-break: break-word;
+    white-space: normal;
+    max-width: 200px;
+    min-width: 80px;
+  }
+  
+  /* 備考 column (Notes) - allow more width for long text */
+  #maintenanceTableBody td:nth-child(9),
+  #maintenanceTab .admin-table th:nth-child(9) {
+    max-width: 200px;
+    min-width: 100px;
+  }
+
+  /* Fixed position for 詳細 link on mobile */
+  .count-with-detail {
+    position: relative;
+  }
+  
+  .count-with-detail a {
+    position: absolute;
+    right: 30px;
+  }
+
+  .admin-table tbody tr.row-editing td {
+    padding: 8px 6px !important;
+  }
+
+  .admin-table tbody tr.row-editing .editable-cell {
+    padding: 4px 6px !important;
+    min-height: 1.5em;
+    font-size: 12px;
+    width: 100% !important;
+  }
+
+  .admin-table tbody tr.row-editing .editable-input {
+    padding: 4px 6px !important;
+    font-size: 12px !important;
+    width: 100% !important;
+    min-height: 30px !important;
+  }
+
+  .action-buttons {
+    flex-direction: column;
+    gap: 6px;
+    width: 100%;
+    min-width: 120px;
+  }
+
+  #usersTab .action-buttons {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    flex-direction: unset;
+    width: 100%;
+    min-width: 0;
+  }
+
+  #usersTab .admin-table th:last-child,
+  #usersTab .admin-table td:last-child {
+    min-width: 9.75rem !important;
+    width: 9.75rem !important;
+    max-width: 9.75rem !important;
+    overflow: visible !important;
+  }
+
+  /* Users tab: tăng nhẹ 飛行記録/点検記録, giữ cột 操作 mặc định */
+  #usersTab .admin-table th:nth-child(2),
+  #usersTab .admin-table td:nth-child(2) {
+    max-width: 92px !important;
+    min-width: 92px !important;
+    width: 92px !important;
+    white-space: nowrap !important;
+  }
+  #usersTab .admin-table th:nth-child(3),
+  #usersTab .admin-table td:nth-child(3) {
+    max-width: 185px !important;
+    min-width: 185px !important;
+    width: 192px !important;
+    white-space: nowrap !important;
+  }
+  #usersTab .admin-table th:nth-child(4),
+  #usersTab .admin-table td:nth-child(4) {
+    max-width: 74px !important;
+    min-width: 74px !important;
+    width: 74px !important;
+    white-space: nowrap !important;
+  }
+  #usersTab .admin-table th:nth-child(5),
+  #usersTab .admin-table td:nth-child(5),
+  #usersTab .admin-table th:nth-child(6),
+  #usersTab .admin-table td:nth-child(6) {
+    max-width: 72px !important;
+    min-width: 72px !important;
+    width: 72px !important;
+    text-align: center;
+  }
+  #usersTab .admin-table th:nth-child(7),
+  #usersTab .admin-table td:nth-child(7),
+  #usersTab .admin-table th:nth-child(8),
+  #usersTab .admin-table td:nth-child(8) {
+    white-space: nowrap !important;
+  }
+
+  #usersTab .action-buttons .btn {
+    width: 100%;
+    margin: 0;
+    min-height: 32px;
+    padding: 6px 8px;
+    font-size: 11px;
+  }
+
+  .action-buttons .btn {
+    width: 100%;
+    margin: 0;
+    min-height: 36px;
+    padding: 8px 12px;
+    font-size: 12px;
+  }
+
+  .btn-sm {
+    width: 100%;
+    padding: 10px 12px;
+    font-size: 13px;
+    min-height: 40px;
+  }
+
+  #usersTab .btn-sm {
+    width: 100%;
+    min-height: 32px;
+    padding: 6px 8px;
+    font-size: 11px;
+  }
+
+  .pagination {
+    flex-wrap: wrap;
+    padding: 12px 0;
+    gap: 4px;
+    justify-content: center;
+  }
+
+  .pagination button {
+    padding: 8px 10px;
+    font-size: 12px;
+    min-width: 40px;
+    min-height: 40px;
+  }
+
+  .pagination span {
+    width: 100%;
+    text-align: center;
+    margin-bottom: 8px;
+    font-size: 13px;
+    order: -1;
+  }
+
+  .modal-backdrop {
+    padding: 0;
+    align-items: flex-end;
+  }
+
+  .modern-modal {
+    width: 100%;
+    max-width: 100%;
+    max-height: 85vh;
+    border-radius: 16px 16px 0 0;
+    padding: 20px 16px;
+    margin: 0;
+  }
+
+  .modal-title {
+    font-size: 18px;
+    margin-bottom: 16px;
+  }
+
+  .modal-buttons {
+    flex-direction: column-reverse;
+    gap: 10px;
+    margin-top: 20px;
+  }
+
+  .modal-buttons .btn {
+    width: 100%;
+    margin: 0;
+    min-height: 48px;
+    font-size: 15px;
+  }
+
+  .toast {
+    bottom: 16px;
+    right: 16px;
+    left: 16px;
+    padding: 14px 16px;
+    font-size: 14px;
+    max-width: none;
+    border-radius: 8px;
+  }
+
+  /* Badge adjustments */
+  .badge-soft {
+    font-size: 11px;
+    padding: 4px 8px;
+    white-space: nowrap;
+  }
+
+  /* Empty state */
+  .empty-state {
+    padding: 30px 16px;
+  }
+
+  .empty-state i {
+    font-size: 36px;
+  }
+
+  .empty-state p {
+    font-size: 14px;
+  }
+}
+
+/* Responsive - Small Mobile (max-width: 480px) */
+@media (max-width: 480px) {
+  /* Container adjustments */
+  .main .container-main {
+    padding: 8px 12px !important;
+  }
+
+  .table-container {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+  }
+
+  .card {
+    padding: 12px;
+  }
+
+  .admin-tabs {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 3px;
+    margin-bottom: 12px;
+    padding-bottom: 6px;
+    overflow: hidden;
+  }
+
+  .tab-btn {
+    width: 100%;
+    min-width: 0;
+    justify-content: center;
+    text-align: center;
+    padding: 7px 1px;
+    font-size: 9px;
+    line-height: 1.1;
+    white-space: normal;
+    gap: 0;
+  }
+
+  .tab-btn i {
+    display: none;
+  }
+
+  .card-header {
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  .card-header h3 {
+    font-size: 16px;
+  }
+
+  .card-actions {
+    gap: 8px;
+  }
+
+  .card-actions-buttons {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .search-input,
+  .date-input,
+  .select-input {
+    width: 100% !important;
+    min-width: 0 !important;
+    padding: 10px 14px;
+    font-size: 14px;
+    min-height: 44px;
+    box-sizing: border-box;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+  }
+
+  .card-actions--payments .payments-method-filter-field {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: none !important;
+  }
+
+  .card-actions--payments {
+    --payments-action-control-h: 44px;
+  }
+
+  .card-actions--payments .card-actions-buttons .btn {
+    height: var(--payments-action-control-h);
+    min-height: var(--payments-action-control-h);
+    max-height: var(--payments-action-control-h);
+    padding: 0 14px;
+  }
+
+  .card-actions--payments .payments-method-filter-field .custom-select.payments-method-filter-select .selected {
+    height: var(--payments-action-control-h);
+    min-height: var(--payments-action-control-h);
+    max-height: var(--payments-action-control-h);
+    padding: 0 28px 0 16px;
+  }
+  
+  /* Ensure date inputs have reduced width on small mobile */
+  .card-actions input[type="date"],
+  .card-actions input[type="date"].date-input,
+  input[type="date"].date-input,
+  #flightStartDate,
+  #flightEndDate,
+  #maintenanceStartDate,
+  #maintenanceEndDate {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    height: auto !important;
+    min-height: 44px !important;
+    padding: 10px 14px !important;
+    margin: 0 !important;
+    border: 1px solid #ddd !important;
+  }
+
+  .card-actions .btn {
+    width: 100%;
+    max-width: 100%;
+    padding: 10px 14px;
+    font-size: 13px;
+    min-height: 44px;
+    box-sizing: border-box;
+  }
+
+  .table-container {
+    margin: 0 -8px;
+    padding: 0 8px;
+    width: calc(100% + 16px);
+  }
+
+  /* Increase scroll width for maintenance tab */
+  #maintenanceTab .table-container {
+    width: calc(100% + 31px);
+  }
+
+  .admin-table {
+    min-width: 800px;
+  }
+
+  .admin-table th {
+    padding: 8px 4px;
+    font-size: 10px;
+    white-space: nowrap;
+  }
+
+  .admin-table td {
+    padding: 8px 4px;
+    font-size: 11px;
+    white-space: normal;
+    line-height: 1.5;
+    vertical-align: top;
+    word-break: break-word;
+  }
+
+  /* User name column - keep on one line */
+  .admin-table td:nth-child(2),
+  .admin-table th:nth-child(2),
+  #flightsTableBody td:nth-child(2),
+  #flightsTab .admin-table th:nth-child(2),
+  #maintenanceTableBody td:nth-child(2),
+  #maintenanceTab .admin-table th:nth-child(2) {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 75px !important;
+    min-width: 60px !important;
+    width: 75px !important;
+  }
+
+  /* 実施者 column - increase width by 5px (maintenance only) */
+  #maintenanceTableBody td:nth-child(3),
+  #maintenanceTab .admin-table th:nth-child(3) {
+    max-width: calc(120px + 5px) !important;
+    min-width: calc(60px + 5px) !important;
+  }
+
+  /* 機体 column - increase width by 2px */
+  #flightsTableBody td:nth-child(4),
+  #flightsTab .admin-table th:nth-child(4),
+  #maintenanceTableBody td:nth-child(4),
+  #maintenanceTab .admin-table th:nth-child(4) {
+    max-width: calc(120px + 4px) !important;
+    min-width: calc(60px + 4px) !important;
+  }
+
+  /* 実施日 column - increase width by 5px (maintenance only) */
+  #maintenanceTableBody td:nth-child(5),
+  #maintenanceTab .admin-table th:nth-child(5) {
+    max-width: calc(120px + 5px);
+    min-width: calc(60px + 5px);
+  }
+
+  /* 場所 column - increase width by 8px */
+  #flightsTableBody td:nth-child(6),
+  #flightsTab .admin-table th:nth-child(6),
+  #maintenanceTableBody td:nth-child(6),
+  #maintenanceTab .admin-table th:nth-child(6) {
+    max-width: calc(120px + 8px);
+    min-width: calc(60px + 8px);
+  }
+
+  /* Text columns that can wrap properly */
+  .admin-table td:nth-child(6),
+  .admin-table td:nth-child(7),
+  .admin-table td:nth-child(8),
+  .admin-table td:nth-child(9),
+  .admin-table td:nth-child(10),
+  .admin-table td:nth-child(11) {
+    word-wrap: break-word;
+    word-break: break-word;
+    white-space: normal;
+    max-width: 120px;
+    min-width: 60px;
+  }
+
+  .admin-table tbody tr.row-editing td {
+    padding: 8px 4px !important;
+  }
+
+  .admin-table tbody tr.row-editing .editable-cell {
+    padding: 3px 4px !important;
+    min-height: 1.5em;
+    font-size: 11px;
+    width: 100% !important;
+  }
+
+  .admin-table tbody tr.row-editing .editable-input {
+    padding: 3px 4px !important;
+    font-size: 11px !important;
+    min-height: 28px !important;
+  }
+
+  #usersTab .admin-table th:last-child,
+  #usersTab .admin-table td:last-child {
+    min-width: 9.25rem !important;
+    width: 9.25rem !important;
+    max-width: 9.25rem !important;
+  }
+
+  #usersTab .action-buttons {
+    gap: 4px;
+  }
+
+  #usersTab .action-buttons .btn,
+  #usersTab .btn-sm {
+    padding: 5px 6px;
+    font-size: 10px;
+    min-height: 30px;
+  }
+
+  .action-buttons {
+    gap: 4px;
+  }
+
+  .action-buttons .btn {
+    padding: 8px 10px;
+    font-size: 11px;
+    min-height: 36px;
+  }
+
+  .btn-sm {
+    padding: 8px 10px;
+    font-size: 12px;
+    min-height: 38px;
+  }
+
+  .pagination {
+    padding: 10px 0;
+    gap: 3px;
+  }
+
+  .pagination button {
+    padding: 6px 8px;
+    font-size: 11px;
+    min-width: 36px;
+    min-height: 36px;
+  }
+
+  .pagination span {
+    font-size: 12px;
+    margin-bottom: 6px;
+  }
+
+  .modal-backdrop {
+    padding: 0;
+  }
+
+  .modern-modal {
+    border-radius: 12px 12px 0 0;
+    padding: 16px 12px;
+    max-height: 90vh;
+  }
+
+  .modal-title {
+    font-size: 16px;
+    margin-bottom: 12px;
+  }
+
+  .modal-buttons {
+    gap: 8px;
+    margin-top: 16px;
+  }
+
+  .modal-buttons .btn {
+    min-height: 44px;
+    font-size: 14px;
+  }
+
+  .toast {
+    bottom: 12px;
+    right: 12px;
+    left: 12px;
+    padding: 12px 14px;
+    font-size: 13px;
+  }
+
+  /* Badge adjustments */
+  .badge-soft {
+    font-size: 10px;
+    padding: 3px 6px;
+  }
+
+  /* Empty state */
+  .empty-state {
+    padding: 24px 12px;
+  }
+
+  .empty-state i {
+    font-size: 32px;
+  }
+
+  .empty-state p {
+    font-size: 13px;
+  }
+}

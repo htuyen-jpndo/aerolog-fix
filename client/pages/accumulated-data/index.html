@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>累計データ管理 | AEROLOG (エアログ)</title>
+  <link rel="icon" href="/assets/img/logo-icon.png" type="image/png">
+  <!-- CSS -->
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="stylesheet" href="/assets/css/profile/profile.css">
+  <link rel="stylesheet" href="/assets/css/admin/admin.css">
+  <link rel="stylesheet" href="/assets/css/data/data.css">
+  <link rel="stylesheet" href="/assets/css/accumulated-data/accumulated-data.css">
+  <link rel="stylesheet" href="/assets/css/shared/alertModal.css">
+  <link rel="stylesheet" href="/assets/css/shared/toast.css">
+  
+  <!-- Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.3.0/fonts/remixicon.css" rel="stylesheet" />
+</head>
+
+<body class="sidebar-collapsed pages-accumulated-data" data-page="accumulated-data">
+
+<div class="layout">
+  <!-- SIDEBAR - Loaded dynamically via sidebar.js -->
+
+  <main class="main">
+    <div class="container-main">
+
+      <!-- Page header -->
+      <div class="data-page-header">
+        <div class="data-page-title">
+          <i class="ri-bar-chart-line"></i>
+          累計データ管理
+          <span class="data-badge">Accumulated Data</span>
+        </div>
+        <div class="data-page-note">
+          飛行時間・点検整備などの累計データを管理できます
+        </div>
+      </div>
+
+      <!-- Content placeholder -->
+      <div class="card">
+        <div class="card-header">
+          <h3>累計データ</h3>
+        </div>
+        <div class="accumulated-data-content">
+          <p class="placeholder-text">
+            <i class="ri-bar-chart-line"></i>
+            累計データ管理機能は準備中です
+          </p>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- Load sidebar -->
+<script type="module">
+  import { loadSidebar } from "/features/shared/sidebar.js";
+  
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', async () => {
+      await loadSidebar("accumulated-data");
+    });
+  } else {
+    (async () => {
+      await loadSidebar("accumulated-data");
+    })();
+  }
+</script>
+
+<!-- Toast Container -->
+<div id="toast-container"></div>
+
+</body>
+</html>

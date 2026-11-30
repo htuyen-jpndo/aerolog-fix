@@ -1,0 +1,83 @@
+
+<!-- 帳票出力（様式1：飛行記録） -->
+<div class="report-box">
+  <h3 class="report-title">帳票出力（様式1：飛行記録）</h3>
+
+  <div class="report-grid-2">
+    <div class="form-field no-arrow report-pilot-field" id="reportPilot1Field">
+      <label>操縦者</label>
+      <input type="hidden" id="reportPilot1" value="">
+
+      <div class="custom-select">
+        <div class="selected" onclick="toggleDropdown(this)">選択してください</div>
+        <div class="dropdown"></div>
+      </div>
+    </div>
+    <div class="form-field no-arrow report-drone-field" id="reportDrone1Field">
+      <label>機体</label>
+      <input type="hidden" id="reportDrone1" value="">
+
+      <div class="custom-select">
+        <div class="selected" onclick="toggleDropdown(this)">選択してください</div>
+        <div class="dropdown"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="report-row">
+    <label>期間指定</label>
+    <div class="date-range">
+      <input type="date" id="startDate1">
+      <span class="range-sep">〜</span>
+      <input type="date" id="endDate1">
+    </div>
+  </div>
+
+  <div class="report-actions">
+    <button type="button" id="exportForm1" class="secondary">
+      様式1を出力
+    </button>
+    <button type="button" id="exportForm1CSV" class="secondary">
+      CSVを出力
+    </button>
+  </div>
+</div>
+
+<!-- 帳票出力（様式2：点検記録） -->
+<div class="report-box">
+  <h3 class="report-title">帳票出力（様式2：点検記録）</h3>
+
+  <!-- <div class="report-row report-user-select-row" id="reportUser2Row" style="display: none;">
+    <label>ユーザー（管理者のみ）</label>
+    <select id="reportUser2" class="report-user-select">
+      <option value="">自分のデータ</option>
+    </select>
+  </div> -->
+
+  <div class="report-row">
+    <label>機体を選択</label>
+    <div class="form-field report-drone-field" id="reportDrone2Field">
+      <input type="hidden" id="reportDrone2" value="">
+
+      <div class="custom-select">
+        <div class="selected" onclick="toggleDropdown(this)">選択してください</div>
+        <div class="dropdown"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="report-row">
+    <label>期間指定</label>
+    <div class="date-range">
+      <input type="date" id="startDate2">
+      <span class="range-sep">〜</span>
+      <input type="date" id="endDate2">
+    </div>
+  </div>
+
+  <div class="report-actions">
+    <button type="button" id="exportForm2" class="secondary">
+      様式2を出力
+    </button>
+  </div>
+</div>

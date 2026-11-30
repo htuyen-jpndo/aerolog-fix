@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no, maximum-scale=1.0" />
+  <title>個人記録 | AEROLOG (エアログ)</title>
+  <link rel="icon" href="/assets/img/logo-icon.png" type="image/png">
+  <script src="/config.js"></script>
+  <!-- PDF libs -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf-autotable@3.8.2/dist/jspdf.plugin.autotable.min.js"></script>
+
+  <!-- Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.3.0/fonts/remixicon.css" rel="stylesheet" />
+
+  <!-- UI CSS -->
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="stylesheet" href="/assets/css/shared/alertModal.css">
+  <link rel="stylesheet" href="/assets/css/template/postLanding.css">
+  <link rel="stylesheet" href="/assets/css/template/selectBox.css">
+  <link rel="stylesheet" href="/assets/css/template/mobile.css">
+  <link rel="stylesheet" href="/assets/css/template/exportReport.css">
+</head>
+
+<body>
+
+  <div class="layout">
+    <!-- SIDEBAR - Loaded dynamically via sidebar.js -->
+    <div id="sidebar-container"></div>
+
+    <!-- MAIN -->
+    <main class="main">
+
+      <header class="header template1-header">
+        <h1>個人記録</h1>
+      </header>
+
+      <!-- FLIGHT INFO -->
+      <section class="glass-panel">
+        <h2 class="panel-title"><i class="ri-calendar-line"></i> 個人記録をPDF出力</h2>
+        
+        <div class="card">
+          <div class="row">
+            <div class="col-4">
+              <div class="form-field no-arrow">
+                <label>操縦者</label>
+                <input type="hidden" id="filterPilot" value="">
+
+                <div class="custom-select">
+                  <div class="selected" onclick="toggleDropdown(this)">
+                    選択してください
+                  </div>
+
+                  <div class="dropdown"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="report-row">
+            <label>期間指定</label>
+            <div class="date-range">
+              <input type="date" id="startDate1">
+              <span class="range-sep">〜</span>
+              <input type="date" id="endDate1">
+            </div>
+          </div>
+          
+          <div class="report-actions">
+            <button id="exportPDFRange" type="button" class="secondary">PDF出力</button>
+            <button id="exportCSVRange" type="button" class="secondary">CSV出力</button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <div id="toast-container"></div>
+
+  <!-- Main JS -->
+  <script type="module" src="/main.js"></script>
+
+  <!-- NEW SIDEBAR - Load dynamically (after main.js to avoid conflicts) -->
+  <script type="module">
+    import { loadSidebar } from "/features/shared/sidebar.js";
+    
+    // Load sidebar after a short delay to ensure main.js has run
+    // This prevents conflicts with main.js sidebar code
+    setTimeout(async () => {
+      // Load sidebar with active item "template4" (個人記録)
+      await loadSidebar("template4");
+    }, 100);
+  </script>
+
+</body>
+
+</html>

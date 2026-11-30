@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>特定商取引法に基づく表記 | AEROLOG (エアログ)</title>
+    <link rel="icon" href="/assets/img/logo-icon.png" type="image/png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+    
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5JBQTJ9D"></script>
+    <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    </script>
+
+    <style>
+        /* === 基本変数設定（LP共通） === */
+        :root {
+            --primary-color: #003366;
+            --primary-light: #e6f0fa;
+            --accent-color: #f39c12;
+            --text-color: #333333;
+            --gray-bg: #f4f7f6;
+            --white: #ffffff;
+        }
+
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Noto Sans JP', sans-serif;
+            margin: 0;
+            padding: 0;
+            color: var(--text-color);
+            line-height: 1.8;
+            background-color: var(--gray-bg);
+        }
+
+        a { text-decoration: none; color: inherit; }
+        h1, h2, h3 { margin: 0; font-weight: 700; line-height: 1.4; }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* === ヘッダー（LP共通） === */
+        header {
+            background-color: var(--white);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            height: 70px;
+            display: flex;
+            align-items: center;
+        }
+        .header-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+        }
+        .logo {
+            display: block;
+            width: 225px;
+            max-width: 40vw;
+            height: auto;
+            object-fit: contain;
+        }
+        .logo::before {
+            content: none;
+        }
+        .back-link {
+            font-size: 0.95rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            transition: color 0.3s;
+        }
+        .back-link:hover { color: var(--accent-color); }
+
+        @media (max-width: 480px) {
+            .logo { width: 175px; }
+        }
+        @media (max-width: 360px) {
+            .logo { width: 150px; }
+        }
+
+        /* === 特商法コンテンツ === */
+        .law-section {
+            padding: 120px 0 80px; /* ヘッダーの余白を考慮 */
+        }
+        .law-wrapper {
+            background: var(--white);
+            padding: 50px;
+            border-radius: 15px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.05);
+        }
+        .page-title {
+            text-align: center;
+            font-size: 2rem;
+            color: var(--primary-color);
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid var(--primary-light);
+        }
+
+        .law-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        .law-table th, .law-table td {
+            border: 1px solid #eee;
+            padding: 20px;
+            vertical-align: top;
+        }
+        .law-table th {
+            background-color: #f9faff;
+            width: 25%;
+            font-weight: bold;
+            color: var(--primary-color);
+            text-align: left;
+        }
+        .law-table td {
+            color: #555;
+            line-height: 1.6;
+        }
+        .law-table td ul {
+            padding-left: 20px;
+            margin: 0;
+        }
+        .highlight-text {
+            color: #c0392b;
+            font-weight: bold;
+        }
+
+        @media (max-width: 768px) {
+            .law-wrapper { padding: 30px 20px; }
+            .law-table th, .law-table td { display: block; width: 100%; }
+            .law-table th { border-bottom: none; padding-bottom: 10px; }
+            .law-table td { border-top: none; padding-top: 0; padding-bottom: 20px; }
+        }
+
+        /* === フッター === */
+        footer { background: #222; color: #888; text-align: center; padding: 40px 0; font-size: 0.8rem; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container header-inner">
+            <img src="/assets/img/logo.png" alt="AEROLOG" class="logo">
+            <a href="/" class="back-link">◀ トップページへ戻る</a>
+        </div>
+    </header>
+
+    <section class="law-section">
+        <div class="container">
+            <div class="law-wrapper">
+                <h1 class="page-title">特定商取引法に基づく表記</h1>
+                
+                <table class="law-table">
+                    <tbody>
+                        <tr>
+                            <th>販売事業者名</th>
+                            <td>日本ドローン機構株式会社</td>
+                        </tr>
+                        <tr>
+                            <th>運営統括責任者</th>
+                            <td>代表取締役　佐多 大</td>
+                        </tr>
+                        <tr>
+                            <th>所在地</th>
+                            <td>〒105-0012<br>東京都港区芝大門一丁目3番9号 芝大門第一ビル7階</td>
+                        </tr>
+                        <tr>
+                            <th>お問い合わせ先</th>
+                            <td>
+                                電話番号：03-5050-2650<br>
+                                メールアドレス：info@jpndo.com<br>
+                                ※サービスに関するお問い合わせは、Webサイト上の「お問い合わせフォーム」よりも受け付けております。
+                            </td>
+                        </tr>
+                        <tr>
+                            <th>販売価格</th>
+                            <td>各プランごとの案内ページ、または料金表に表示された金額（税込表示）に準じます。</td>
+                        </tr>
+                        <tr>
+                            <th>商品代金以外の必要料金</th>
+                            <td>
+                                <ul>
+                                    <li>当サイトの閲覧、アプリのダウンロード、およびサービスの利用に伴うインターネット通信費はお客様のご負担となります。</li>
+                                    <li>銀行振込をご利用の場合、振込手数料はお客様のご負担となります。</li>
+                                </ul>
+                            </td>
+                        </tr>
+                        <tr>
+                            <th>代金の支払方法</th>
+                            <td>
+                                <ul>
+                                    <li>クレジットカード決済（※導入されている場合）</li>
+                                    <li>銀行振込（法人年間プランのみ対応）</li>
+                                </ul>
+                            </td>
+                        </tr>
+                        <tr>
+                            <th>支払時期</th>
+                            <td>
+                                <ul>
+                                    <li>クレジットカード：初回お申し込み時、および次回の契約更新時に課金されます。</li>
+                                    <li>銀行振込：請求書発行後、指定の期日までにお支払いください。</li>
+                                </ul>
+                            </td>
+                        </tr>
+                        <tr>
+                            <th>サービスの提供時期</th>
+                            <td>代金決済手続きの完了確認後、直ちにご利用いただける状態（アカウントの有効化）となります。</td>
+                        </tr>
+                        <tr>
+                            <th>返品・キャンセル<br>(中途解約) について</th>
+                            <td>
+                                デジタルコンテンツという商品の性質上、<span class="highlight-text">購入後（決済完了後）の返品・キャンセルはお受けできません。</span><br><br>
+                                【月額・年額プランの解約について】<br>
+                                解約はいつでもお手続き可能です。ただし、お支払いいただいた料金の返金（日割り計算による返金を含む）はいたしません。解約手続き後も、次回の更新日までは引き続きサービスをご利用いただけます。
+                            </td>
+                        </tr>
+                        <tr>
+                            <th>推奨動作環境</th>
+                            <td>
+                                サービスを正常にご利用いただくための推奨環境は以下の通りです。<br>
+                                <ul>
+                                    <li>Webブラウザ：Google Chrome、Safari、Edge（各最新版）</li>
+                                    <li>スマートフォン：iOS、Androidの各最新バージョン</li>
+                                </ul>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 日本ドローン機構株式会社 All Rights Reserved.</p>
+        </div>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no, maximum-scale=1.0" />
+  <title>ドローン飛行記録システム| AEROLOG (エアログ)</title>
+  <link rel="icon" href="/assets/img/logo-icon.png" type="image/png">
+  <script src="/config.js"></script>
+
+  <!-- PDF libs -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf-autotable@3.8.2/dist/jspdf.plugin.autotable.min.js"></script>
+
+  <!-- Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.3.0/fonts/remixicon.css" rel="stylesheet" />
+
+  <!-- UI CSS -->
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="stylesheet" href="/assets/css/template/postLanding.css">
+  <link rel="stylesheet" href="/assets/css/template/selectBox.css">
+  <link rel="stylesheet" href="/assets/css/template/mobile.css">
+  <link rel="stylesheet" href="/assets/css/template/exportReport.css">
+  <link rel="stylesheet" href="/assets/css/admin/admin.css">
+  <link rel="stylesheet" href="/assets/css/template/registrationPage.css">
+  <link rel="stylesheet" href="/assets/css/shared/alertModal.css">
+  <link rel="stylesheet" href="/assets/css/shared/toast.css">
+</head>
+
+<body class="registration-page">
+
+  <div class="layout">
+
+    <!-- SIDEBAR - Loaded dynamically via sidebar.js -->
+    <div id="sidebar-container"></div>
+
+    <!-- MAIN -->
+    <main class="main">
+
+      <header class="header template1-header">
+        <h1>登録管理</h1>
+      </header>
+
+      <div class="admin-tabs registration-tabs">
+        <button type="button" class="tab-btn active" data-tab="pilot" aria-selected="true">
+          <i class="ri-user-line"></i>
+          操縦者
+        </button>
+        <button type="button" class="tab-btn" data-tab="drone" aria-selected="false">
+          <i class="ri-plane-line"></i>
+          機体
+        </button>
+      </div>
+
+      <div class="registration-tab-content" id="tab-content-pilot">
+      <section class="glass-panel" id="pilot-info">
+        <h2 class="panel-title"><i class="ri-user-line"></i> 操縦者情報</h2>
+        <h3 class="section-subtitle">基本情報</h3>
+        <div class="grid-2">
+          <div class="form-field">
+            <label>氏名(フルネーム) <span style="color:#ef4444;">*</span></label>
+            <div class="input-wrap-reg"><input id="registrationPilotName" type="text" placeholder="例：田中太郎" required></div>
+          </div>
+          <div class="form-field">
+            <label>生年月日</label>
+            <div class="input-wrap-reg date-input-wrap"><input id="registrationPilotDob" type="date"></div>
+          </div>
+          <div class="form-field">
+            <label>所属(法人名/部署/個人)</label>
+            <div class="input-wrap-reg"><input id="registrationPilotOrg" type="text" placeholder="例：株式会社〇〇 / 営業部"></div>
+          </div>
+          <div class="form-field">
+            <label>連絡先(電話)</label>
+            <div class="input-wrap-reg"><input
+              id="registrationPilotPhone"
+              type="tel"
+              inputmode="tel"
+              pattern="^[0-9]{2,4}-[0-9]{2,4}-[0-9]{3,4}$"
+              title="例：090-1234-5678 の形式で入力してください。"
+              placeholder="例：090-1234-5678"
+            ></div>
+          </div>
+          <div class="form-field">
+            <label>連絡先(メール)</label>
+            <div class="input-wrap-reg"><input
+              id="registrationPilotEmail"
+              type="email"
+              inputmode="email"
+              pattern="^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$"
+              title="例：taro@example.com の形式で入力してください。"
+              placeholder="例：taro@example.com"
+            ></div>
+          </div>
+          <div class="form-field">
+            <label>緊急連絡先</label>
+            <div class="input-wrap-reg"><input id="registrationPilotEmergency" type="text" placeholder="例：家族 090-0000-0000"></div>
+          </div>
+        </div>
+
+        <h3 class="section-subtitle">国家資格(技能証明)情報</h3>
+        <div class="grid-2">
+          <div class="form-field">
+            <label>技能証明の種類</label>
+            <div class="input-wrap-reg"><input id="registrationPilotCertType" type="text" placeholder="例：二等無人航空機操縦士"></div>
+          </div>
+          <div class="form-field">
+            <label>限定条件</label>
+            <div class="input-wrap-reg"><input id="registrationPilotCertLimit" type="text" placeholder="例：目視内 / 昼間"></div>
+          </div>
+          <div class="form-field">
+            <label>技能証明番号</label>
+            <div class="input-wrap-reg"><input id="registrationPilotCertNumber" type="text" placeholder="例：JP-0000000"></div>
+          </div>
+          <div class="form-field">
+            <label>交付年月日</label>
+            <div class="input-wrap-reg date-input-wrap"><input id="registrationPilotCertIssued" type="date"></div>
+          </div>
+          <div class="form-field">
+            <label>有効期限</label>
+            <div class="input-wrap-reg date-input-wrap"><input id="registrationPilotCertExpiry" type="date"></div>
+          </div>
+        </div>
+
+        <h3 class="section-subtitle">飛行経験・能力管理</h3>
+        <div class="grid-2">
+          <div class="form-field">
+            <label>総飛行時間</label>
+            <div class="input-wrap-reg"><input id="registrationPilotTotalTime" type="text" value="未集計" readonly></div>
+          </div>
+          <div class="form-field">
+            <label>身体検査(健康診断受診日)</label>
+            <div class="input-wrap-reg date-input-wrap"><input id="registrationPilotMedicalDate" type="date"></div>
+          </div>
+        </div>
+
+        <div class="report-actions registration-actions">
+          <button class="btn primary" id="registrationPilotAddBtn" type="button">
+            <i class="ri-database-2-line"></i> 追加
+          </button>
+          <button class="btn secondary" id="registrationPilotCancelBtn" type="button" style="display:none;">
+            <i class="ri-close-line"></i> キャンセル
+          </button>
+        </div>
+      </section>
+
+      <section class="glass-panel" id="pilot-list">
+        <h2 class="panel-title"><i class="ri-group-line"></i> 登録済み操縦者一覧</h2>
+        <div class="pilot-table-wrap">
+          <div class="pilot-table">
+            <div class="pilot-table-head">
+              <span>氏名</span>
+              <span>生年月日</span>
+              <span>所属</span>
+              <span>電話</span>
+              <span>メール</span>
+              <span>緊急連絡先</span>
+              <span>技能証明の種類</span>
+              <span>限定条件</span>
+              <span>技能証明番号</span>
+              <span>交付年月日</span>
+              <span>有効期限</span>
+              <span>総飛行時間</span>
+              <span>身体検査日</span>
+              <span>登録日</span>
+              <span>操作</span>
+            </div>
+            <div id="registeredPilotList" class="pilot-table-body">
+              <div class="pilot-list-empty">データを読み込み中...</div>
+            </div>
+          </div>
+        </div>
+      </section>
+      </div>
+
+      <div class="registration-tab-content" id="tab-content-drone" style="display:none;">
+      <section class="glass-panel" id="drone-info">
+        <h2 class="panel-title"><i class="ri-plane-line"></i> 機体情報</h2>
+        <h3 class="section-subtitle">基本情報</h3>
+        <div class="grid-2">
+          <div class="form-field">
+            <label>機体名称 <span style="color:#ef4444;">*</span></label>
+            <div class="input-wrap-reg drone-name-wrap">
+              <input id="registrationDroneName" type="text" placeholder="例：DJI Mavic 3" required>
+            </div>
+          </div>
+          <div class="form-field">
+            <label>メーカー名</label>
+            <div class="input-wrap-reg"><input id="registrationDroneMaker" type="text" placeholder="例：DJI"></div>
+          </div>
+          <div class="form-field">
+            <label>型式</label>
+            <div class="input-wrap-reg"><input id="registrationDroneModel" type="text" placeholder="例：Mavic 3"></div>
+          </div>
+          <div class="form-field">
+            <label>製造番号(シリアル)</label>
+            <div class="input-wrap-reg"><input id="registrationDroneSerial" type="text" placeholder="例：SN-0000000"></div>
+          </div>
+          <div class="form-field">
+            <label>機体重量</label>
+            <div class="input-wrap-reg"><input id="registrationDroneWeight" type="text" placeholder="例：895g"></div>
+          </div>
+          <div class="form-field">
+            <label>用途区分(業務/訓練/実証など)</label>
+            <div class="input-wrap-reg"><input id="registrationDroneUsage" type="text" placeholder="例：業務"></div>
+          </div>
+        </div>
+
+        <h3 class="section-subtitle">登録記号情報</h3>
+        <div class="grid-2">
+          <div class="form-field">
+            <label>機体登録記号(JU-XXXXXXX) <span style="color:#ef4444;">*</span></label>
+            <div class="input-wrap-reg"><input id="registrationDroneRegNumber" type="text" placeholder="例：JU32320B7F01" required></div>
+          </div>
+          <div class="form-field">
+            <label>登録者名</label>
+            <div class="input-wrap-reg"><input id="registrationDroneRegistrant" type="text" placeholder="例：株式会社〇〇"></div>
+          </div>
+          <div class="form-field">
+            <label>登録有効期限</label>
+            <div class="input-wrap-reg date-input-wrap"><input id="registrationDroneRegExpiry" type="date"></div>
+          </div>
+          <div class="form-field">
+            <label>リモートID情報</label>
+            <div class="remote-id-type-wrap">
+              <label class="radio-option"><input type="radio" name="registrationDroneRemoteIdType" value="内蔵"> 内蔵</label>
+              <label class="radio-option"><input type="radio" name="registrationDroneRemoteIdType" value="外付け"> 外付け</label>
+            </div>
+          </div>
+          <div class="form-field">
+            <label>型式</label>
+            <div class="input-wrap-reg"><input id="registrationDroneRemoteIdModel" type="text" placeholder="例：型式"></div>
+          </div>
+          <div class="form-field">
+            <label>製造番号</label>
+            <div class="input-wrap-reg"><input id="registrationDroneRemoteIdSerial" type="text" placeholder="例：製造番号"></div>
+          </div>
+        </div>
+
+        <h3 class="section-subtitle">整備・点検・耐空性管理</h3>
+        <div class="grid-2">
+          <div class="form-field">
+            <label>日常点検項目</label>
+            <div class="input-wrap-reg date-input-wrap"><input id="registrationDroneDailyInspection" type="date" readonly placeholder="様式2のデータから自動"></div>
+          </div>
+          <div class="form-field">
+            <label>定期点検履歴</label>
+            <div class="input-wrap-reg date-input-wrap"><input id="registrationDronePeriodicInspection" type="date" readonly placeholder="様式3のデータから自動"></div>
+          </div>
+        </div>
+
+        <h3 class="section-subtitle">賠償責任保険</h3>
+        <div class="grid-2">
+          <div class="form-field">
+            <label>保険会社名</label>
+            <div class="input-wrap-reg"><input id="registrationDroneInsuranceCompany" type="text" placeholder="例：〇〇損害保険"></div>
+          </div>
+          <div class="form-field">
+            <label>補償額</label>
+            <div class="input-wrap-reg"><input id="registrationDroneInsuranceAmount" type="text" placeholder="例：1億円"></div>
+          </div>
+          <div class="form-field">
+            <label>有効期限</label>
+            <div class="input-wrap-reg date-input-wrap"><input id="registrationDroneInsuranceExpiry" type="date"></div>
+          </div>
+        </div>
+
+        <div class="report-actions registration-actions">
+          <button class="btn primary" id="registrationDroneAddBtn" type="button">
+            <i class="ri-database-2-line"></i>追加
+          </button>
+          <button class="btn secondary" id="registrationDroneCancelBtn" type="button" style="display:none;">
+            <i class="ri-close-line"></i> キャンセル
+          </button>
+        </div>
+      </section>
+
+      <section class="glass-panel" id="drone-list">
+        <h2 class="panel-title"><i class="ri-plane-line"></i> 登録済み機体一覧</h2>
+        <div class="drone-table-wrap">
+          <div class="drone-table">
+            <div class="drone-table-head">
+              <span>機体名称</span>
+              <span>登録記号</span>
+              <span>メーカー</span>
+              <span>型式</span>
+              <span>製造番号</span>
+              <span>機体重量</span>
+              <span>用途</span>
+              <span>登録者名</span>
+              <span>登録有効期限</span>
+              <span>リモートID情報</span>
+              <span>型式</span>
+              <span>製造番号</span>
+              <span>日常点検項目</span>
+              <span>定期点検履歴</span>
+              <span>保険会社名</span>
+              <span>補償額</span>
+              <span>保険有効期限</span>
+              <span>操作</span>
+            </div>
+            <div id="registeredDroneList" class="drone-table-body">
+              <div class="drone-list-empty">データを読み込み中...</div>
+            </div>
+          </div>
+        </div>
+      </section>
+      </div>
+      <!-- <section class="glass-panel" id="payment-capture">
+        <h2 class="panel-title"><i class="ri-bank-card-line"></i> 決済 (Capture)</h2>
+        <p class="helper-text">
+          J-Payment で発行されたトークンと金額を入力し「決済する」で POST /api/payment/capture を実行します。
+        </p>
+        <div class="grid-2">
+          <div class="form-field">
+            <label>店舗ID (aid) <span style="color:#ef4444;">*</span></label>
+            <input id="paymentCaptureAid" type="text" placeholder="店舗ID" value="" autocomplete="off">
+          </div>
+          <div class="form-field">
+            <label>トークン (tkn) <span style="color:#ef4444;">*</span></label>
+            <input id="paymentCaptureTkn" type="text" placeholder="発行されたトークン" value="" autocomplete="off">
+          </div>
+          <div class="form-field">
+            <label>金額 (am) 円 <span style="color:#ef4444;">*</span></label>
+            <input id="paymentCaptureAm" type="number" placeholder="1000" value="1000" min="1">
+          </div>
+          <div class="form-field">
+            <label>tx (任意・既定0)</label>
+            <input id="paymentCaptureTx" type="number" value="0">
+          </div>
+          <div class="form-field">
+            <label>sf (任意・既定0)</label>
+            <input id="paymentCaptureSf" type="number" value="0">
+          </div>
+        </div>
+        <div class="report-actions registration-actions">
+          <button class="btn primary" id="paymentCaptureBtn" type="button">
+            <i class="ri-send-plane-line"></i> 決済する
+          </button>
+        </div>
+        <div id="paymentCaptureResult" class="payment-result" style="margin-top:1rem; display:none;">
+          <h4 style="margin-bottom:0.5rem;">レスポンス</h4>
+          <div id="paymentCaptureResultBody" style="background:#1e293b; color:#e2e8f0; padding:1rem; border-radius:8px; overflow:auto; max-height:280px; font-size:0.9rem;"></div>
+        </div>
+      </section> -->
+    </main>
+  </div>
+
+
+  <!-- Main JS -->
+  <script type="module" src="/main.js"></script>
+  <script type="module">
+    import { loadSidebar } from "/features/shared/sidebar.js";
+    setTimeout(async () => {
+      await loadSidebar("/registration");
+    }, 100);
+
+    // Tab switching: 操縦者 | 機体
+    document.querySelectorAll(".registration-tabs .tab-btn").forEach((tab) => {
+      tab.addEventListener("click", () => {
+        const target = tab.dataset.tab;
+        document.querySelectorAll(".registration-tabs .tab-btn").forEach((t) => {
+          t.classList.remove("active");
+          t.setAttribute("aria-selected", "false");
+        });
+        tab.classList.add("active");
+        tab.setAttribute("aria-selected", "true");
+        document.querySelectorAll(".registration-tab-content").forEach((c) => {
+          c.style.display = c.id === `tab-content-${target}` ? "" : "none";
+        });
+        const hash = target === "drone" ? "drone-info" : "pilot-info";
+        history.replaceState(null, "", window.location.pathname + "#" + hash);
+      });
+    });
+
+    // Sync tab with hash on load and hashchange
+    function syncTabFromHash() {
+      if (window.location.hash === "#drone-info") {
+        const droneTab = document.querySelector(".registration-tabs .tab-btn[data-tab='drone']");
+        if (droneTab && !droneTab.classList.contains("active")) droneTab.click();
+      }
+    }
+    syncTabFromHash();
+    window.addEventListener("hashchange", syncTabFromHash);
+  </script>
+
+  <!-- Toast Container -->
+  <div id="toast-container"></div>
+
+  <script type="module">
+    (function () {
+      const CAPTURE_URL = `${API_URL}/api/payment/capture`;
+      const btn = document.getElementById("paymentCaptureBtn");
+      const resultEl = document.getElementById("paymentCaptureResult");
+      const resultBody = document.getElementById("paymentCaptureResultBody");
+
+      if (!btn || !resultEl || !resultBody) return;
+
+      function renderResult(data) {
+        if (typeof data !== "object" || data === null) {
+          resultBody.innerHTML = "<pre style='margin:0; white-space:pre-wrap;'>" + String(data) + "</pre>";
+          return;
+        }
+        const success = data.success === true;
+        const gatew = data.gatew != null ? data.gatew : data.gateway;
+        let html = "<p style='margin:0 0 8px 0;'><strong>success:</strong> " + (success ? "true" : "false") + "</p>";
+        if (gatew !== undefined) html += "<p style='margin:0 0 8px 0;'><strong>gatew:</strong> " + (typeof gatew === "object" ? JSON.stringify(gatew) : gatew) + "</p>";
+        html += "<pre style='margin:0; white-space:pre-wrap; font-size:0.85rem;'>" + JSON.stringify(data, null, 2) + "</pre>";
+        resultBody.innerHTML = html;
+      }
+
+      btn.addEventListener("click", async function () {
+        const aid = document.getElementById("paymentCaptureAid").value.trim();
+        const tkn = document.getElementById("paymentCaptureTkn").value.trim();
+        const am = parseInt(document.getElementById("paymentCaptureAm").value, 10);
+        const tx = parseInt(document.getElementById("paymentCaptureTx").value, 10) || 0;
+        const sf = parseInt(document.getElementById("paymentCaptureSf").value, 10) || 0;
+
+        if (!aid) {
+          resultEl.style.display = "block";
+          resultBody.innerHTML = "エラー: 店舗ID (aid) を入力してください。";
+          return;
+        }
+        if (!tkn) {
+          resultEl.style.display = "block";
+          resultBody.innerHTML = "エラー: トークン (tkn) を入力してください。";
+          return;
+        }
+        if (!am || am < 1) {
+          resultEl.style.display = "block";
+          resultBody.innerHTML = "エラー: 金額 (am) を正しく入力してください。";
+          return;
+        }
+
+        btn.disabled = true;
+        resultEl.style.display = "block";
+        resultBody.innerHTML = "送信中...";
+
+        try {
+          const authToken = localStorage.getItem("token");
+          const res = await fetch(CAPTURE_URL, {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              "Authorization": authToken ? "Bearer " + authToken : ""
+            },
+            body: JSON.stringify({ aid: aid, tkn: tkn, am: am, tx: tx, sf: sf })
+          });
+          const data = await res.json().catch(async function () { return { _raw: await res.text() }; });
+          renderResult(data);
+        } catch (err) {
+          resultBody.innerHTML = "エラー: " + err.message;
+        } finally {
+          btn.disabled = false;
+        }
+      });
+    })();
+  </script>
+
+</body>
+
+</html>
