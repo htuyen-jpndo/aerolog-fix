@@ -41,8 +41,10 @@ function buildSubscriptionId(userId) {
   return `SUB_${userId}_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
 }
 
-const JPAY_LINK_URL = "https://credit.j-payment.co.jp/link/creditcard";
-const JPAY_AUTO_CHARGE_STOP_URL = "https://credit.j-payment.co.jp/gateway/acsgate.aspx";
+// [JPAYMENT-PROD] original: const JPAY_LINK_URL = "https://credit.j-payment.co.jp/link/creditcard";
+const JPAY_LINK_URL = "http://localhost:3456/link/creditcard";
+// [JPAYMENT-PROD] original: const JPAY_AUTO_CHARGE_STOP_URL = "https://credit.j-payment.co.jp/gateway/acsgate.aspx";
+const JPAY_AUTO_CHARGE_STOP_URL = "http://localhost:3456/gateway/acsgate.aspx";
 const TRANSIENT_ORDER_KEEP_MINUTES = 30;
 const STOP_RETRY_DELAYS_MS = [1000, 3000, 5000];
 const UPGRADE_RENEWAL_GRACE_WINDOW_MS = 5 * 60 * 1000;

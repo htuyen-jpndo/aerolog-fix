@@ -1,34 +1,43 @@
 /**
  * J-Payment server-to-server APIs (fixed server IP required; browser → ER003).
+ * Local testing: fallbacks point at http://localhost:3456. Search [JPAYMENT-PROD] to restore.
  * @see クレジットカード (実売上・取消・再オーソリ) 接続仕様書
  */
 
-export const JPAY_GATEWAY_URL = "https://credit.j-payment.co.jp/gateway/gateway.aspx";
-export const JPAY_RE_AUTH_URL = "https://credit.j-payment.co.jp/gateway/re_auth.aspx";
-/** Production defaults — used when the matching env var is empty. */
-export const JPAY_LINK_URL = "https://credit.j-payment.co.jp/link/creditcard";
-export const JPAY_AUTO_CHARGE_STOP_URL = "https://credit.j-payment.co.jp/gateway/acsgate.aspx";
-/** 自動課金カード変更（リンク方式） — J-Payment hosted page */
+// [JPAYMENT-PROD] original: export const JPAY_GATEWAY_URL = "https://credit.j-payment.co.jp/gateway/gateway.aspx";
+export const JPAY_GATEWAY_URL = "http://localhost:3456/gateway/gateway.aspx";
+// [JPAYMENT-PROD] original: export const JPAY_RE_AUTH_URL = "https://credit.j-payment.co.jp/gateway/re_auth.aspx";
+export const JPAY_RE_AUTH_URL = "http://localhost:3456/gateway/re_auth.aspx";
+/** Local test-gateway defaults — used when the matching env var is empty. */
+// [JPAYMENT-PROD] original: export const JPAY_LINK_URL = "https://credit.j-payment.co.jp/link/creditcard";
+export const JPAY_LINK_URL = "http://localhost:3456/link/creditcard";
+// [JPAYMENT-PROD] original: export const JPAY_AUTO_CHARGE_STOP_URL = "https://credit.j-payment.co.jp/gateway/acsgate.aspx";
+export const JPAY_AUTO_CHARGE_STOP_URL = "http://localhost:3456/gateway/acsgate.aspx";
+/** 自動課金カード変更（リンク方式） — local test gateway */
+// [JPAYMENT-PROD] original: export const JPAY_LINK_AUTO_CHARGE_UPDATE_URL = "https://credit.j-payment.co.jp/link/creditcard/auto-charge/update";
 export const JPAY_LINK_AUTO_CHARGE_UPDATE_URL =
-  "https://credit.j-payment.co.jp/link/creditcard/auto-charge/update";
+  "http://localhost:3456/link/creditcard/auto-charge/update";
 
 function envUrlOrDefault(name, fallback) {
   const v = String(process.env[name] || "").trim();
   return v || fallback;
 }
 
-/** Checkout link form action. Override with JPAYMENT_LINK_URL for a local mock. */
+/** Checkout link form action. Override with JPAYMENT_LINK_URL. Fallback is the local test gateway. */
 export function getJPaymentLinkUrl() {
+  // [JPAYMENT-PROD] original: return envUrlOrDefault("JPAYMENT_LINK_URL", "https://credit.j-payment.co.jp/link/creditcard");
   return envUrlOrDefault("JPAYMENT_LINK_URL", JPAY_LINK_URL);
 }
 
 /** acsgate.aspx (cmd=1 stop auto-charge). Override with JPAYMENT_ACSGATE_URL. */
 export function getJPaymentAcsGateUrl() {
+  // [JPAYMENT-PROD] original: return envUrlOrDefault("JPAYMENT_ACSGATE_URL", "https://credit.j-payment.co.jp/gateway/acsgate.aspx");
   return envUrlOrDefault("JPAYMENT_ACSGATE_URL", JPAY_AUTO_CHARGE_STOP_URL);
 }
 
 /** Card-update hosted page. Override with JPAYMENT_CHANGE_CARD_URL. */
 export function getJPaymentChangeCardUrl() {
+  // [JPAYMENT-PROD] original: return envUrlOrDefault("JPAYMENT_CHANGE_CARD_URL", "https://credit.j-payment.co.jp/link/creditcard/auto-charge/update");
   return envUrlOrDefault("JPAYMENT_CHANGE_CARD_URL", JPAY_LINK_AUTO_CHARGE_UPDATE_URL);
 }
 

@@ -5,7 +5,8 @@ import {
 import { PaymentOrder } from "../models/paymentOrder.model.js";
 import { PAYMENT_METHOD } from "../utils/paymentEnums.js";
 
-const JPAY_AUTO_CHARGE_STOP_API_URL = "https://credit.j-payment.co.jp/gateway/acsgate.aspx";
+// [JPAYMENT-PROD] original: const JPAY_AUTO_CHARGE_STOP_API_URL = "https://credit.j-payment.co.jp/gateway/acsgate.aspx";
+const JPAY_AUTO_CHARGE_STOP_API_URL = "http://localhost:3456/gateway/acsgate.aspx";
 
 function parseAutoRenewOrNull(raw) {
   if (raw === undefined || raw === null || raw === "") return null;
