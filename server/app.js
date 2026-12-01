@@ -1,6 +1,7 @@
 import express from "express";
 import dotenv from "dotenv";
 import path from "path";
+import fs from "fs";
 import { fileURLToPath } from "url";
 import cors from "cors";
 
@@ -85,7 +86,21 @@ const corsOptions = {
   origin: function (origin, callback) {
     if (!origin) return callback(null, true);
 
-    if (allowedOrigins.some(o => origin.startsWith(o))) {
+    // Localhost / 127.0.0.1 mọi port (Live Server, Vite, mở cùng origin với API)
+    try {
+      const host = new URL(origin).hostname;
+      if (host === "localhost" || host === "127.0.0.1") {
+        return callback(null, true);
+      }
+    } catch (_) {}
+
+    // if (allowedOrigins.some(o => origin.startsWith(o))) {
+    //   return callback(null, true);
+    // }
+    const configuredOrigins = allowedOrigins.filter(Boolean);
+    // Không set CORS_ORIGINS thì giữ hành vi cũ: cho phép mọi origin
+    if (configuredOrigins.length === 0) return callback(null, true);
+    if (configuredOrigins.some((o) => origin.startsWith(o))) {
       return callback(null, true);
     }
 
@@ -121,9 +136,9 @@ app.get("/api/google-key", (req, res) => {
   res.json({ key: process.env.API_KEY });
 });
 
-app.get("/", (req, res) => {
-  res.json({ message: "Backend is running" });
-});
+// app.get("/", (req, res) => {
+//   res.json({ message: "Backend is running" });
+// });
 
 // Render / load balancer: cần phản hồi nhanh, không chờ DB
 app.get("/health", (req, res) => {
@@ -138,6 +153,49 @@ app.get("/health", (req, res) => {
 //   console.log(`🚀 Server running: http://localhost:${PORT}`);
 // });
 app.use("/api/user-options", auth, requireActiveSubscription, userOptionRoutes);
+
+// Phục vụ frontend khi chạy local. Production giữ API-only (đoạn JSON "/" phía trên).
+const clientDir = path.resolve(__dirname, "../client");
+const serveLocalClient =
+  process.env.SERVE_CLIENT === "true" ||
+  (process.env.SERVE_CLIENT !== "false" && process.env.NODE_ENV !== "production");
+
+if (serveLocalClient) {
+  let pageRoutes = [];
+  try {
+    const vercel = JSON.parse(fs.readFileSync(path.join(clientDir, "vercel.json"), "utf8"));
+    pageRoutes = Array.isArray(vercel.routes) ? vercel.routes : [];
+  } catch (err) {
+    console.warn("⚠️ Không đọc được client/vercel.json:", err.message);
+  }
+
+  const localPort = Number(process.env.PORT) || 5000;
+  app.get("/config.js", (req, res, next) => {
+    const configPath = path.join(clientDir, "config.js");
+    if (fs.existsSync(configPath)) return next();
+    // config.js chưa generate: trỏ API về chính server local
+    res.type("application/javascript");
+    res.send(
+      `(function(){window.API_URL="http://localhost:${localPort}";window.ENV="local";console.warn("[config] ENV:",window.ENV,"| API_URL:",window.API_URL);})();`
+    );
+  });
+
+  for (const route of pageRoutes) {
+    if (!route || !route.src || !route.dest || route.src.includes("(")) continue;
+    const dest = String(route.dest).replace(/^\//, "");
+    app.get(route.src, (req, res, next) => {
+      res.sendFile(path.join(clientDir, dest), (err) => {
+        if (err) next();
+      });
+    });
+  }
+
+  app.use(express.static(clientDir, { index: false, dotfiles: "ignore" }));
+} else {
+  app.get("/", (req, res) => {
+    res.json({ message: "Backend is running" });
+  });
+}
 
 async function ensureAdminExists() {
   const adminEmail = (process.env.ADMIN_EMAIL || "admin@gmail.com").trim().toLowerCase();
@@ -176,6 +234,9 @@ const PORT = Number(process.env.PORT) || 5000;
 const startServer = () => {
   app.listen(PORT, "0.0.0.0", () => {
     console.log(`🚀 Server listening on port ${PORT} (0.0.0.0)`);
+    if (serveLocalClient) {
+      console.log(`🌐 Frontend: http://localhost:${PORT}/`);
+    }
   });
 
   (async () => {
@@ -188,7 +249,11 @@ const startServer = () => {
       console.log("✅ Database ready");
     } catch (err) {
       console.error("❌ Database init failed:", err);
-      process.exit(1);
+      // process.exit(1);
+      if (process.env.NODE_ENV === "production") {
+        process.exit(1);
+      }
+      console.error("⚠️ Local: HTTP server vẫn chạy. Kiểm tra DATABASE_URL hoặc MySQL local.");
     }
   })();
 };
