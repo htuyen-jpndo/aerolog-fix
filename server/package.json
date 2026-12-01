@@ -7,6 +7,7 @@
   "scripts": {
     "start": "node app.js",
     "dev": "nodemon app.js",
+    "test": "node --test",
     "migrate:add-flight-fields": "node scripts/migrate_add_flight_fields.js",
     "migrate:add-maintenance-detail": "node scripts/migrate_add_maintenance_detail_enum.js",
     "migrate:add-user-role": "node scripts/migrate_add_user_role.js",
