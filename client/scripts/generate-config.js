@@ -61,10 +61,19 @@ if (envName === "dev") {
 }
 
 if (!apiUrl) {
-  apiUrl = "";
+  // apiUrl = "";
+  // Chưa cấu hình API remote thì trỏ về backend local
+  apiUrl = "http://localhost:5000";
+  envLabel = "local";
 }
 const url = String(apiUrl).replace(/\/+$/, "");
-const js = `(function(){window.API_URL="${url.replace(/"/g, '\\"')}";window.ENV="${envLabel}";console.warn("[config] ENV:",window.ENV,"| API_URL:",window.API_URL);})();`;
+const js = `(function(){
+  // window.API_URL="https://flight-report-be.onrender.com";
+  // window.API_URL="http://18.181.46.115:5000";
+  window.API_URL="${url.replace(/"/g, '\\"')}";
+  window.ENV="${envLabel}";
+  console.warn("[config] ENV:",window.ENV,"| API_URL:",window.API_URL);
+})();`;
 
 const outDir = path.join(__dirname, "..");
 const outPath = path.join(outDir, "config.js");
