@@ -241,8 +241,9 @@ function hasGatewayIdentityMismatch(order, q) {
 }
 
 function applyGatewayResultToOrder(order, q, options = {}) {
-  if (order.status === "paid") {
-    // idempotent: keep paid order immutable for callback retries
+  // Only a still-pending checkout may become paid. Return/callback retries must not
+  // revive expired, cancelled, or failed rows, and must not rewrite an already-paid row.
+  if (order.status !== "pending") {
     return Promise.resolve(order);
   }
 
@@ -548,6 +549,35 @@ async function buildUpgradePricingContext({ userId, planType, accountType, targe
   };
 }
 
+/**
+ * Card and bank/free workers extend a subscription only once periodEndAt is due
+ * (`periodEndAt <= now`). The same 5-minute lead that blocks upgrades near billing
+ * (UPGRADE_RENEWAL_GRACE_WINDOW_MS) still counts as "near end", so a notify that
+ * arrives slightly early is accepted. Anything earlier must not insert a renewal.
+ */
+function isCurrentPeriodNearEnd(periodEndAt, now = new Date()) {
+  const end = asValidDate(periodEndAt);
+  if (!end) return false;
+  return now.getTime() >= end.getTime() - UPGRADE_RENEWAL_GRACE_WINDOW_MS;
+}
+
+/** Dedicated J-Payment auto-charge result URL (not the initial checkout notify). */
+function isAutoRenewCallbackRequest(req) {
+  const routePath = String(req?.route?.path || "");
+  if (routePath.includes("auto-renew")) return true;
+  const url = `${req?.originalUrl || ""} ${req?.path || ""} ${req?.url || ""}`;
+  return url.includes("/auto-renew/callback");
+}
+
+/** Row created by checkout/init — not an AUTO_ or BANKFREE_ renewal we inserted later. */
+function isInitialCheckoutOrder(order) {
+  if (!order) return false;
+  if (order.sourceOrderId != null && String(order.sourceOrderId).trim() !== "") return false;
+  const cod = String(order.cod || "");
+  if (cod.includes("_AUTO_") || cod.includes("_BANKFREE_")) return false;
+  return true;
+}
+
 async function handleAutoRenewResultCallback(order, q, transaction) {
   const rst = String(q.rst || "").trim();
   if (!RECURRING_RESULT_RSTS.has(rst)) {
@@ -609,6 +639,35 @@ async function handleAutoRenewResultCallback(order, q, transaction) {
     return order;
   }
 
+  // Same settlement id on any paid row (this checkout or an earlier renewal) is a retry.
+  if (incomingGid) {
+    const existingPaidByGid = await PaymentOrder.findOne({
+      where: { gid: incomingGid, status: "paid" },
+      transaction,
+      lock: transaction.LOCK.UPDATE,
+    });
+    if (existingPaidByGid) {
+      console.log("[RECURRING CALLBACK] idempotent: paid row already has gid", {
+        gid: incomingGid,
+        orderId: existingPaidByGid.id,
+        cod: existingPaidByGid.cod,
+      });
+      return existingPaidByGid;
+    }
+  }
+
+  // Do not open the next period while the current one is still running.
+  // Failure notifies (rst != 1) still fall through so the gateway result is recorded.
+  if (rst === "1" && !isCurrentPeriodNearEnd(order.periodEndAt)) {
+    console.log("[RECURRING CALLBACK] skip renewal: current period is not near end", {
+      orderId: order.id,
+      cod: order.cod,
+      periodEndAt: order.periodEndAt,
+      gid: incomingGid || null,
+    });
+    return order;
+  }
+
   const normalizedRecurringToken = recurringToken || null;
   const gid = q.gid != null ? String(q.gid).trim() : null;
   const ec = q.ec != null ? String(q.ec).trim() : null;
@@ -648,8 +707,26 @@ async function handleAutoRenewResultCallback(order, q, transaction) {
     lock: transaction.LOCK.UPDATE,
   });
   const sourceOrder = latestOrder || order;
-  const period = buildPeriodFromPaidAt(sourceOrder.planType, asValidDate(sourceOrder.periodEndAt) || new Date());
-  if (!period) return order;
+  // Anchor the next segment on the current periodEndAt. Never fall back to "now",
+  // which would start a period before the one the customer already paid for.
+  const anchor = asValidDate(sourceOrder.periodEndAt);
+  if (!anchor || !isCurrentPeriodNearEnd(anchor)) {
+    console.log("[RECURRING CALLBACK] skip renewal: source period is not near end", {
+      orderId: sourceOrder.id,
+      periodEndAt: sourceOrder.periodEndAt,
+      gid,
+    });
+    return order;
+  }
+  const period = buildPeriodFromPaidAt(sourceOrder.planType, anchor);
+  if (!period || period.start.getTime() < anchor.getTime()) {
+    console.warn("[RECURRING CALLBACK] skip renewal: next period starts before current periodEndAt", {
+      orderId: sourceOrder.id,
+      periodEndAt: anchor.toISOString(),
+      gid,
+    });
+    return order;
+  }
 
   const existingByGid = gid
     ? await PaymentOrder.findOne({
@@ -1282,6 +1359,11 @@ export async function getPaymentResultByToken(req, res) {
  *
  * success: rst === "1"
  * fail:    rst === "2"
+ *
+ * A repeat that still identifies an already-paid initial checkout (same cod/uid), including
+ * /callback/:secret, is idempotent even when gid changes. Auto-charge results are the
+ * /auto-renew/callback routes, or a notify that does not match the checkout cod/uid and is
+ * resolved by acid. Those may insert one next period, and only once the current period is near end.
  */
 export async function paymentCallback(req, res) {
   try {
@@ -1368,6 +1450,23 @@ export async function paymentCallback(req, res) {
         Boolean(incomingGid) &&
         Boolean(currentGid) &&
         incomingGid === currentGid;
+      const uidQuery = q.uid != null ? String(q.uid).trim() : "";
+      const matchedByCod = Boolean(byCod);
+      const matchedByUid =
+        !matchedByCod &&
+        Boolean(uidQuery) &&
+        uidQuery === String(order.uidToken || "").trim();
+      // cod/uid hit the checkout row. Acid-only lookup is the auto-charge fallback below.
+      const matchedByCheckoutIdentity = matchedByCod || matchedByUid;
+      const autoRenewRoute = isAutoRenewCallbackRequest(req);
+      // Mock/gateway success repeats keep this checkout's cod/uid, send acid (auto-charge
+      // was registered on the link form), and often a brand-new gid. That is still the
+      // initial payment. Only /auto-renew/callback (or an acid match with no cod/uid) renews.
+      const isPaidInitialCheckoutRetry =
+        matchedByCheckoutIdentity &&
+        isInitialCheckoutOrder(order) &&
+        order.status === "paid" &&
+        !autoRenewRoute;
       let paymentCallbackPath = "idempotent";
       if (isInitialPaymentResult) {
         paymentCallbackPath = "initial";
@@ -1377,10 +1476,18 @@ export async function paymentCallback(req, res) {
           legacyForStop = d.legacy;
         }
         workOrder = order;
-      } else if (isSamePaidCallbackRetry) {
+      } else if (isPaidInitialCheckoutRetry || isSamePaidCallbackRetry) {
         paymentCallbackPath = "idempotent";
+        if (isPaidInitialCheckoutRetry && incomingGid !== currentGid) {
+          console.log("[PAYMENT CALLBACK] idempotent: already-paid initial checkout", {
+            cod: order.cod,
+            incomingGid: incomingGid || null,
+            currentGid: currentGid || null,
+            rst,
+          });
+        }
         workOrder = order;
-      } else if (q.acid != null) {
+      } else if (q.acid != null && (autoRenewRoute || !matchedByCheckoutIdentity)) {
         paymentCallbackPath = "renewal";
         workOrder = (await handleAutoRenewResultCallback(order, q, transaction)) || order;
       } else {
