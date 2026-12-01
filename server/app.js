@@ -86,10 +86,11 @@ const corsOptions = {
   origin: function (origin, callback) {
     if (!origin) return callback(null, true);
 
-    // Localhost / 127.0.0.1 mọi port (Live Server, Vite, mở cùng origin với API)
+    // Localhost / 127.0.0.1 / ::1 mọi port (Live Server, Vite, local J-Payment test gateway)
     try {
       const host = new URL(origin).hostname;
-      if (host === "localhost" || host === "127.0.0.1") {
+      // [JPAYMENT-PROD] original: if (host === "localhost" || host === "127.0.0.1") {
+      if (host === "localhost" || host === "127.0.0.1" || host === "::1" || host === "[::1]") {
         return callback(null, true);
       }
     } catch (_) {}
