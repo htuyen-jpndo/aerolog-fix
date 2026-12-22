@@ -681,7 +681,7 @@ test("STOP_API_FAILED orders are retried by the worker and then marked stopped",
   assert.equal(result.stopped, 1);
   assert.deepEqual(stoppedAcids(), ["ACID_RETRY"]);
   assert.equal(rows[0].stopRequested, true);
-  assert.equal(rows[0].renewFailureCode, null);
+  assert.equal(rows[0].renewFailureCode, "STOP_API_RESOLVED");
 });
 
 test("failed acsgate stop is recorded and retried until the cap is exhausted", async () => {

@@ -5,6 +5,7 @@ import { getJPaymentAcsGateUrl } from "./jpaymentGateway.js";
 const DEFAULT_STOP_RETRY_DELAYS_MS = [1000, 3000, 5000];
 export const STOP_API_FAILED = "STOP_API_FAILED";
 export const STOP_API_FAILED_EXHAUSTED = "STOP_API_FAILED_EXHAUSTED";
+export const STOP_API_RESOLVED = "STOP_API_RESOLVED";
 export const SUPERSEDED_BY_NEW_SUBSCRIPTION = "SUPERSEDED_BY_NEW_SUBSCRIPTION";
 
 const STOP_WORKER_MAX_ATTEMPTS = 8;
@@ -67,24 +68,41 @@ function isStopRetryDue(order, now = new Date()) {
   return now.getTime() - last.getTime() >= backoffMsForAttempt(attempts);
 }
 
+function resolvedStopFailureCode(previousCode) {
+  const code = String(previousCode || "").trim();
+  if (
+    code === STOP_API_FAILED ||
+    code === STOP_API_FAILED_EXHAUSTED ||
+    code === "GATEWAY_REFUNDED_STOP_FAILED"
+  ) {
+    return STOP_API_RESOLVED;
+  }
+  return null;
+}
+
 async function markOrdersStopped({ userId, acid, legacyOrder }) {
   const stoppedAt = new Date();
-  const patch = {
+  const basePatch = {
     stopRequested: true,
     stopRequestedAt: stoppedAt,
-    renewFailureCode: null,
     renewNextRetryAt: null,
   };
-  if (userId && acid) {
-    await PaymentOrder.update(patch, {
-      where: {
-        userId,
-        recurringToken: acid,
-      },
+  const targets =
+    userId && acid
+      ? await PaymentOrder.findAll({
+          where: {
+            userId,
+            recurringToken: acid,
+          },
+        })
+      : [legacyOrder];
+  for (const order of targets) {
+    if (!order) continue;
+    await order.update({
+      ...basePatch,
+      renewFailureCode: resolvedStopFailureCode(order.renewFailureCode),
     });
-    return;
   }
-  await legacyOrder.update(patch);
 }
 
 async function recordStopFailure(legacyOrder, { exhausted = false } = {}) {

@@ -19,6 +19,10 @@ import {
   adminListUserPaymentOrders,
   adminGatewayRefundPaymentOrder,
 } from "../controllers/userManagement.controller.js";
+import {
+  getAdminSystemNotifications,
+  retryAdminSystemNotificationStop,
+} from "../controllers/systemNotifications.controller.js";
 import { authMiddleware, adminMiddleware } from "../middlewares/auth.middleware.js";
 
 const router = express.Router();
@@ -51,5 +55,7 @@ router.get("/stats", getAdminStats);
 router.get("/payments", getAdminPayments);
 router.get("/payment-cancellations", getAdminPaymentCancellations);
 router.delete("/payment-cancellations/:id", deleteAdminPaymentCancellation);
+router.get("/system-notifications", getAdminSystemNotifications);
+router.post("/system-notifications/:orderId/retry-stop", retryAdminSystemNotificationStop);
 
 export default router;
