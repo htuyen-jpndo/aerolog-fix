@@ -17,7 +17,12 @@ import {
   parseValidateAc4ForInit,
 } from "../utils/paymentAc4.js";
 import { getTrialDays } from "../utils/subscriptionRenewalPeriod.js";
-import { getJPaymentAcsGateUrl, getJPaymentLinkUrl } from "../utils/jpaymentGateway.js";
+import { getJPaymentLinkUrl } from "../utils/jpaymentGateway.js";
+import {
+  findLegacyStopCandidates,
+  stopLegacyAutoCharges,
+  SUPERSEDED_BY_NEW_SUBSCRIPTION,
+} from "../utils/legacyAutoChargeStop.js";
 
 function toIntOrNull(v) {
   const n = Number(v);
@@ -46,7 +51,6 @@ function buildSubscriptionId(userId) {
 }
 
 const TRANSIENT_ORDER_KEEP_MINUTES = 30;
-const STOP_RETRY_DELAYS_MS = [1000, 3000, 5000];
 const UPGRADE_RENEWAL_GRACE_WINDOW_MS = 5 * 60 * 1000;
 const RECURRING_RESULT_RSTS = new Set(["1", "2", "3", "4", "5"]);
 const LEGACY_IID_PLAN_MAP = {
@@ -111,121 +115,6 @@ function getBackendPublicBaseUrl(req) {
   return `${proto}://${host}`;
 }
 
-function toDateOnlyString(date) {
-  const d = date instanceof Date ? date : new Date(date);
-  if (Number.isNaN(d.getTime())) return null;
-  return d.toISOString().slice(0, 10);
-}
-
-function isDuplicateStopResponse(text) {
-  const s = String(text || "").toLowerCase();
-  if (!s) return false;
-  return s.includes("already") || s.includes("duplicate") || s.includes("処理済") || s.includes("既に");
-}
-
-/**
- * Stop legacy auto-charge by server-to-server API call.
- * Spec: POST https://credit.j-payment.co.jp/gateway/acsgate.aspx with aid, acid, cmd=1.
- */
-async function stopLegacyAutoCharge({ aid, legacyForStop, source = "unknown", expectedUserId = null } = {}) {
-  const legacyOrderId = legacyForStop?.legacyOrderId || null;
-  const acid = String(legacyForStop?.acid || "").trim();
-  const userId = legacyForStop?.userId || null;
-  if (!aid || !acid || !legacyOrderId) return { attempted: false };
-
-  const legacyOrder = await PaymentOrder.findByPk(legacyOrderId);
-  if (!legacyOrder) {
-    console.warn("[STOP_RECURRING] legacy order not found", { legacyOrderId, source });
-    return { attempted: false, skipped: true, reason: "legacy_order_not_found" };
-  }
-  if (expectedUserId && Number(legacyOrder.userId) !== Number(expectedUserId)) {
-    console.error("[STOP_RECURRING] user mismatch; abort stop", {
-      source,
-      action: "STOP_RECURRING",
-      legacyOrderId,
-      expectedUserId,
-      actualUserId: legacyOrder.userId,
-    });
-    return { attempted: false, skipped: true, reason: "user_mismatch" };
-  }
-  if (legacyOrder.stopRequested) {
-    console.log("[STOP_RECURRING] skip duplicate request", {
-      source,
-      legacyOrderId,
-      userId: legacyOrder.userId || userId,
-      acid: `${acid.slice(0, 4)}***${acid.slice(-2)}`,
-      action: "STOP_RECURRING",
-      reason: "already_requested",
-    });
-    return { attempted: false, skipped: true, reason: "already_requested" };
-  }
-
-  const body = new URLSearchParams({
-    aid: String(aid).trim(),
-    acid,
-    cmd: "1",
-  });
-
-  let lastResult = null;
-  for (let i = 0; i < STOP_RETRY_DELAYS_MS.length; i += 1) {
-    if (i > 0) {
-      await new Promise((resolve) => setTimeout(resolve, STOP_RETRY_DELAYS_MS[i]));
-    }
-    try {
-      const resp = await fetch(getJPaymentAcsGateUrl(), {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/x-www-form-urlencoded",
-        },
-        body: body.toString(),
-      });
-      const text = await resp.text();
-      const responseSnippet = String(text || "").slice(0, 400);
-      const hasApiError = !responseSnippet || responseSnippet.includes("ER");
-      const duplicateStop = isDuplicateStopResponse(responseSnippet);
-      const ok = (resp.ok && !hasApiError) || duplicateStop;
-      lastResult = { attempted: true, ok, status: resp.status, responseSnippet };
-      console.log("[STOP_RECURRING] attempt", {
-        action: "STOP_RECURRING",
-        source,
-        attempt: i + 1,
-        legacyOrderId,
-        userId: legacyOrder.userId || userId,
-        acid: `${acid.slice(0, 4)}***${acid.slice(-2)}`,
-        result: lastResult,
-      });
-      if (ok) break;
-    } catch (err) {
-      lastResult = { attempted: true, ok: false, status: null, error: err?.message || String(err) };
-      console.error("[STOP_RECURRING] attempt failed", {
-        action: "STOP_RECURRING",
-        source,
-        attempt: i + 1,
-        legacyOrderId,
-        userId: legacyOrder.userId || userId,
-        acid: `${acid.slice(0, 4)}***${acid.slice(-2)}`,
-        result: lastResult,
-      });
-    }
-  }
-
-  if (lastResult?.ok) {
-    await legacyOrder.update({
-      stopRequested: true,
-      stopRequestedAt: new Date(),
-      renewFailureCode: null,
-      renewNextRetryAt: null,
-    });
-    return lastResult;
-  }
-
-  await legacyOrder.update({
-    renewFailureCode: "STOP_API_FAILED",
-    renewNextRetryAt: toDateOnlyString(Date.now() + 24 * 60 * 60 * 1000),
-  });
-  return { ...(lastResult || { attempted: true, ok: false }), retryLater: true };
-}
-
 function isGatewayAmountMismatch(order, q) {
   const actualAmount = toIntOrNull(q.am);
   if (actualAmount == null || order.expectedAmount == null) return false;
@@ -240,10 +129,53 @@ function hasGatewayIdentityMismatch(order, q) {
   return false;
 }
 
+function incomingAcidFromQuery(q) {
+  return q?.acid != null ? String(q.acid).trim() : "";
+}
+
+/**
+ * Return/callback can arrive out of order. A paid (or already-superseded) row must keep
+ * its status, but a later notify may still carry `acid` / `gid` that the first hit missed.
+ */
+async function backfillPaidOrderGatewayFields(order, q, options = {}) {
+  if (!order) return order;
+  const rst = q?.rst != null ? String(q.rst).trim() : "";
+  if (rst !== "1") return order;
+  if (hasGatewayIdentityMismatch(order, q)) {
+    console.error("[PAYMENT] skip acid backfill: identity mismatch", {
+      orderId: order.id,
+      cod: order.cod,
+    });
+    return order;
+  }
+
+  const patch = {};
+  const incomingAcid = incomingAcidFromQuery(q);
+  if (incomingAcid && !String(order.recurringToken || "").trim()) {
+    patch.recurringToken = incomingAcid;
+  }
+  const incomingGid = q.gid != null ? String(q.gid).trim() : "";
+  if (incomingGid && !String(order.gid || "").trim()) {
+    patch.gid = incomingGid;
+  }
+  if (!Object.keys(patch).length) return order;
+
+  console.log("[PAYMENT] backfilled gateway fields on already-processed order", {
+    orderId: order.id,
+    cod: order.cod,
+    status: order.status,
+    fields: Object.keys(patch),
+  });
+  return order.update(patch, options);
+}
+
 function applyGatewayResultToOrder(order, q, options = {}) {
   // Only a still-pending checkout may become paid. Return/callback retries must not
   // revive expired, cancelled, or failed rows, and must not rewrite an already-paid row.
   if (order.status !== "pending") {
+    if (order.status === "paid" || (order.status === "cancelled" && order.paidAt)) {
+      return backfillPaidOrderGatewayFields(order, q, options);
+    }
     return Promise.resolve(order);
   }
 
@@ -793,11 +725,11 @@ async function handleAutoRenewResultCallback(order, q, transaction) {
 
 /**
  * Supersede other paid rows for this user.
- * Returns legacy `acid` / `tid` pair for server-side J-Payment stop API.
+ * Recurring-stop targets are resolved separately so every leftover acid is stopped.
  */
 async function deactivateOtherPaidSubscriptions(userId, keepOrderId, transaction) {
   if (!userId || !keepOrderId) {
-    return { legacy: null };
+    return { cancelledCount: 0 };
   }
   const oldPaidOrders = await PaymentOrder.findAll({
     where: {
@@ -805,51 +737,29 @@ async function deactivateOtherPaidSubscriptions(userId, keepOrderId, transaction
       status: "paid",
       id: { [Op.ne]: keepOrderId },
     },
-    // Pick latest paid package(s) first: upgrade should stop the most recent active legacy subscription.
     order: [["createdAt", "DESC"]],
     transaction,
     lock: transaction?.LOCK?.UPDATE,
   });
   if (!oldPaidOrders.length) {
-    return { legacy: null };
+    return { cancelledCount: 0 };
   }
 
   const withToken = oldPaidOrders.filter((o) => String(o?.recurringToken || "").trim());
-  const withTokenAndGid = withToken.filter((o) => String(o?.gid || "").trim());
-  // J-Payment stop often needs acid + tid pair from the currently replaced subscription.
-  // oldPaidOrders are DESC by createdAt, so index 0 is the latest legacy package.
-  const primary = withTokenAndGid[0] || withToken[0] || null;
-  if (withToken.length > 1) {
-    console.warn("[PAYMENT] multiple legacy paid orders with recurringToken; pick token+gid if any", {
+  if (withToken.length) {
+    console.log("[PAYMENT] superseding paid orders; all leftover acids will be stopped", {
       userId,
       keepOrderId,
-      chosenOrderId: primary?.id,
-      orderIds: withToken.map((o) => o.id),
+      cancelledOrderIds: oldPaidOrders.map((o) => o.id),
+      acidsToStop: withToken.map((o) => o.id),
     });
   }
-  if (primary && !String(primary.gid || "").trim()) {
-    console.warn("[PAYMENT] legacy order has recurringToken but no gid (tid); J-Payment stop may require tid", {
-      userId,
-      orderId: primary.id,
-    });
-  }
-
-  const legacy = primary
-    ? {
-        acid: String(primary.recurringToken).trim(),
-        tid: String(primary.gid || "").trim(),
-        legacyOrderId: primary.id,
-      }
-    : null;
-
-  if (legacy) {
-    const acidMasked = `${legacy.acid.slice(0, 4)}***${legacy.acid.slice(-2)}`;
-    console.log("[PAYMENT] selected legacy stop pair", {
+  const missingAcid = oldPaidOrders.filter((o) => !String(o?.recurringToken || "").trim());
+  if (missingAcid.length) {
+    console.warn("[PAYMENT] superseded paid orders missing recurringToken (acid)", {
       userId,
       keepOrderId,
-      legacyOrderId: legacy.legacyOrderId,
-      tid: legacy.tid || null,
-      acidMasked,
+      orderIds: missingAcid.map((o) => o.id),
     });
   }
 
@@ -858,7 +768,7 @@ async function deactivateOtherPaidSubscriptions(userId, keepOrderId, transaction
       autoRenew: false,
       status: "cancelled",
       cancelledAt: new Date(),
-      renewFailureCode: "SUPERSEDED_BY_NEW_SUBSCRIPTION",
+      renewFailureCode: SUPERSEDED_BY_NEW_SUBSCRIPTION,
       renewNextRetryAt: null,
     },
     {
@@ -870,43 +780,57 @@ async function deactivateOtherPaidSubscriptions(userId, keepOrderId, transaction
       transaction,
     }
   );
-  return { legacy };
+  return { cancelledCount: oldPaidOrders.length };
 }
 
-/**
- * Fallback for callback retries/out-of-order deliveries:
- * resolve legacy stop candidate even when current order is already paid.
- */
-async function findLegacyStopCandidate(userId, keepOrderId, incomingAcid, transaction) {
-  if (!userId || !keepOrderId) return null;
-  const normalizedIncomingAcid = String(incomingAcid || "").trim();
-  const candidate = await PaymentOrder.findOne({
-    where: {
-      userId,
-      id: { [Op.ne]: keepOrderId },
-      recurringToken: { [Op.ne]: null },
-      [Op.or]: [
-        { status: "paid" },
-        { renewFailureCode: "SUPERSEDED_BY_NEW_SUBSCRIPTION" },
-      ],
-    },
-    order: [["updatedAt", "DESC"], ["createdAt", "DESC"]],
+async function resolveLegacyStopCandidates({
+  userId,
+  fallbackOrderId,
+  incomingAcid,
+  transaction,
+} = {}) {
+  if (!userId) return [];
+  const currentPaid = await PaymentOrder.findOne({
+    where: { userId, status: "paid" },
+    order: [["paidAt", "DESC"], ["createdAt", "DESC"], ["id", "DESC"]],
     transaction,
     lock: transaction?.LOCK?.UPDATE,
   });
-  if (!candidate) return null;
+  const keepOrderId = currentPaid?.id || fallbackOrderId || null;
+  const keepAcid =
+    String(currentPaid?.recurringToken || "").trim() ||
+    (currentPaid && Number(currentPaid.id) === Number(fallbackOrderId)
+      ? String(incomingAcid || "").trim()
+      : "");
+  const candidates = await findLegacyStopCandidates({
+    userId,
+    keepOrderId,
+    keepAcid,
+    transaction,
+  });
+  if (candidates.length) {
+    console.log("[PAYMENT] legacy stop candidates", {
+      userId,
+      keepOrderId,
+      count: candidates.length,
+      legacyOrderIds: candidates.map((c) => c.legacyOrderId),
+    });
+  }
+  return candidates;
+}
 
-  const acid = String(candidate.recurringToken || "").trim();
-  if (!acid) return null;
-  // If same acid as incoming checkout, this is not an old subscription to stop.
-  if (normalizedIncomingAcid && acid === normalizedIncomingAcid) return null;
-
-  return {
-    acid,
-    tid: String(candidate.gid || "").trim(),
-    legacyOrderId: candidate.id,
-    userId: candidate.userId,
-  };
+async function stopResolvedLegacyContracts({
+  userId,
+  legacies,
+  source,
+} = {}) {
+  const aid = String(process.env.JPAYMENT_AID || "").trim();
+  return stopLegacyAutoCharges({
+    aid,
+    legacies,
+    source,
+    expectedUserId: userId,
+  });
 }
 
 function maskHeaders(headers) {
@@ -1129,7 +1053,17 @@ export async function initPaymentOrder(req, res) {
     }
     if (order.status === "paid") {
       await deactivateOtherPaidSubscriptions(order.userId, order.id);
+      const legacies = await resolveLegacyStopCandidates({
+        userId: order.userId,
+        fallbackOrderId: order.id,
+        incomingAcid: "",
+      });
       await refreshAndSyncUserSubscriptionState(order.userId);
+      await stopResolvedLegacyContracts({
+        userId: order.userId,
+        legacies,
+        source: "payment/init-zero-yen",
+      });
     }
 
     const baseUrl = getBackendPublicBaseUrl(req);
@@ -1439,7 +1373,7 @@ export async function paymentCallback(req, res) {
         rst,
       });
       let workOrder = order;
-      let legacyForStop = null;
+      let legacyStops = [];
       const isInitialPaymentResult = order.status === "pending";
       const incomingAcid = q.acid != null ? String(q.acid).trim() : "";
       const incomingGid = q.gid != null ? String(q.gid).trim() : "";
@@ -1472,8 +1406,7 @@ export async function paymentCallback(req, res) {
         paymentCallbackPath = "initial";
         await applyGatewayResultToOrder(order, q, { transaction });
         if (order.status === "paid") {
-          const d = await deactivateOtherPaidSubscriptions(order.userId, order.id, transaction);
-          legacyForStop = d.legacy;
+          await deactivateOtherPaidSubscriptions(order.userId, order.id, transaction);
         }
         workOrder = order;
       } else if (isPaidInitialCheckoutRetry || isSamePaidCallbackRetry) {
@@ -1486,6 +1419,7 @@ export async function paymentCallback(req, res) {
             rst,
           });
         }
+        await applyGatewayResultToOrder(order, q, { transaction });
         workOrder = order;
       } else if (q.acid != null && (autoRenewRoute || !matchedByCheckoutIdentity)) {
         paymentCallbackPath = "renewal";
@@ -1494,8 +1428,13 @@ export async function paymentCallback(req, res) {
         await applyGatewayResultToOrder(order, q, { transaction });
         workOrder = order;
       }
-      if (!legacyForStop && rst === "1" && workOrder.status === "paid") {
-        legacyForStop = await findLegacyStopCandidate(order.userId, order.id, incomingAcid, transaction);
+      if (rst === "1") {
+        legacyStops = await resolveLegacyStopCandidates({
+          userId: order.userId,
+          fallbackOrderId: order.id,
+          incomingAcid,
+          transaction,
+        });
       }
       const resultToken = await ensureResultToken(workOrder, { transaction });
       // getUserSubscriptionState → User.update: must run AFTER commit, not inside this transaction (avoids
@@ -1510,7 +1449,7 @@ export async function paymentCallback(req, res) {
         paymentCallbackPath,
         subscriptionSyncNeeded,
       });
-      return { order: workOrder, legacyForStop, resultToken, userId: workOrder.userId, subscriptionSyncNeeded };
+      return { order: workOrder, legacyStops, resultToken, userId: workOrder.userId, subscriptionSyncNeeded };
     });
 
     if (!callbackPayload) {
@@ -1529,14 +1468,12 @@ export async function paymentCallback(req, res) {
       }
     }
 
-    const aid = String(process.env.JPAYMENT_AID || "").trim();
-    const { legacyForStop } = callbackPayload || {};
+    const { legacyStops } = callbackPayload || {};
     if (callbackPayload && rst === "1") {
-      await stopLegacyAutoCharge({
-        aid,
-        legacyForStop,
+      await stopResolvedLegacyContracts({
+        userId: callbackPayload.userId,
+        legacies: legacyStops,
         source: "payment/callback",
-        expectedUserId: callbackPayload.userId,
       });
     }
 
@@ -1576,15 +1513,19 @@ export async function paymentReturn(req, res) {
       if (!order) return null;
 
       const statusBefore = order.status;
-      let legacyForStop = null;
+      let legacyStops = [];
       if (hasGatewayResult) {
         await applyGatewayResultToOrder(order, q, { transaction });
-        if (order.status === "paid") {
-          const d = await deactivateOtherPaidSubscriptions(order.userId, order.id, transaction);
-          legacyForStop = d.legacy;
+        if (order.status === "paid" && statusBefore === "pending") {
+          await deactivateOtherPaidSubscriptions(order.userId, order.id, transaction);
         }
-        if (!legacyForStop && String(q.rst || "").trim() === "1" && order.status === "paid") {
-          legacyForStop = await findLegacyStopCandidate(order.userId, order.id, q.acid, transaction);
+        if (String(q.rst || "").trim() === "1") {
+          legacyStops = await resolveLegacyStopCandidates({
+            userId: order.userId,
+            fallbackOrderId: order.id,
+            incomingAcid: q.acid,
+            transaction,
+          });
         }
       } else {
         console.warn("[PAYMENT RETURN] missing gid/rst; keep current order status", {
@@ -1597,7 +1538,7 @@ export async function paymentReturn(req, res) {
       const subscriptionSyncNeeded = hasGatewayResult && statusBefore === "pending";
       return {
         resultToken,
-        legacyForStop,
+        legacyStops,
         orderPaidWithGateway: hasGatewayResult && order.status === "paid",
         userId: order.userId,
         subscriptionSyncNeeded,
@@ -1615,14 +1556,12 @@ export async function paymentReturn(req, res) {
       }
     }
 
-    const { resultToken, legacyForStop, orderPaidWithGateway } = returnPayload;
-    const aid = String(process.env.JPAYMENT_AID || "").trim();
-    if (orderPaidWithGateway && String(q.rst || "").trim() === "1") {
-      await stopLegacyAutoCharge({
-        aid,
-        legacyForStop,
+    const { resultToken, legacyStops, orderPaidWithGateway } = returnPayload;
+    if ((orderPaidWithGateway || (legacyStops && legacyStops.length)) && String(q.rst || "").trim() === "1") {
+      await stopResolvedLegacyContracts({
+        userId: returnPayload.userId,
+        legacies: legacyStops,
         source: "payment/return",
-        expectedUserId: returnPayload.userId,
       });
     }
 

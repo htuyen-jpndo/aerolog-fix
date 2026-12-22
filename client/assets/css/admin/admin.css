@@ -414,6 +414,62 @@ a.tab-btn.active:visited {
   font-weight: 600;
 }
 
+.admin-tab-badge {
+  min-width: 18px;
+  height: 18px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: #dc3545;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 18px;
+  text-align: center;
+}
+
+.tab-btn.active .admin-tab-badge {
+  background: #fff;
+  color: #b91c1c;
+}
+
+.admin-table--system-notifications {
+  min-width: 1280px;
+}
+
+.admin-table--system-notifications td {
+  vertical-align: top;
+  word-break: break-word;
+}
+
+.system-notification-user {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.system-notification-user small {
+  color: #64748b;
+}
+
+.system-notification-status {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.system-notification-status.is-unresolved {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.system-notification-status.is-resolved {
+  background: #dcfce7;
+  color: #166534;
+}
+
 .tab-content {
   display: none;
 }
@@ -744,7 +800,9 @@ a.tab-btn.active:visited {
   min-width: 1100px;
 }
 #paymentCancellationsTab .admin-table th:nth-child(1),
-#paymentCancellationsTab .admin-table td:nth-child(1) {
+#paymentCancellationsTab .admin-table td:nth-child(1),
+#systemNotificationsTab .admin-table th:nth-child(1),
+#systemNotificationsTab .admin-table td:nth-child(1) {
   display: table-cell;
 }
 .admin-table--payment-cancellations td:nth-child(5),
@@ -1643,9 +1701,15 @@ a.tab-btn.active:visited {
     display: none;
   }
 
-  .tab-btn span {
+  .tab-btn span:not(.admin-tab-badge) {
     overflow: hidden;
     text-overflow: ellipsis;
+  }
+
+  .tab-btn .admin-tab-badge {
+    display: inline-block;
+    overflow: visible;
+    flex-shrink: 0;
   }
 
   .card-header {

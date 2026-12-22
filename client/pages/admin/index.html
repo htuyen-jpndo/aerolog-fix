@@ -64,6 +64,11 @@
           <i class="ri-file-list-3-line"></i>
           解約理由
         </a>
+        <a class="tab-btn" href="#notifications" data-tab="systemNotifications" role="tab" aria-selected="false">
+          <i class="ri-notification-3-line"></i>
+          システム通知
+          <span id="systemNotificationsBadge" class="admin-tab-badge" hidden>0</span>
+        </a>
       </nav>
 
       <!-- Tab Content: Users -->
@@ -245,6 +250,56 @@
               <tbody id="paymentsDetailTableBody">
                 <tr>
                   <td colspan="10" style="text-align: center; padding: 20px;">
+                    <i class="ri-loader-4-line spin"></i> 読み込み中...
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab Content: System notifications -->
+      <div id="systemNotificationsTab" class="tab-content">
+        <div class="card">
+          <div class="card-header">
+            <h3>システム通知</h3>
+            <div class="card-actions">
+              <select id="systemNotificationsStatusFilter" class="select-input" onchange="filterSystemNotifications()">
+                <option value="unresolved">未解決</option>
+                <option value="all">すべて</option>
+                <option value="resolved">解決済み</option>
+              </select>
+              <select id="systemNotificationsTypeFilter" class="select-input" onchange="filterSystemNotifications()">
+                <option value="all">種別: すべて</option>
+                <option value="stop_failed">旧契約停止失敗</option>
+                <option value="payment_mismatch">決済不一致</option>
+                <option value="renewal_failed">自動更新失敗</option>
+                <option value="payment_failed">決済失敗</option>
+              </select>
+              <button class="btn btn-primary" type="button" onclick="refreshSystemNotifications()">
+                <i class="ri-refresh-line"></i> 更新
+              </button>
+            </div>
+          </div>
+          <div class="table-container">
+            <table class="admin-table admin-table--system-notifications">
+              <thead>
+                <tr>
+                  <th>発生日時</th>
+                  <th>ユーザー</th>
+                  <th>注文番号</th>
+                  <th>自動課金ID</th>
+                  <th>種別</th>
+                  <th>理由</th>
+                  <th>再試行</th>
+                  <th>状態</th>
+                  <th>操作</th>
+                </tr>
+              </thead>
+              <tbody id="systemNotificationsTableBody">
+                <tr>
+                  <td colspan="9" style="text-align: center; padding: 20px;">
                     <i class="ri-loader-4-line spin"></i> 読み込み中...
                   </td>
                 </tr>

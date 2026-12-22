@@ -65,6 +65,11 @@ const ADMIN_TAB_HASH_ALIASES = {
   cancellations: "paymentCancellations",
   paymentcancellations: "paymentCancellations",
   "payment-cancellations": "paymentCancellations",
+  notifications: "systemNotifications",
+  notification: "systemNotifications",
+  systemnotifications: "systemNotifications",
+  "system-notifications": "systemNotifications",
+  alerts: "systemNotifications",
 };
 
 const ADMIN_TAB_TO_HASH = {
@@ -73,6 +78,7 @@ const ADMIN_TAB_TO_HASH = {
   maintenance: "maintenance",
   payments: "payments",
   paymentCancellations: "cancellation",
+  systemNotifications: "notifications",
 };
 
 const ADMIN_TAB_IDS = [
@@ -81,6 +87,7 @@ const ADMIN_TAB_IDS = [
   "maintenance",
   "payments",
   "paymentCancellations",
+  "systemNotifications",
 ];
 
 function resolveAdminTabFromHash(rawHash) {
@@ -144,6 +151,9 @@ window.switchTab = function (tabName, options) {
       break;
     case "paymentCancellations":
       loadPaymentCancellations();
+      break;
+    case "systemNotifications":
+      loadSystemNotifications();
       break;
   }
 };
@@ -4377,6 +4387,160 @@ window.refreshPaymentCancellations = function() {
   loadPaymentCancellations();
 };
 
+// ============================================================
+// SYSTEM NOTIFICATIONS
+// ============================================================
+
+let systemNotificationRows = [];
+
+function updateSystemNotificationsBadge(count) {
+  const badge = document.getElementById("systemNotificationsBadge");
+  if (!badge) return;
+  const n = Number(count) || 0;
+  if (n > 0) {
+    badge.hidden = false;
+    badge.textContent = n > 99 ? "99+" : String(n);
+  } else {
+    badge.hidden = true;
+    badge.textContent = "0";
+  }
+}
+
+async function refreshSystemNotificationsBadge() {
+  const token = getToken();
+  if (!token) return;
+  try {
+    const res = await fetch(`${API_URL}/api/user/system-notifications?status=unresolved`, {
+      headers: { Authorization: `Bearer ${token}` }
+    });
+    if (!res.ok) return;
+    const data = await res.json().catch(() => ({}));
+    updateSystemNotificationsBadge(data.unresolvedCount);
+  } catch (error) {
+    console.warn("refreshSystemNotificationsBadge", error);
+  }
+}
+
+function formatSystemNotificationRetry(row) {
+  const count = Number(row?.retryCount || 0);
+  const next = row?.nextRetryAt ? formatDateTimeJa(row.nextRetryAt) : "—";
+  return `${count}回 / 次回 ${next}`;
+}
+
+function renderSystemNotificationsTable() {
+  const tbody = document.getElementById("systemNotificationsTableBody");
+  if (!tbody) return;
+  if (!systemNotificationRows.length) {
+    tbody.innerHTML = `
+      <tr>
+        <td colspan="9" style="text-align:center; padding:20px;">
+          <div class="empty-state"><i class="ri-notification-off-line"></i><p>該当するシステム通知はありません</p></div>
+        </td>
+      </tr>
+    `;
+    return;
+  }
+
+  tbody.innerHTML = systemNotificationRows.map((row) => {
+    const userLabel = `${row.userId != null ? `ID ${row.userId}` : "—"} / ${row.userName || "—"}`;
+    const statusClass = row.status === "resolved" ? "is-resolved" : "is-unresolved";
+    const statusLabel = row.status === "resolved" ? "解決済み" : "未解決";
+    const retryBtn = row.canRetry
+      ? `<button type="button" class="btn btn-sm btn-warning" onclick="retrySystemNotificationStop(${Number(row.orderId)})">
+            <i class="ri-restart-line"></i> 再実行
+          </button>`
+      : "—";
+    return `
+      <tr>
+        <td>${escapeHtmlSimple(formatDateTimeJa(row.timestamp))}</td>
+        <td>
+          <div class="system-notification-user">
+            <span>${escapeHtmlSimple(userLabel)}</span>
+            <small>${escapeHtmlSimple(row.userEmail || "—")}</small>
+          </div>
+        </td>
+        <td>${escapeHtmlSimple(row.cod || "—")}</td>
+        <td>${escapeHtmlSimple(row.acidMasked || "—")}</td>
+        <td>${escapeHtmlSimple(row.typeLabel || row.type || "—")}</td>
+        <td>
+          <div>${escapeHtmlSimple(row.failureReason || "—")}</div>
+          <small>${escapeHtmlSimple(row.failureCode || "")}</small>
+        </td>
+        <td>${escapeHtmlSimple(formatSystemNotificationRetry(row))}</td>
+        <td><span class="system-notification-status ${statusClass}">${statusLabel}</span></td>
+        <td>${retryBtn}</td>
+      </tr>
+    `;
+  }).join("");
+}
+
+async function loadSystemNotifications() {
+  const tbody = document.getElementById("systemNotificationsTableBody");
+  const token = getToken();
+  if (!tbody) return;
+  if (!token) {
+    tbody.innerHTML = `<tr><td colspan="9" style="text-align:center; padding:20px;">ログインが必要です</td></tr>`;
+    return;
+  }
+  const status = document.getElementById("systemNotificationsStatusFilter")?.value || "unresolved";
+  const type = document.getElementById("systemNotificationsTypeFilter")?.value || "all";
+  tbody.innerHTML = `<tr><td colspan="9" style="text-align:center; padding:20px;"><i class="ri-loader-4-line spin"></i> 読み込み中...</td></tr>`;
+  try {
+    const q = new URLSearchParams({ status, type });
+    const res = await fetch(`${API_URL}/api/user/system-notifications?${q.toString()}`, {
+      headers: { Authorization: `Bearer ${token}` }
+    });
+    if (!res.ok) {
+      const e = await res.json().catch(() => ({}));
+      throw new Error(e.error || e.message || "システム通知の取得に失敗しました。");
+    }
+    const data = await res.json().catch(() => ({}));
+    systemNotificationRows = Array.isArray(data.items) ? data.items : [];
+    updateSystemNotificationsBadge(data.unresolvedCount);
+    renderSystemNotificationsTable();
+  } catch (error) {
+    systemNotificationRows = [];
+    tbody.innerHTML = `<tr><td colspan="9" style="text-align:center; padding:20px; color:#b91c1c;">${escapeHtmlSimple(error?.message || "システム通知の取得に失敗しました。")}</td></tr>`;
+  }
+}
+
+window.refreshSystemNotifications = function() {
+  loadSystemNotifications();
+};
+
+window.filterSystemNotifications = function() {
+  loadSystemNotifications();
+};
+
+window.retrySystemNotificationStop = async function(orderId) {
+  const id = Number(orderId);
+  if (!Number.isFinite(id)) return;
+  const ok = await showConfirm("この旧契約の自動課金停止を再実行しますか？", "再実行の確認", {
+    confirmText: "再実行",
+    confirmClass: "btn-alert-danger"
+  });
+  if (!ok) return;
+
+  const token = getToken();
+  if (!token) return;
+  try {
+    const res = await fetch(`${API_URL}/api/user/system-notifications/${encodeURIComponent(id)}/retry-stop`, {
+      method: "POST",
+      headers: { Authorization: `Bearer ${token}` }
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) {
+      throw new Error(data.error || data.message || "再実行に失敗しました。");
+    }
+    showToast("自動課金停止を再実行しました", "success");
+    updateSystemNotificationsBadge(data.unresolvedCount);
+    await loadSystemNotifications();
+  } catch (error) {
+    showToast(error?.message || "再実行に失敗しました。", "error");
+    await loadSystemNotifications();
+  }
+};
+
 window.deletePaymentCancellation = async function(id) {
   const sid = String(id || "").trim();
   if (!sid) return;
@@ -4606,6 +4770,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   renderUserPaymentMethodFieldOptions();
 
   startUserPaymentAutoRefresh();
+  refreshSystemNotificationsBadge();
 
   window.addEventListener("visibilitychange", () => {
     if (document.visibilityState === "visible" && isPaymentAwareAdminTab(adminActiveTab)) {
