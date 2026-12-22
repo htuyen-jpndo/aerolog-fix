@@ -26,6 +26,7 @@ import { normalizeDoubleQuestionQuery } from "./src/middlewares/normalizeDoubleQ
 import { auth } from "./src/middlewares/auth.js";
 import { requireActiveSubscription } from "./src/middlewares/subscription.middleware.js";
 import { startBankFreeAutoRenewWorker } from "./src/jobs/bankFreeAutoRenew.worker.js";
+import { startStopFailedLegacyAutoChargeWorker } from "./src/jobs/stopFailedLegacyAutoCharge.worker.js";
 // import "./models/index.js"; 
 import "./src/models/index.js"; 
 
@@ -247,6 +248,7 @@ const startServer = () => {
       await sequelize.sync();
       await ensureAdminExists();
       startBankFreeAutoRenewWorker();
+      startStopFailedLegacyAutoChargeWorker();
       console.log("✅ Database ready");
     } catch (err) {
       console.error("❌ Database init failed:", err);
