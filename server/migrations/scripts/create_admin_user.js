@@ -36,7 +36,6 @@ async function createAdminUser() {
 
       console.log(`✅ Admin user created successfully!`);
       console.log(`📧 Email: ${adminEmail}`);
-      console.log(`🔑 Password: ${adminPassword}`);
       console.log(`⚠️  Please change the password after first login!`);
     }
 

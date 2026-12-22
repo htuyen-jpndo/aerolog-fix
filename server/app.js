@@ -224,7 +224,7 @@ async function ensureAdminExists() {
       password: hashedPassword,
       role: "admin",
     });
-    console.log("✅ Admin mặc định đã được tạo:", adminEmail, "/", adminPassword);
+    console.log("✅ Admin mặc định đã được tạo:", adminEmail);
   } catch (err) {
     console.error("⚠️ Không tạo được admin:", err.message);
     console.error(err.stack);
